@@ -1,6 +1,7 @@
 # By hand: what Cloudflare Web Analytics counted on the site (pages, where visitors came from, devices, hours),
 # how fast the pages were for those who opened them (Core Web Vitals), and if asked, what Google Search showed of
-# the site and whether it indexed the pages.
+# the site and whether it indexed the pages, and if asked, what Cloudflare stopped, what it served from its cache
+# and from which networks the requests came (tools/blocked.py).
 # Sums only, and no row seen fewer than three times: this log is public. Reads only.
 name: visits
 
@@ -17,6 +18,10 @@ on:
       inspect:
         description: "With search: whether Google indexed the pages, this many of each kind in each script (0: not asked; 8 is some 200 of the 2,000 a day)"
         default: "0"
+      blocked:
+        description: "Also what Cloudflare stopped, its cache by kind of file and the requests by network (last 24 h at most)"
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -36,6 +41,7 @@ jobs:
             tools/visits.py
             tools/vitals.py
             tools/search.py
+            tools/blocked.py
           sparse-checkout-cone-mode: false
       - name: Read
         env:
@@ -75,3 +81,11 @@ jobs:
           # Search Console counts by day, and at least a week says something
           days=$(( (HOURS + 23) / 24 < 7 ? 7 : (HOURS + 23) / 24 ))
           python3 tools/search.py "$days" --inspect "$IN_INSPECT"
+      - name: What was stopped, the cache, the networks
+        if: ${{ !cancelled() && inputs.blocked }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}  # read only; it needs the zone's reading too
+          HOURS: ${{ inputs.hours }}
+        run: |
+          case "$HOURS" in ''|*[!0-9]*) echo "::error::hours must be a number"; exit 1 ;; esac
+          python3 tools/blocked.py "$HOURS"
