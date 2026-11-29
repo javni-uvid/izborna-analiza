@@ -1,0 +1,90 @@
+# By hand: the published pages on emulated phones, measured on a runner rather than on the maintainer's computer,
+# which has no memory to spare for a browser over twenty pages (29 Nov 2026, as on javni-uvid/zailiprotiv). Runs
+# tools/telefon_emulacija.py against izbornipodaci.rs as a reader's browser would (a generic User-Agent, a pause
+# between pages, Cloudflare's analytics blocked, so nothing is counted), and uploads what it measured (telefon.json)
+# and the pictures of the pages that failed, for three days. With "grana", the branch's own stylesheets and scripts
+# (src/izbori/static) are served on the published pages, so a fix to the CSS is measured before it is merged. Reads
+# only the published site; needs no secret and writes nothing.
+name: telefon
+
+on:
+  workflow_dispatch:
+    inputs:
+      strane:
+        description: "Page names from the tool's list, separated by spaces (empty: one page of every kind)"
+        required: false
+        default: ""
+        type: string
+      podesavanja:
+        description: "Settings, separated by commas (c320, c360, c390, c412, w390, tekst130, tekst200, zoom200, prisilne, bez-pokreta, razmaci, …)"
+        required: false
+        default: "c320,c360,c390,c412,tekst200,razmaci"
+        type: string
+      grana:
+        description: "Serve this branch's src/izbori/static on the published pages"
+        required: false
+        default: false
+        type: boolean
+
+permissions: {}
+
+concurrency:
+  group: telefon
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/telefon_emulacija.py
+            src/izbori/static
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Browsers
+        run: |
+          pip install uv==0.13.9
+          uvx --from playwright==1.65.2 playwright install --with-deps chromium webkit
+      - name: The phone's font
+        # The pages' text is the reader's system font. On Android that is Roboto; the runner's own, DejaVu Sans, is
+        # much wider, and made pages look wider than 320 px on zailiprotiv that were not (28 Nov 2026).
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-roboto
+          mkdir -p ~/.config/fontconfig
+          cat > ~/.config/fontconfig/fonts.conf <<'XML'
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+          <fontconfig>
+            <alias><family>sans-serif</family><prefer><family>Roboto</family></prefer></alias>
+            <alias><family>system-ui</family><prefer><family>Roboto</family></prefer></alias>
+          </fontconfig>
+          XML
+          fc-match system-ui; fc-match sans-serif
+      - name: Measure
+        env:
+          STRANE: ${{ inputs.strane }}
+          PODESAVANJA: ${{ inputs.podesavanja }}
+          GRANA: ${{ inputs.grana }}
+        run: |
+          extra=""; if [ "$GRANA" = "true" ]; then extra="--static src/izbori/static"; fi
+          # shellcheck disable=SC2086  # the names are words on purpose
+          uv run tools/telefon_emulacija.py _telefon $STRANE --sve --podesavanja "$PODESAVANJA" $extra
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: telefon-json
+          path: _telefon/telefon.json
+          retention-days: 3
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: telefon-slike
+          path: _telefon/*.png
+          retention-days: 3
+          if-no-files-found: ignore
