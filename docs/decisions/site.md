@@ -393,6 +393,18 @@ against them.
   in `code_version`, so setting it rebuilds every page); the footer, the home page's "no tracking" and the about
   page's principle say so, and say otherwise without it. **visits** reads the counts by hand (`tools/visits.py`,
   from zailiprotiv's, asking only for this site's hosts).
+- **29 Nov 2026, from which of our pages to which.** **visits** also prints, as sums, which of the site's pages a
+  page view came from and which it opened (the maintainer: "Nek doda", as on javni-uvid/zailiprotiv, its #354): only
+  what Cloudflare Web Analytics already holds, the browser's referrer on the same site, which a browser sends whole
+  (another site's is cut to its host). Nothing on the pages changes, no new counter, no new exception to principle 5;
+  no row seen fewer than three times, as in the rest of its log. It says what readers open next, which the analysis
+  of the site on a phone needs; it says nothing of any one reader. Measured at once (runs 46319053615 and after, 30
+  days): **it finds nothing**, and prints the total to say so. Every page has `<meta name="referrer"
+  content="no-referrer">` (since the first site, 2 Nov 2026, with no decision written), so a browser sends no
+  referrer even within the site: a click from one of our pages to another is counted under "(none)", with those who
+  typed the address or came from an app. Cloudflare's 60 page views "from izbornipodaci.rs" are a page's own address
+  (Explore's views changed within the page). Pairs would need the pages to send their address within the site
+  (`same-origin`, still nothing to another site): a change of what the pages send, left to the maintainer.
 - **22 Nov 2026, how fast the pages are.** **visits** also prints Core Web Vitals as Cloudflare Web Analytics
   measured them (`tools/vitals.py`, from zailiprotiv's): LCP, INP and CLS as shares of loads good, middling and poor,
   by device and by kind of page in Latin and Cyrillic (home, municipality or city, polling station across elections,
