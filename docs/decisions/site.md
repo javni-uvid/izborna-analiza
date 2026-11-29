@@ -405,6 +405,12 @@ against them.
   typed the address or came from an app. Cloudflare's 60 page views "from izbornipodaci.rs" are a page's own address
   (Explore's views changed within the page). Pairs would need the pages to send their address within the site
   (`same-origin`, still nothing to another site): a change of what the pages send, left to the maintainer.
+  **Changed the same day** (the maintainer: "Promeni sve što treba"): every page says `<meta name="referrer"
+  content="same-origin">`. A link to another of our pages carries the page's address, so **visits** can sum which
+  page led to which; a link to RIK, a ministry or any other site carries none, as before (checked in Chromium: the
+  same site got `about.html`, another origin nothing; a test keeps the meta). The about page, the footer and the home
+  page now say "only sums: visits to each page, and from which of our pages to which" (Cyrillic: "само збирове:
+  посете по страници и са које наше странице на коју"); principle 5's exception in AGENTS.md says it with his words.
 - **22 Nov 2026, how fast the pages are.** **visits** also prints Core Web Vitals as Cloudflare Web Analytics
   measured them (`tools/vitals.py`, from zailiprotiv's): LCP, INP and CLS as shares of loads good, middling and poor,
   by device and by kind of page in Latin and Cyrillic (home, municipality or city, polling station across elections,

@@ -41,7 +41,7 @@ A Serbian version of this file (`README.sr.md`) will follow.
    - A news report about a specific polling station can be attached to it as a note, marked as unconfirmed.
    - A note never creates a flag or changes the ranking.
 4. **No personally identifying data, links to RIK instead.** RIK's results are station totals. Its documents name board members, observers and commission members; the site links to those documents and never records, re-hosts or transcribes the names, even though RIK publishes them.
-5. **Nothing from third parties.** No cookies, fonts or scripts from other servers, with one exception (22 Nov 2026): visits are counted by Cloudflare Web Analytics, without cookies and only as totals per page, when the build has its site token; the footer and the about page say so.
+5. **Nothing from third parties.** No cookies, fonts or scripts from other servers, with one exception (22 Nov 2026): visits are counted by Cloudflare Web Analytics, without cookies and only as sums (per page, and from which of the site's pages to which: the pages send their address within the site only, 29 Nov 2026), when the build has its site token; the footer and the about page say so.
 
 ## What it does
 

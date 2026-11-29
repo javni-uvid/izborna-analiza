@@ -172,6 +172,9 @@ def test_family_bar_and_footer(tmp_path):
             assert f'<button type="button" data-tema="{v}">{th[k][loc]}</button>' in foot, loc
         assert "data-theme-toggle" not in page and "static/tema.js" in page, loc
         head = page[:page.index("</head>")]
+        # the address goes to the site's own pages only (sums of which page led to which), never to RIK or any other
+        # site (29 Nov 2026; until then no-referrer)
+        assert '<meta name="referrer" content="same-origin">' in head and "no-referrer\"" not in head, loc
         assert "s.getItem('tema')" in head and "s.setItem('tema', th); s.removeItem('theme')" in head, loc
 
 
