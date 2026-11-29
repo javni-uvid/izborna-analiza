@@ -536,3 +536,12 @@ against them.
     358 px box) is not done yet: a candidate. A list grows on a phone: Novi Sad's 221 stations
     from 2,046 to about 2,240 px, a round's 191 municipalities from 11,083 to 28,588, Commissions' from 7,175 to
     33,383, Municipalities' from 8,181 to 23,927, measured with the branch's CSS on the published pages.
+- **The family's theme switch, at the foot of every page (29 Nov 2026, the maintainer: "Ujednači prekidače"; he
+  named no form, and the form is the conductor's choice: Za ili Protiv's, javni-uvid/osnova#13).** After the family's
+  block, "Tema: Svetla · Tamna · Kao na uređaju" (Cyrillic on the Cyrillic pages), the texts from osnova's
+  `sites.json`, the buttons from its `tema.js`, the look from `osnova.css`; the one chosen is pressed. The header
+  menu's two-state button ("Tamna tema" / "Svetla tema") is gone, and the menu's name with it is "Jezik i pismo"
+  for a screen reader. The choice is kept in this browser under `tema`; a reader's earlier choice, under `theme`, is
+  moved to it once by the head's line, before the first paint, so it holds and nothing flashes. "Kao na uređaju"
+  forgets the choice and the device decides, which the old button could not do. Without the script the switch
+  stays hidden and the device decides.

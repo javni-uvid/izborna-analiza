@@ -23,7 +23,7 @@ MARK = '<span class="ju-mark" aria-hidden="true"></span>'
 
 def files() -> list[Path]:
     """What the build takes from osnova/design (and what the code's version counts)."""
-    return [DESIGN / "osnova.css", DESIGN / "sites.json", *sorted((DESIGN / "fonts").iterdir())]
+    return [DESIGN / "osnova.css", DESIGN / "tema.js", DESIGN / "sites.json", *sorted((DESIGN / "fonts").iterdir())]
 
 
 @cache
@@ -73,3 +73,12 @@ def foot(loc: str, home: str) -> str:
         f'  <p>{html.escape(fam["promise"][script])} {_a(principles, script, home, html.escape(fam["principles"][script]))}</p>\n'
         f"  <ul>{items}\n  </ul>\n</section>"
     )
+
+
+def theme(loc: str) -> str:
+    """The family's theme switch, after the footer block (29 Nov 2026, osnova's family.html): light, dark or as the
+    device, hidden until tema.js shows it; the head's line applies the choice before the first paint."""
+    th = {k: html.escape(v[_script(loc)]) for k, v in sites()["family"]["theme"].items()}
+    buttons = "".join(f'<button type="button" data-tema="{v}">{th[k]}</button>'
+                      for k, v in (("light", "light"), ("dark", "dark"), ("device", "")))
+    return f'<p class="ju-tema" role="group" aria-label="{th["label"]}" hidden>{th["label"]}: {buttons}</p>'
