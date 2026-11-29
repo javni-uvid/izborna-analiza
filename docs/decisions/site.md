@@ -421,6 +421,21 @@ against them.
   which reads the account's Web Analytics but not the zone yet: the maintainer adds Zone: Read and Zone → Analytics:
   Read on izbornipodaci.rs to that token by hand (Cloudflare → My Profile → API Tokens), and until then the step says
   so. Nothing on the pages changes.
+- **30 Nov 2026, uses counted, in the family's counter** (the maintainer: "Slobodno kači za ovo bez mog odobrenja", 29 Nov, and "Odobravam brojace", 30 Nov;
+  the exception in AGENTS.md's principle 5). What Cloudflare Web Analytics can't tell, what is used on a page, is
+  counted as a sum per day for a fixed list of 26 uses (`site.js`, `TAPS` and `CHANGES`): the search typed, ended
+  with nothing, a result opened; a filter typed, a table sorted, the rest of a list opened; "My list" or the home
+  page's municipality chosen; a settlement tapped on a map, a map's picture saved; a document opened, a station
+  printed, a table downloaded; each of the six tabs, the page's contents, the row of elections, the path to the page;
+  the script or the theme switched, a question in Analyses, what the browser remembered cleared. Each at most once per
+  page opened, the use's name only (`{"e": "izbori.<use>"}`, `no-cors`, no cookies; the same-origin policy sends
+  the counter no address), never which place, list or words. The counter is Za ili Protiv's Worker
+  (`glasovi.zailiprotiv.rs`, `POST /e`), not a Worker of our own: it already keeps only a sum per day and a use's
+  name, it is public in its overview (`GET /pregled`), and it needs no new service, secret or address from the
+  maintainer. It takes this site's uses once javni-uvid/zailiprotiv's `worker/` lets `https://izbornipodaci.rs` send
+  `izbori.` uses (the conductor makes that change there); until then the page's sends are refused there and the
+  pages work the same. **visits** prints them by day (`tools/uses.py`). Time in view is not counted: no page here is
+  watched over time as Za ili Protiv's live page is.
 - **22 Nov 2026, how fast the pages are.** **visits** also prints Core Web Vitals as Cloudflare Web Analytics
   measured them (`tools/vitals.py`, from zailiprotiv's): LCP, INP and CLS as shares of loads good, middling and poor,
   by device and by kind of page in Latin and Cyrillic (home, municipality or city, polling station across elections,

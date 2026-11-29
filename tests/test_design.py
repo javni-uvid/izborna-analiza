@@ -131,7 +131,10 @@ def test_analytics_script(monkeypatch, tmp_path):
         outside = re.findall(r'<(?:script|link|img)[^>]+(?:src|href)="(https?://[^"]+)"', page)
         assert outside == [BEACON], loc
         assert """data-cf-beacon='{"token": "abc123"}'""" in page, loc
-        assert page.count("Cloudflare Web Analytics") == 2, loc  # the footer and the principle
+        assert page.count("Cloudflare Web Analytics") == 3, loc  # the footer, the principle, what the site counts
+        assert f'<body data-brojac="{config.COUNTER}">' in page and 'id="brojanje"' in page, loc  # the uses counted
+    for loc, page in render("").items():
+        assert "data-brojac" not in page and 'id="brojanje"' not in page, loc
 
 
 def test_family_bar_and_footer(tmp_path):
@@ -222,3 +225,31 @@ def test_a_wide_table_is_a_block_per_row_on_a_phone():
     assert '#t td:nth-child(3)::before { content: "a \\"b\\" \\\\ \\3c c"; }' in css
     assert "#t td:last-child:not(:has(*)) { display: none; }" in css
     assert "table.blocks tbody tr[hidden] { display: none; }" in CSS  # "show more" and the filters still hide rows
+
+
+USES = {"pretraga", "pretraga-prazno", "pretraga-klik", "filter", "sortiranje", "vise", "moja-lista", "vrata-opstina",
+        "mapa", "slika", "dokument", "stampa", "csv", "meni-pocetna", "meni-izbori", "meni-koordinatori", "meni-pracenje",
+        "meni-analize", "meni-vodic", "traka", "sadrzaj", "mrvice", "tema", "pismo", "istrazi-pitanje", "zaboravi"}
+
+
+def test_only_the_uses_leave_the_page():
+    """What the pages send (30 Nov 2026, the maintainer's exception to principle 5): the scripts ask only the site's
+    own files, and the family's counter is told only a use's name from a fixed list, prefixed "izbori.", in a body
+    with nothing else, without cookies; the about page names every kind of use. A new use is added here and there."""
+    import re
+
+    from izbori import config
+    static = Path(izbori.__file__).parent / "static"
+    js = {f.name: f.read_text(encoding="utf-8") for f in static.glob("*.js")}
+    calls = [(n, m) for n, t in js.items() for m in re.findall(r"fetch\(([^,)]+)", t)]
+    assert sorted(calls) == sorted([("explore.js", "`${ROOT}api/r/${encodeURIComponent(rid"),  # .../stations.json
+                                    ("explore.js", "`${ROOT}api/geo/municipalities.json`"),
+                                    ("site.js", "search.dataset.index"), ("site.js", "counter + '/e'")]), calls
+    assert not any(re.search(r"sendBeacon|XMLHttpRequest|WebSocket|https?://", t.replace("http://www.w3.org/2000/svg", ""))
+                   for t in js.values())  # an SVG's namespace is a name, not an address asked
+    site = js["site.js"]
+    assert "body: JSON.stringify({ e: 'izbori.' + what })" in site and "credentials: 'omit'" in site
+    tables = "".join(site[site.index(f"const {t} = ["):site.index("];", site.index(f"const {t} = ["))] for t in ("TAPS", "CHANGES"))
+    named = set(re.findall(r",\s*'([a-z-]+)'\]", tables)) | set(re.findall(r"use\('([a-z-]+)'\)", site))
+    assert named == USES, named ^ USES
+    assert config.COUNTER == "https://glasovi.zailiprotiv.rs"

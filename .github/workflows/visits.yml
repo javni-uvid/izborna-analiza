@@ -42,6 +42,7 @@ jobs:
             tools/vitals.py
             tools/search.py
             tools/blocked.py
+            tools/uses.py
           sparse-checkout-cone-mode: false
       - name: Read
         env:
@@ -67,6 +68,9 @@ jobs:
             echo "::notice::not read: the secrets CLOUDFLARE_ANALYTICS_TOKEN and CLOUDFLARE_ACCOUNT_ID are not set"; exit 0
           fi
           python3 tools/vitals.py "$HOURS"
+      - name: What was used on the pages, by day (the family's counter's sums)
+        if: ${{ !cancelled() }}
+        run: python3 tools/uses.py
       - name: What Google Search showed
         if: ${{ !cancelled() && inputs.search }}
         env:
