@@ -435,10 +435,12 @@ def test_search_leads_to_pages_across_elections(site):
             assert (site / prefix / f"{m[4]}/index.html").exists(), m
             assert 'http-equiv="refresh" content="0; url=../' + m[4] + '/"' in (site / prefix / f"m/{m[1]}.html").read_text(encoding="utf-8")
         for s in data["s"]:
-            mi, number, _, page, k, n, _ = s
+            mi, number, name, page, k, n, _, village, extra = s
             tail = page or re.sub(r'[^0-9A-Za-z_-]', '_', number)
             assert (site / prefix / data["m"][mi][4] / tail / "index.html").exists(), s
             assert 0 <= k <= n
+            # found by its settlement and its address's other words (30 Nov 2026): letters only, none of its name's
+            assert not re.search(r"[0-9]", extra) and not (set(extra.lower().split()) & set(name.lower().split())), s
     data = json.loads((site / "search.json").read_text(encoding="utf-8"))
     assert len(data["s"]) == len(list((site / "s").glob("*.html")))  # one old address per place, each a redirect
     # the cities split into municipalities are found by their own name and open their own page
@@ -447,6 +449,8 @@ def test_search_leads_to_pages_across_elections(site):
     assert {m[1]: m[4] for m in data["m"] if m[1] in ("89010", "70203", "70947", "71340")} == {
         "89010": "novi-sad", "70203": "palilula-beograd", "70947": "grad-pozarevac", "71340": "kostolac"}
     assert "0; url=../novi-sad/" in (site / "novisad/index.html").read_text(encoding="utf-8")  # the run-together spelling
+    # a village's station is found by the village (the phone analysis: "Begeč" found nothing)
+    assert any(s[7] == "Begeč" and data["m"][s[0]][4] == "novi-sad" for s in data["s"])
     flagged = [s for s in data["s"] if s[4]]
     assert flagged and data["s"][:len(flagged)] == flagged  # flagged places first
 
