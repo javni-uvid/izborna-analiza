@@ -464,3 +464,12 @@ against them.
   `src/izbori/static` on the published pages so a CSS fix is measured before it is merged. The **telefon** workflow
   runs it on a runner with Roboto as the system font, as on Android: on zailiprotiv the runner's wider DejaVu Sans
   made pages look wider than 320 px that were not.
+  - **First fixes (29 Nov 2026, rules 78, 82, 83):** every `:hover` style stands under `@media (hover: hover)`, so a
+    tap on a phone does not leave a link or a button looking hovered, and a test keeps it so; the body's size is
+    `1rem`, not `16px`, so the text follows the size the reader chose in the browser; a word longer than its column
+    breaks (`overflow-wrap: break-word` on the body: the home page's "Studentska lista" at the headline's size), the
+    check page's cards have a column that shrinks (`minmax(0, 1fr)`), and under `@media (max-width: 19em)` (no phone
+    matches it at the usual text size; 320 px is 20em) the table of contents, the documents' links, `.nowrap` and
+    the flags' count may wrap. At the browser's text at 2× eleven kinds of page ran past a 390 px screen (to 535 px,
+    the Cyrillic round page): none does now. At the usual size the pages are the same pixel for pixel at 320 and
+    390 px, but for the check page at 320, whose cards were up to 4 px wider than their column and now fit.

@@ -17,13 +17,22 @@ def test_letter_sizes_are_the_scale():
     sizes = {v.strip() for v in re.findall(r"font-size:\s*([^;}]+)", CSS)}
     allowed = {"inherit", "0", "0.8em", "0.85em", "9px", "10px", "11px", "12px"}
     assert {v for v in sizes if not re.fullmatch(r"var\(--t-(\d|h1|d1)\)", v)} <= allowed
-    # nor can the shorthand slip a size past it: the body's 16 px and the map's SVG labels only
-    assert set(re.findall(r"font:\s*([\d.]+(?:rem|px))", CSS)) <= {"16px", "11px"}
+    # nor can the shorthand slip a size past it: the body's 1rem and the map's SVG labels only
+    assert set(re.findall(r"font:\s*([\d.]+(?:rem|px))", CSS)) <= {"1rem", "11px"}
     steps = dict(re.findall(r"--t-(\w+):\s*([^;]+);", CSS))
     family = dict(re.findall(r"--ju-t-(\w+):\s*([^;]+);", OSNOVA))
     assert all(steps[k] == f"var(--ju-t-{k})" for k in family)  # the family's scale, every step of it
     assert family["3"] == "1rem"  # body text is 16 px
-    assert "font: 16px/1.55" in CSS
+    # in rem, not px: the body's text grows when the reader makes the browser's text bigger (phone rule 82)
+    assert "font: 1rem/1.55" in CSS
+
+
+def test_hover_only_where_there_is_a_mouse():
+    """A hover style stays on after a tap on a phone, so each stands under `@media (hover: hover)` (phone rule 78,
+    29 Nov 2026)."""
+    for line in CSS.splitlines():
+        if ":hover" in line:
+            assert line.lstrip().startswith("@media (hover: hover)"), line
 
 
 def _tokens(block: str, family: dict[str, str] | None = None) -> dict[str, str]:
