@@ -1,17 +1,17 @@
 # By hand: the published pages on emulated phones, measured on a runner rather than on the maintainer's computer,
-# which has no memory to spare for a browser over twenty pages (29 Nov 2026, as on javni-uvid/zailiprotiv). Runs
-# tools/telefon_emulacija.py against izbornipodaci.rs as a reader's browser would (a generic User-Agent, a pause
-# between pages, Cloudflare's analytics blocked, so nothing is counted), and uploads what it measured (telefon.json)
-# and the pictures of the pages that failed, for three days. With "grana", the branch's own stylesheets and scripts
-# (src/izbori/static) are served on the published pages, so a fix to the CSS is measured before it is merged. Reads
-# only the published site; needs no secret and writes nothing.
+# which has no memory to spare for a browser over twenty pages (29 Nov 2026). Runs the organization's phone tool
+# (osnova/tools/telefon_emulacija.py) over the pages in tools/telefon.json as a reader's browser would (a generic
+# User-Agent, a pause between pages, the config's counters blocked, so nothing is counted), and uploads what it
+# measured (telefon.json) and the pictures, for three days. With "grana", the branch's own stylesheets and scripts
+# (the config's static_dir) are served on the published pages, so a fix to the CSS is measured before it is merged.
+# Reads only the published site; needs no secret and writes nothing.
 name: telefon
 
 on:
   workflow_dispatch:
     inputs:
       strane:
-        description: "Page names from the tool's list, separated by spaces (empty: one page of every kind)"
+        description: "Page names from tools/telefon.json, separated by spaces (empty: one page of every kind)"
         required: false
         default: ""
         type: string
@@ -21,7 +21,7 @@ on:
         default: "c320,c360,c390,c412,tekst200,razmaci"
         type: string
       grana:
-        description: "Serve this branch's src/izbori/static on the published pages"
+        description: "Serve this branch's static files on the published pages"
         required: false
         default: false
         type: boolean
@@ -42,9 +42,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+          # the tool, the pages, and every folder named static (the config's static_dir among them)
           sparse-checkout: |
-            tools/telefon_emulacija.py
-            src/izbori/static
+            /tools/telefon.json
+            /osnova/tools/telefon_emulacija.py
+            static/
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
@@ -74,9 +76,9 @@ jobs:
           PODESAVANJA: ${{ inputs.podesavanja }}
           GRANA: ${{ inputs.grana }}
         run: |
-          extra=""; if [ "$GRANA" = "true" ]; then extra="--static src/izbori/static"; fi
+          extra=""; if [ "$GRANA" = "true" ]; then extra="--grana"; fi
           # shellcheck disable=SC2086  # the names are words on purpose
-          uv run tools/telefon_emulacija.py _telefon $STRANE --sve --podesavanja "$PODESAVANJA" $extra
+          uv run osnova/tools/telefon_emulacija.py tools/telefon.json _telefon $STRANE --sve --podesavanja "$PODESAVANJA" $extra
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: telefon-json

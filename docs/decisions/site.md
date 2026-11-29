@@ -541,6 +541,11 @@ against them.
     112.6. At the reader's 2× text a block's label stands above its value (#35): beside it a flag's name in Places to
     watch had 112 px and made the page 496 px wide; the columns' widths in rem (15rem, 14rem) hold in no block, and a
     group's heading wraps beside its count. Every page with blocks is 390 px wide at 2× again, in both scripts.
+  - **The phone tool and its rules are the family's (29 Nov 2026, the maintainer: "2 da"; javni-uvid/osnova#12).**
+    This site's copy of the tool is gone: the **telefon** workflow is osnova's template's, and runs
+    `osnova/tools/telefon_emulacija.py` over the pages in `tools/telefon.json` (`sh tools/telefon.sh` locally); the
+    rules are `osnova/design/telefon.md`. The earlier round's municipality page in the list was a 404 since the tool
+    came (`r/567956/m/89010.html`, measured as the 404 page): it is Barajevo's page of Belgrade's 2024 election now.
 - **The family's theme switch, at the foot of every page (29 Nov 2026, the maintainer: "Ujednači prekidače"; he
   named no form, and the form is the conductor's choice: Za ili Protiv's, javni-uvid/osnova#13).** After the family's
   block, "Tema: Svetla · Tamna · Kao na uređaju" (Cyrillic on the Cyrillic pages), the texts from osnova's

@@ -1,0 +1,35 @@
+{
+ "site": "https://izbornipodaci.rs/",
+ "static_dir": "src/izbori/static",
+ "block": [
+  "cloudflareinsights",
+  "/cdn-cgi/rum"
+ ],
+ "pages": {
+  "pocetna": "",
+  "opstina": "novi-sad/",
+  "mesto": "novi-sad/1/",
+  "izbori-krug": "r/680072/",
+  "istrazi": "explore.html",
+  "pocetna-cir": "cyr/",
+  "opstina-cir": "cyr/novi-sad/"
+ },
+ "all": {
+  "mesto-cir": "cyr/novi-sad/1/",
+  "izbori-krug-cir": "cyr/r/680072/",
+  "grad": "beograd/",
+  "deo-opstine": "novi-sad/grad/",
+  "opstina-ranije": "r/567956/m/70092.html",
+  "izbori": "elections.html",
+  "provera": "r/680072/check.html",
+  "promene": "r/680072/changes.html",
+  "komisije": "r/680072/commissions.html",
+  "naselja": "r/680072/settlements.html",
+  "opstine": "municipalities.html",
+  "za-pracenje": "repeat.html",
+  "vodic": "guide.html",
+  "o-sajtu": "about.html",
+  "404": "404.html",
+  "vodic-cir": "cyr/guide.html"
+ }
+}
