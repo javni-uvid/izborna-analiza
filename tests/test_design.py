@@ -163,6 +163,16 @@ def test_family_bar_and_footer(tmp_path):
         assert fam["family"]["promise"][loc] in foot and f'{fam["family"]["url"][loc]}#nacela' in foot, loc
         assert "<svg" not in bar and "<svg" not in foot[:foot.index("</section>")], loc  # the mark is drawn by CSS
         assert '<link rel="stylesheet" href="' in page and "static/osnova.css" in page, loc
+        # the family's theme switch after its block (29 Nov 2026), the header's own gone; the choice kept under "tema",
+        # this site's old key moved to it once, before the first paint
+        th = fam["family"]["theme"]
+        switch = f'<p class="ju-tema" role="group" aria-label="{th["label"][loc]}" hidden>{th["label"][loc]}: '
+        assert foot.index("</section>") < foot.index(switch) < foot.index("</footer>"), loc
+        for k, v in (("light", "light"), ("dark", "dark"), ("device", "")):
+            assert f'<button type="button" data-tema="{v}">{th[k][loc]}</button>' in foot, loc
+        assert "data-theme-toggle" not in page and "static/tema.js" in page, loc
+        head = page[:page.index("</head>")]
+        assert "s.getItem('tema')" in head and "s.setItem('tema', th); s.removeItem('theme')" in head, loc
 
 
 def test_the_mark_and_the_icons(tmp_path):
