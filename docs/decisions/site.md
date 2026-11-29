@@ -455,3 +455,12 @@ against them.
   600 px and less `.wrap`'s padding took the row's own away, so the search and the language's round switch stood right
   under the family's bar; when osnova takes the bar off a phone's top (its sites stand in the footer's block), they would
   stand at the screen's very edge. 6 px; the same with the bar and without it.
+- **29 Nov 2026, the phone rules of zailiprotiv, measured here (the maintainer, through zailiprotiv's conductor:
+  "Znajući sve ovo o mobilnom web developmentu pokreni ta poboljšanja na izbornipodaci projektu").** The rulebook is
+  zailiprotiv's `docs/decisions/telefon.md` (93 rules, 12 principles, each with its source and how it is checked); it
+  is not copied here while it is proposed for javni-uvid/osnova, where a rule every site keeps belongs. Its tool came
+  with it: `tools/telefon_emulacija.py` with zailiprotiv's measuring script unchanged (one copy's logic, a change made
+  in both until it moves to osnova's tools), this site's pages, and `--static`, which serves a branch's
+  `src/izbori/static` on the published pages so a CSS fix is measured before it is merged. The **telefon** workflow
+  runs it on a runner with Roboto as the system font, as on Android: on zailiprotiv the runner's wider DejaVu Sans
+  made pages look wider than 320 px that were not.
