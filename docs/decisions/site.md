@@ -536,6 +536,11 @@ against them.
     358 px box) is not done yet: a candidate. A list grows on a phone: Novi Sad's 221 stations
     from 2,046 to about 2,240 px, a round's 191 municipalities from 11,083 to 28,588, Commissions' from 7,175 to
     33,383, Municipalities' from 8,181 to 23,927, measured with the branch's CSS on the published pages.
+    On the published pages (runs 46309558022 and 46312848333, Roboto, 390 px) the pages grew in screens: Novi Sad
+    18.6 to 20.4, a round's 26.3 to 46.9, Commissions 12.4 to 43.4, Municipalities 11 to 29.6, Places to watch 50 to
+    112.6. At the reader's 2× text a block's label stands above its value (#35): beside it a flag's name in Places to
+    watch had 112 px and made the page 496 px wide; the columns' widths in rem (15rem, 14rem) hold in no block, and a
+    group's heading wraps beside its count. Every page with blocks is 390 px wide at 2× again, in both scripts.
 - **The family's theme switch, at the foot of every page (29 Nov 2026, the maintainer: "Ujednači prekidače"; he
   named no form, and the form is the conductor's choice: Za ili Protiv's, javni-uvid/osnova#13).** After the family's
   block, "Tema: Svetla · Tamna · Kao na uređaju" (Cyrillic on the Cyrillic pages), the texts from osnova's
