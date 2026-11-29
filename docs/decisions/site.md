@@ -508,3 +508,13 @@ against them.
     A heading jumped to from the contents stops under the row (`scroll-padding-top`, WCAG 2.4.11). At the browser's
     text at 2× the row still scrolls rather than wraps on a phone; a window under 19em on a larger screen wraps it as
     before.
+  - **The header at the reader's 2× text (29 Nov 2026, the maintainer: "1 može po preporuci", direction C2; rule 6).**
+    On a phone with the browser's text at 2×, the site's name is a step smaller, so it stays on one line (18 px of the
+    scale, 14 in Cyrillic and under 380 px, both doubled by the reader's text), and the six tabs are one row that
+    scrolls sideways, as the round's tabs do; at the usual size nothing changes (the query is in em, `19em`, and no
+    phone matches it at 16 px). Measured locally at 844 px: the header took 277–388 px (33–46% of the screen, the name
+    in two lines, the tabs in two to four) and takes 152–165 (18–20%) at 320, 360, 390 and 412 px, in both scripts.
+    With it, a fix: in Cyrillic the short names of two tabs (Координатори, Праћење) were 18 px on a phone beside the
+    others' 14, the wide screen's rule for Cyrillic outranking the phone's; all six are 14.
+    And a fix of the 18 px text's: a document's link that wraps on a phone is one box (`inline-block`), a line tall;
+    broken over two lines, the station page's links fell under WCAG 2.5.8 (1–2 on the Cyrillic one, 0 now).
