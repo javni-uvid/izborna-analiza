@@ -12,6 +12,7 @@ This folder is a copy. It is written in `javni-uvid/osnova` (`shared/design/`): 
 | `fonts/` | Literata (OFL), served by the site itself. |
 | `sites.json` | The family and its sites: address, name and a line on each, in both scripts. |
 | `family.html` | The bar's and the footer block's markup, to be written the same on every site. |
+| `telefon.md` | The rules for pages on a phone, each with its source and how it is checked (`tools/telefon_emulacija.py`). |
 
 ## How a site uses it
 
