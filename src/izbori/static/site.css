@@ -596,7 +596,7 @@ table.villages td b { font-weight: 600; }
   .top-row { gap: 0 8px; padding-top: 6px; }
   /* the six tabs wrap rather than scroll: a tab cut off at the screen's edge looked like none (20 Nov 2026) */
   .main-nav { order: 3; width: 100%; gap: 0 16px; flex-wrap: wrap; white-space: nowrap; }
-  .main-nav a, .main-nav a[data-short]::after { font-size: var(--t-2); }
+  .main-nav a, .main-nav a[data-short]::after, :root:lang(sr-Cyrl) .main-nav a[data-short]::after { font-size: var(--t-2); }  /* Cyrillic's short names too */
   .round-nav { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 0 18px; }
   .band { margin: 0 -16px; padding: 28px 16px 32px; }
   .timeline > li { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -642,7 +642,7 @@ table.villages td b { font-weight: 600; }
   .el-fold summary .el-sum { grid-column: 1 / -1; font-size: var(--t-2); }
   .deck { font-size: var(--t-3); }
   .card { padding: 14px; }
-  .doc { white-space: normal; }  /* a document's name at 18 px is wider than a card at 320 */
+  .doc { white-space: normal; display: inline-block; }  /* a document's name at 18 px is wider than a card at 320; one box a line tall, 24 px and more (2.5.8) */
   /* the page's contents, held at the top while reading, are one row that scrolls sideways: in four rows they covered a
      quarter of the screen (rule 6; the maintainer's pick D2, 29 Nov 2026); a link cut at the edge shows there is more */
   .toc { white-space: nowrap; overflow-x: auto; scrollbar-width: none; line-height: 1.5; padding: 0; }
@@ -922,3 +922,13 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
   .doc, .nowrap, .el-flags { white-space: normal; }
   @media (min-width: 601px) { .toc a { white-space: normal; } }  /* on a phone the row scrolls instead */
 }
+/* The header at the reader's 2x text on a phone (rule 6; the maintainer's pick C2, 29 Nov 2026): the name a step
+   smaller, so it stays on one line, and the six tabs in one row that scrolls sideways, as the round's tabs do; in
+   two rows each they made the whole first screen the header. At the usual size this query matches no phone. */
+@media (max-width: 19em) and (max-width: 600px) {
+  .brand { font-size: var(--t-4); }
+  :root:lang(sr-Cyrl) .brand { font-size: var(--t-2); }  /* the wider Cyrillic name */
+  .main-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .main-nav::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 19em) and (max-width: 380px) { .brand { font-size: var(--t-2); } }
