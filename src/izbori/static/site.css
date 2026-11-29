@@ -516,13 +516,13 @@ table.city-muns tr.subtotal th, table.city-muns tr.total th { text-align: left; 
 .wk-rule { margin: 0; font-size: var(--t-1); color: var(--ink-2); }
 .wk-list { margin: 4px 0 0; padding-left: 16px; font-size: var(--t-2); }
 .wk-list li { margin: 1px 0; }
-.wk-list a { text-decoration: none; }
+.wk-list a { display: inline-block; padding: 2px 0; text-decoration: none; }  /* 24 px apart (WCAG 2.5.8) */
 @media (hover: hover) { .wk-list a:hover { text-decoration: underline; } }
 .wk-more { margin-top: auto; padding-top: 6px; font-size: var(--t-2); font-weight: 600; }
 .wk-unknown .wk-n { display: none; }
 .dev { margin-top: 10px; }
 .dv { display: grid; grid-template-columns: 220px minmax(0, 1fr) 96px; gap: 0 12px; align-items: center; font-size: var(--t-2); padding: 3px 0; border-bottom: 1px solid var(--surface); }
-.dv .lab { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; }
+.dv .lab { min-width: 0; text-decoration: none; }
 @media (hover: hover) { .dv .lab:hover { text-decoration: underline; } }
 .dv .ax { position: relative; height: 16px; }
 .dv .ax::before { content: ""; position: absolute; left: var(--avg, 50%); top: -4px; bottom: -4px; border-left: 2px solid var(--ink); z-index: 1; }
@@ -718,7 +718,7 @@ table.history .flag { font-size: var(--t-2); }
 table.history .ctrl, table.history p { margin: 4px 0 0; }
 .top3 { list-style: none; padding: 0; margin: 0; min-width: 12rem; }
 .top3 li { display: flex; gap: 8px; justify-content: space-between; align-items: baseline; }
-.t3-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 16rem; }
+.t3-name { max-width: 16rem; min-width: 0; }
 .t3-pct { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .joined { white-space: nowrap; }
 table.places td:nth-child(2) { min-width: 14rem; }
@@ -871,7 +871,7 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
 .ex-more { margin: 8px 0 0; }
 .ex-h { font-family: var(--sans); font-size: var(--t-3); font-weight: 600; margin: 22px 0 6px; }
 .ex-list { margin: 8px 0 0; }
-.ex-table td a { font-weight: 600; }
+.ex-table td a { font-weight: 600; display: inline-block; padding: 3px 0; }  /* 24 px apart (WCAG 2.5.8) */
 .ex-all { margin: 6px 0 0; }
 .ex-map-wrap { display: grid; gap: 16px 28px; }
 .ex-off { margin: 8px 0 0; max-width: 600px; }

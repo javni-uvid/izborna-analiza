@@ -473,3 +473,12 @@ against them.
     the flags' count may wrap. At the browser's text at 2× eleven kinds of page ran past a 390 px screen (to 535 px,
     the Cyrillic round page): none does now. At the usual size the pages are the same pixel for pixel at 320 and
     390 px, but for the check page at 320, whose cards were up to 4 px wider than their column and now fit.
+  - **Names whole, targets apart (29 Nov 2026, rules 4 and 22):** the three lists in the tables across elections
+    (`.t3-name`) and the polling stations beside the bars of "my list by station" (`.dv .lab`) wrap instead of being
+    cut with an ellipsis. On Android's Roboto, wider than Windows' font, "1. ALEKSANDAR VUČIĆ …" and "BM 205 MZ
+    "SAJLOVO"" were cut at every width. The stations in the weak spots' lists and the places in Explore's table
+    stand 24 px apart (WCAG 2.5.8), where 19 px links in rows close together failed it. The small settlements and
+    municipalities on the maps stay under 24 px, as 2.5.8 allows where the same is reached otherwise: each has its
+    row in the table under the map. The family's "Javni uvid" in the footer is osnova's (`osnova.css`). Holding a wide table's first column as it scrolls was tried and left out: in some tables
+    the first column is a ballot number, and holding it scrolls the list's name away. Which column to hold is a
+    choice per table.
