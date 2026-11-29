@@ -86,7 +86,8 @@ rules, changed as readers show otherwise, unlike the principles in AGENTS.md. A 
 against them.
 
 1. **One scale of letter sizes.** A size is a step of the scale (`--t-1` … `--t-8`, `--t-h1`, `--t-d1` in
-   `site.css`, zailiprotiv's own); body text is 16 px; grey (`--ink-2`) is for what is secondary. A test
+   `site.css`, zailiprotiv's own); body text is 16 px, and 18 on a phone (29 Nov 2026, the maintainer: "1 može po
+   preporuci", direction A2 of the phone gallery); grey (`--ink-2`) is for what is secondary. A test
    (`tests/test_design.py`) refuses a size outside the scale; an SVG's labels in px are the exception.
 2. **A colour means a kind of content, never a list's merit.** Navy ink on a white page (the palette of 8 Nov 2026,
    back since 22 Nov 2026), navy-grey for what is secondary, navy-tinted cards, the data in navy (bars, meters, the
@@ -488,3 +489,14 @@ against them.
     meaning kept. Left long on purpose: the law's conditions in the guide (the sample check, Art. 112; a member
     proposed for one election only, Art. 95 ZLI), where a split would loosen what the article says; the lines of
     data (controllers by list, addresses, the settlements each list leads in), which are lists and not sentences.
+  - **Reading text 18 px on a phone, nothing under 14 (29 Nov 2026, the maintainer: "1 može po preporuci", direction
+    A2 of the gallery in `zailiprotiv-dirigent\izborna-telefon\galerija\`; rules 13, 14 and 15; as on
+    zailiprotiv).** Up to 600 px the scale's steps are remapped, so every rule keeps its step: 16 becomes 18 (`--t-3`,
+    and the body), 12.8 becomes 14 (`--t-1`); 14, the tables' and the side lines', stays, and so do the larger steps.
+    The page's title is 30 px on a phone (`--t-7`, 1.7 times the text; it was 24, 1.5 times). The Cyrillic name in
+    the header under 380 px stays 16, so the header's row still fits. A document's link may wrap on a phone: at 18 px
+    "Zapisnik (ponovno glasanje)" made the check page 326 px wide at 320. Measured on the runner with Roboto (runs
+    46304031502 and the last on the branch), eight kinds of page at 320 and 390 px and at 2× text: nothing wider than
+    the screen; characters under 14 px from 3–27% of a page to 1–3% (the maps' and charts' own labels, 11–12 px in
+    their SVG, are what is left); sizes in a page's content from 4–9 to 3–7; pages 3–10% longer (the guide 25.3 →
+    29.3 screens at 390, Novi Sad's page 18.3 → 18.7). What is under 16 is the tables, at 14 as before.

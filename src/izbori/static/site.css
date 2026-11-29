@@ -582,10 +582,14 @@ table.stations td b { font-weight: 600; }
 table.villages td b { font-weight: 600; }
 
 /* phones: big touch targets, one column */
+/* Reading on a phone (29 Nov 2026, the maintainer: "1 može po preporuci", direction A2, as on javni-uvid/zailiprotiv):
+   running text 18 px, nothing under 14. The scale's steps are remapped, so every rule keeps its step: 16 becomes 18,
+   12.8 becomes 14; 14 (the tables, side lines) and the larger steps stay. */
+@media (max-width: 600px) { :root { --t-1: var(--ju-t-2); --t-3: var(--ju-t-4); } body { font-size: var(--t-3); } }
 @media (max-width: 600px) {
   .wrap { padding: 0 16px; }
   .ju-bar-in { padding: 0 16px; }
-  h1 { font-size: var(--t-6); }
+  h1 { font-size: var(--t-7); }  /* 30 px, 1.7 times the text (phone rule 15) */
   h2 { font-size: var(--t-5); }
   .brand { font-size: var(--t-5); gap: .35em; }
   /* .wrap above takes the row's own room away; some of it back, so nothing stands at the screen's very edge */
@@ -638,6 +642,7 @@ table.villages td b { font-weight: 600; }
   .el-fold summary .el-sum { grid-column: 1 / -1; font-size: var(--t-2); }
   .deck { font-size: var(--t-3); }
   .card { padding: 14px; }
+  .doc { white-space: normal; }  /* a document's name at 18 px is wider than a card at 320 */
 }
 @media print {
   header.top, .filters, .round-nav, .foot, .theme-toggle, .crumbs, .tools, button.more { display: none; }
@@ -902,7 +907,7 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
 @media (max-width: 380px) {
   .brand { font-size: var(--t-4); gap: .3em; } .brand-mark { width: 1.25em; height: 1.25em; }
   .menu summary { padding: 0 6px; gap: 4px; }
-  :root:lang(sr-Cyrl) .brand { font-size: var(--t-3); }  /* the wider Cyrillic name */
+  :root:lang(sr-Cyrl) .brand { --t-3: var(--ju-t-3); font-size: var(--t-3); }  /* the wider Cyrillic name, 16 px */
 }
 
 /* The reader's text at 2x (phone rule 83, 29 Nov 2026): what stays on one line at the usual size may wrap. A query in
