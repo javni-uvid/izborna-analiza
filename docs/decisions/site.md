@@ -411,6 +411,16 @@ against them.
   same site got `about.html`, another origin nothing; a test keeps the meta). The about page, the footer and the home
   page now say "only sums: visits to each page, and from which of our pages to which" (Cyrillic: "само збирове:
   посете по страници и са које наше странице на коју"); principle 5's exception in AGENTS.md says it with his words.
+- **30 Nov 2026, visits reads what Za ili Protiv's reads** (the maintainer: "Želim što detaljniju analizu kao na
+  zailiprotiv", 29 Nov). Compared with javni-uvid/zailiprotiv's `tools/visits.py`, `vitals.py` and `blocked.py`: this
+  site's `vitals.py` already had all of its (by device, by kind of page, the elements to blame under the line). Added:
+  which site sent readers to which page on which day ("Came from, by day"), and, with the input `blocked`,
+  `tools/blocked.py`: what Cloudflare stopped (its security events summed, and what search engines' crawlers got),
+  and, this site's own, the zone's requests by cache status and kind of file, and by network (a network, not a person:
+  GitHub's runners are Microsoft's, AS8075, so our own measuring shows). It asks with the read-only analytics token,
+  which reads the account's Web Analytics but not the zone yet: the maintainer adds Zone: Read and Zone → Analytics:
+  Read on izbornipodaci.rs to that token by hand (Cloudflare → My Profile → API Tokens), and until then the step says
+  so. Nothing on the pages changes.
 - **22 Nov 2026, how fast the pages are.** **visits** also prints Core Web Vitals as Cloudflare Web Analytics
   measured them (`tools/vitals.py`, from zailiprotiv's): LCP, INP and CLS as shares of loads good, middling and poor,
   by device and by kind of page in Latin and Cyrillic (home, municipality or city, polling station across elections,

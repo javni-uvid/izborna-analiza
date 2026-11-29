@@ -38,6 +38,22 @@ def groups(dimension: str, variables: dict, limit: int = 40, order: str = "count
     return ask(query, variables).get("rows", [])
 
 
+def came_from(variables: dict) -> None:
+    """The day a visit came from another site and the page it came to: which day's post brought readers where (29 Nov
+    2026, as javni-uvid/zailiprotiv's). Not the other site's page: browsers send only its host. Sums of three or more."""
+    print("\nCame from, by day  (page views / visits; the other site -> our page)")
+    shown = 0
+    for r in groups("refererHost date requestPath", variables, 200):
+        d = r["dimensions"]
+        host = d["refererHost"] or ""
+        if r["count"] < LEAST or not host or host in HOSTS:
+            continue
+        print(f"  {r['count']:>6} {r['sum']['visits']:>6}  {d['date']}  {host}  ->  {d['requestPath']}")
+        shown += 1
+        if shown == 40:
+            break
+
+
 def inside(variables: dict) -> None:
     """From which of our pages to which (29 Nov 2026, as javni-uvid/zailiprotiv's of 28 Nov): page views whose
     referrer is this site, summed by the page it came from and the page opened. A browser sends its own site's whole
@@ -77,6 +93,7 @@ def main(hours: int) -> None:
         for r in groups(dim, variables, limit):
             if r["count"] >= LEAST:
                 print(f"  {r['count']:>6} {r['sum']['visits']:>6}  {r['dimensions'][dim] or '(none)'}")
+    came_from(variables)
     inside(variables)
     print("\nBy hour, UTC  (page views / visits)")
     for r in groups("datetimeHour", variables, hours + 2, "datetimeHour_ASC"):
