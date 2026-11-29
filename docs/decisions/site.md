@@ -482,3 +482,9 @@ against them.
     row in the table under the map. The family's "Javni uvid" in the footer is osnova's (`osnova.css`). Holding a wide table's first column as it scrolls was tried and left out: in some tables
     the first column is a ballot number, and holding it scrolls the list's name away. Which column to hold is a
     choice per table.
+  - **Sentences of at most 25 words (29 Nov 2026, rule 72; splitting needs no approval, as on zailiprotiv):** 30 of
+    the site's own sentences over 25 words were split where they already broke, at a colon, a semicolon or an "a"
+    (About 7, Commissions 7, the guide 11, Settlements 2, Explore 1, Places to watch 2), with their words and
+    meaning kept. Left long on purpose: the law's conditions in the guide (the sample check, Art. 112; a member
+    proposed for one election only, Art. 95 ZLI), where a split would loosen what the article says; the lines of
+    data (controllers by list, addresses, the settlements each list leads in), which are lists and not sentences.
