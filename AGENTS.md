@@ -70,6 +70,10 @@ These are the project's promises to its readers. Never change them without the m
      per page) when the build has its site token (`config.ANALYTICS_TOKEN`, from the repository's variable
      `CLOUDFLARE_ANALYTICS_SITE_TOKEN`); the tests let this one script through; the footer, the home page and the
      about page say so. The edge's own counts come from Cloudflare's proxy in front of the site.
+   - **and from which of our pages to which, as sums** (29 Nov 2026, the maintainer: "Promeni sve što treba"): the
+     pages send their address only to the site's own pages (`<meta name="referrer" content="same-origin">`, until
+     then `no-referrer`), never to another site, so Cloudflare Web Analytics sums which page a reader opened from
+     which; the same three places say so.
 6. **The observer target list stays private.** It is never committed or built in GitHub Actions, because anyone
    with a GitHub account can download a public repository's build outputs.
 
