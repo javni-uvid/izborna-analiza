@@ -61,3 +61,10 @@
 .ju-foot li a { color: var(--ju-fg); font-weight: 600; text-underline-offset: 2px; }
 .ju-foot li span { display: block; }
 @media print { .ju-foot { display: none; } }
+
+/* The reader's theme, after the footer block: three buttons, the one chosen marked (aria-pressed). */
+.ju-tema { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 1rem 0 .4rem; color: var(--ju-muted); font: var(--ju-t-2)/1.5 var(--ju-sans); }
+.ju-tema button { min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--ju-line); border-radius: 999px; background: var(--ju-bg); color: var(--ju-fg); font: inherit; cursor: pointer; }
+.ju-tema button[aria-pressed="true"] { border-color: var(--ju-fg); font-weight: 700; }
+.ju-tema[hidden] { display: none; }  /* without the script the page simply follows the device */
+@media print { .ju-tema { display: none; } }
