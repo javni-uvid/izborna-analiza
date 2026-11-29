@@ -62,7 +62,7 @@
 <section id="opstine">
   <div class="sec-head"><h2>{{ t('city_municipalities_heading') }}</h2><span class="muted">{{ t('city_municipalities_note') }}</span></div>
   <div class="table-wrap">
-  <table class="compact city-muns">
+  <table class="compact city-muns blocks">
     <thead><tr><th>{{ t('municipality') }}</th><th class="num">{{ t('stations') }}</th><th class="num">{{ t('registered') }}</th><th class="num">{{ t('turnout') }}</th><th class="num">{{ t('invalid') }}</th><th>{{ t('vi_col_first') }}</th><th class="num">{{ t('flagged') }}</th></tr></thead>
     <tbody>
     {% for g in groups %}
@@ -85,6 +85,9 @@
     <tfoot><tr class="total"><th>{{ t('city_total') }}</th><td class="num">{{ i(total.stations) }}</td><td class="num">{{ i(total.registered) }}</td><td class="num">{{ pct(total.turnout, 1) }}</td><td class="num">{{ pct(total.invalid, 1) }}</td><td>{% if mtop %}{{ name(mtop[0].label) }} <span class="muted">{{ pct(mtop[0].share, 1) }}</span>{% endif %}</td><td class="num">{{ i(total.flagged) }}</td></tr></tfoot>
   </table>
   </div>
+  {{ mx.blocks_style('table.city-muns', [(':first-child', none, 'name'), (':nth-child(2)', t('stations'), 'pair'),
+    (':nth-child(3)', t('registered'), 'pair'), (':nth-child(4)', t('turnout'), 'pair'), (':nth-child(5)', t('invalid'), 'pair'),
+    (':nth-child(6)', t('vi_col_first'), 'line'), (':nth-child(7)', t('flagged'), 'pair')]) }}
 </section>
 
 {% if history|length > 1 %}

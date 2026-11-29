@@ -132,7 +132,7 @@
   <h2>{{ t('municipalities_heading') }}</h2>
   <label class="filter">{{ t('search_mun') }} <input type="search" data-filter="#mun-table" autocomplete="off"></label>
   <div class="table-wrap">
-  <table class="compact" id="mun-table">
+  <table class="compact blocks" id="mun-table">
     <thead><tr>
       <th>{{ t('municipality') }}</th><th>{{ t('district') }}</th><th class="num">{{ t('stations') }}</th>
       <th class="num" data-sort>{{ t('turnout') }}</th><th class="num" data-sort>{{ t('invalid') }}</th>
@@ -153,6 +153,9 @@
     </tbody>
   </table>
   </div>
+  {{ mx.blocks_style('#mun-table', [(':first-child', none, 'name'), (':nth-child(2)', none, 'name'),
+    (':nth-child(3)', t('stations'), 'pair'), (':nth-child(4)', t('turnout'), 'pair'), (':nth-child(5)', t('invalid'), 'pair'),
+    (':nth-child(6)', t('flagged'), 'pair'), (':nth-child(7)', t('flagged_share'), 'pair')]) }}
   <p><a href="{{ link(base + 'commissions.html') }}">{{ t('cm_link') }}</a></p>
 </section>
 

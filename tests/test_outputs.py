@@ -513,7 +513,7 @@ def test_municipality_page_for_coordinators(site, archive):
     assert heads[:7] == ["Kako se opština poredi", "Slabe tačke", "Moja lista po mestima", "Rezultat u opštini",
                          "Kako je glasalo svako naselje", "Biračka mesta", "Sve liste na svim biračkim mestima"]
     assert re.search(r'<p class="vi-summary">Od \d+ naselja, .* je prva u ', page)
-    assert '<table class="villages" id="village-list" data-first="12"' in page
+    assert '<table class="villages blocks" id="village-list" data-first="12"' in page
     cards = re.findall(r'<div class="wk[^"]*">\s*<h3>([^<]+)</h3>', page)
     assert cards == ["Upozorenja na više izbora", "Jednoglasnost uz visoku izlaznost", "Bez kontrolora moje liste",
                      "Nagli rast upisanih", "Izlaznost daleko od okoline", "Nema primedbi, a brojke odskaču"]

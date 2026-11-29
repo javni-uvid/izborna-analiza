@@ -356,6 +356,16 @@
     });
   });
 
+  // A table shown as a block per row on a phone keeps its roles for a screen reader, which a block's display takes
+  // away in some browsers (29 Nov 2026, site.css "table.blocks").
+  document.querySelectorAll('table.blocks').forEach((table) => {
+    table.setAttribute('role', 'table');
+    table.querySelectorAll('thead, tbody').forEach((g) => g.setAttribute('role', 'rowgroup'));
+    table.querySelectorAll('tr').forEach((r) => r.setAttribute('role', 'row'));
+    table.querySelectorAll('thead th').forEach((h) => h.setAttribute('role', 'columnheader'));
+    table.querySelectorAll('tbody td').forEach((c) => c.setAttribute('role', 'cell'));
+  });
+
   // Click a column header marked data-sort: largest first, click again for smallest first.
   document.querySelectorAll('table').forEach((table) => {
     const heads = [...table.querySelectorAll('thead th')];

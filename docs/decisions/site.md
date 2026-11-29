@@ -518,3 +518,21 @@ against them.
     others' 14, the wide screen's rule for Cyrillic outranking the phone's; all six are 14.
     And a fix of the 18 px text's: a document's link that wraps on a phone is one box (`inline-block`), a line tall;
     broken over two lines, the station page's links fell under WCAG 2.5.8 (1–2 on the Cyrillic one, 0 now).
+  - **A wide table read a row at a time is a block per row on a phone (29 Nov 2026, the maintainer: "1 može po
+    preporuci", direction B3; rules 36 and 54).** In a scrolling box, a number scrolled away from its row's name could
+    not be told apart. On a phone each row is a block: its name first (a station's number beside it), then every
+    number with its column's name, two to a line, and the flags on a line of their own. The tables: the
+    municipality's polling stations, settlements and places across elections, a city's municipalities, a round's municipalities, Commissions,
+    Municipalities, and both of Places to watch (the stations by group, and the municipalities, where the national
+    share is in each election's label). The column names are the page's own: the template writes a short style
+    after each table (`mx.blocks_style`), so no cell carries its label, and a cell that shifts after a `colspan` is
+    named by what it holds. It stays a table: on a wide screen as before, and for a screen reader `site.js` gives it
+    the table's roles, which a block's display takes away in some browsers. Its header row is hidden, but for the
+    columns that sort, which stay as a row of buttons. "Show more" and the filters hide rows as before. Left as
+    tables, on purpose: a round's results by list and the votes of every list at every station (matrices, read
+    across and down), the settlements' comparison (`sx`, read down its columns), the guide's (already blocks), and
+    Changes and the file's snapshots, a few columns at most 22 px wider than a phone's box: Changes as blocks
+    doubled in length (3,503 to 7,425 px) for nothing that was hidden. The list of elections (`ledger`, 632 px in a
+    358 px box) is not done yet: a candidate. A list grows on a phone: Novi Sad's 221 stations
+    from 2,046 to about 2,240 px, a round's 191 municipalities from 11,083 to 28,588, Commissions' from 7,175 to
+    33,383, Municipalities' from 8,181 to 23,927, measured with the branch's CSS on the published pages.

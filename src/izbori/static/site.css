@@ -751,6 +751,31 @@ table.places td:nth-child(2) { min-width: 14rem; }
   .t3-name { max-width: 70vw; }
 }
 
+/* A wide table read a row at a time is a block per row on a phone (the maintainer's pick B3, 29 Nov 2026; rules 36
+   and 54): the row's name first, then every number with its column's name, two to a line. The names come from the
+   page itself, a short style the template writes after the table (`mx.blocks_style`), so no cell carries its label;
+   the kinds of cell are there too. It stays a table for a screen reader (site.js gives it the table's roles, which
+   a block's display would take away), and on a wide screen. The header row is hidden but for its sort buttons. */
+@media (max-width: 600px) {
+  .table-wrap:has(> table.blocks) { overflow: visible; border: 0; border-radius: 0; }
+  table.blocks, table.blocks tbody, table.blocks tfoot { display: block; background: none; }
+  table.blocks thead { display: block; }
+  table.blocks thead tr { display: flex; flex-wrap: wrap; gap: 0 18px; border-bottom: 1px solid var(--grid); }
+  table.blocks thead th { display: block; padding: 0; border: 0; }
+  table.blocks thead th:not([data-sort]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.blocks thead:not(:has(th[data-sort])) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.blocks th button.sort { min-height: 44px; }
+  table.blocks :is(tbody, tfoot) tr { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--grid); }
+  table.blocks tbody tr[hidden] { display: none; }
+  table.blocks tr.flagged { box-shadow: inset 3px 0 var(--critical); padding-left: 12px; }
+  table.blocks tr.flagged td:first-child { box-shadow: none; }
+  table.blocks :is(tbody, tfoot) th { flex: 1 1 60%; padding: 0; border: 0; text-align: left; white-space: normal; }  /* a group's, a subtotal's name */
+  table.blocks thead th .small { display: none; }  /* a column's note is in each cell's label instead */
+  table.blocks td { display: block; flex: 1 1 calc(50% - 10px); min-width: 0; padding: 0; border: 0; text-align: right; white-space: normal; }
+  table.blocks td::before { float: left; margin-right: 8px; color: var(--ink-2); font-size: var(--t-2); font-weight: 400; text-align: left; }
+  table.blocks td.warn { padding: 0 4px; }
+}
+
 /* votes made readable */
 .vote-list { list-style: none; padding: 0; margin: 10px 0 20px; max-width: 820px; }
 .vote-list li { display: grid; grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr) 4.5em 4.2em 7.5em; grid-template-areas: "name bar n pct ref"; gap: 2px 14px; align-items: center; padding: 7px 0; border-top: 1px solid var(--grid); }

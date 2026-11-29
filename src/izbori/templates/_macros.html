@@ -148,3 +148,22 @@
 </div>
 <p><a class="button" href="{{ href }}">{{ t('see_all_flags') }}</a></p>
 {% endmacro %}
+
+{# A wide table as a block per row on a phone (the maintainer's pick B3, 29 Nov 2026; the rules in site.css under
+   "table.blocks"). `table` is the table's selector; `cells` are (a selector of cells within a row, the label shown
+   before the value or none, the kind): 'pair' a label and its value, two to a line; 'line' the same on a line of
+   its own; 'wide' a line of its own with its label above, left out when it holds nothing; 'lead' the row's number
+   beside its name; 'name' the row's name, without a label. Later entries win, so a cell that shifts (after a
+   colspan) is named by what it holds. In the page's own language and script; nothing on a wide screen. #}
+{% macro blocks_style(table, cells) %}<style>@media (max-width: 600px) {
+{%- for sel, label, kind in cells %}{% set c = table ~ ' td' ~ sel %}{% set q = '"' ~ (label|string|replace('\\', '\\\\')|replace('"', '\\"')|replace('<', '\\3c ')) ~ '"' %}
+{%- if kind == 'lead' %}
+{{ c }} { flex: 0 0 auto; display: block; font-weight: 600; } {{ c }}::before { content: {{ (q ~ ' " "')|safe }}; }
+{%- else %}
+{{ c }}::before { content: {{ (q if label else 'none')|safe }}; }{% endif %}
+{%- if kind == 'lead' %}
+{%- elif kind == 'name' %} {{ c }} { flex: 1 1 60%; display: block; text-align: left; }
+{%- elif kind == 'line' %} {{ c }} { flex-basis: 100%; }
+{%- elif kind == 'wide' %} {{ c }} { flex-basis: 100%; display: block; text-align: left; } {{ c }}::before { display: block; float: none; margin-bottom: 2px; } {{ c }}:not(:has(*)) { display: none; }
+{%- endif %}{% endfor %}
+}</style>{% endmacro %}
