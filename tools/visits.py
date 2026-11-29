@@ -1,4 +1,5 @@
-"""What Cloudflare Web Analytics counted on izbornipodaci.rs: pages, where visitors came from, devices, hours.
+"""What Cloudflare Web Analytics counted on izbornipodaci.rs: pages, where visitors came from, from which of our
+pages to which, devices, hours.
 
 Asked of Cloudflare's GraphQL analytics by the **visits** workflow, with a token that only reads the account's
 analytics (taken from javni-uvid/zailiprotiv's, 22 Nov 2026). Only sums are printed, and a row seen fewer than three
@@ -37,6 +38,29 @@ def groups(dimension: str, variables: dict, limit: int = 40, order: str = "count
     return ask(query, variables).get("rows", [])
 
 
+def inside(variables: dict) -> None:
+    """From which of our pages to which (29 Nov 2026, as javni-uvid/zailiprotiv's of 28 Nov): page views whose
+    referrer is this site, summed by the page it came from and the page opened. A browser sends its own site's whole
+    address as the referrer (only another site's is cut to the host), so this is what readers open next from a page,
+    as sums: nothing about any one reader, and no row seen fewer than three times. While the pages say
+    `<meta name="referrer" content="no-referrer">` a browser sends none even within the site, and this finds nothing:
+    the total line says so (docs/decisions/site.md, 29 Nov 2026)."""
+    print("\nFrom our page to our page  (page views; the page it came from -> the page opened)")
+    shown = total = few = 0
+    rows = groups("refererHost refererPath requestPath", variables, 400)
+    for r in rows:
+        d = r["dimensions"]
+        if (d["refererHost"] or "") not in HOSTS or (d["refererPath"] or "/") == (d["requestPath"] or "/"):
+            continue  # another site's, or the same page again (a reload, a link within it)
+        total += r["count"]
+        if r["count"] < LEAST:
+            few += r["count"]
+        elif shown < 60:
+            print(f"  {r['count']:>6}  {d['refererPath'] or '/'}  ->  {d['requestPath']}")
+            shown += 1
+    print(f"  ({total} page views from one of our pages to another; {few} of them in pairs seen fewer than {LEAST} times)")
+
+
 def main(hours: int) -> None:
     until = datetime.now(timezone.utc)
     since = until - timedelta(hours=hours)
@@ -53,6 +77,7 @@ def main(hours: int) -> None:
         for r in groups(dim, variables, limit):
             if r["count"] >= LEAST:
                 print(f"  {r['count']:>6} {r['sum']['visits']:>6}  {r['dimensions'][dim] or '(none)'}")
+    inside(variables)
     print("\nBy hour, UTC  (page views / visits)")
     for r in groups("datetimeHour", variables, hours + 2, "datetimeHour_ASC"):
         if r["count"] >= LEAST:
