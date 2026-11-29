@@ -340,6 +340,53 @@
     });
   });
 
+  // Uses counted (30 Nov 2026, the maintainer's exception to principle 5): a sum per day for each of a fixed list of
+  // uses, in the family's counter (body's data-brojac, there only when the build counts visits). Sent is the use's
+  // name and nothing else, each at most once per page opened: no words searched for, no place, no list, no mark of the
+  // reader. Without the address nothing is sent; the pages work the same.
+  const counter = document.body.dataset.brojac || '';  // only an https host with no path is used (below)
+  const sent = new Set();
+  const use = (what) => {
+    if (!/^https:\/\/[a-z0-9.-]+$/.test(counter) || sent.has(what)) return;
+    sent.add(what);
+    try {
+      fetch(counter + '/e', { method: 'POST', mode: 'no-cors', keepalive: true, credentials: 'omit',
+        headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ e: 'izbori.' + what }) }).catch(() => {});
+    } catch (e) { /* an old browser: nothing counted */ }
+  };
+  // what a tap on these is counted as (the six tabs by their page)
+  const TAPS = [
+    ['form[data-search] [data-search-results] a', 'pretraga-klik'], ['.main-nav a[href$="index.html"]', 'meni-pocetna'],
+    ['.main-nav a[href$="elections.html"]', 'meni-izbori'], ['.main-nav a[href$="municipalities.html"]', 'meni-koordinatori'],
+    ['.main-nav a[href$="repeat.html"]', 'meni-pracenje'], ['.main-nav a[href$="explore.html"]', 'meni-analize'],
+    ['.main-nav a[href$="guide.html"]', 'meni-vodic'], ['.el-strip a', 'traka'], ['.toc a', 'sadrzaj'], ['.crumbs a', 'mrvice'],
+    ['button.sort', 'sortiranje'], ['button.more', 'vise'], ['[data-print]', 'stampa'], ['[data-table-csv]', 'csv'],
+    ['[data-map-png]', 'slika'], ['a.doc', 'dokument'], ['[data-forget]', 'zaboravi'], ['.smap path[data-set]', 'mapa'],
+    ['[data-tema]', 'tema'], ['.langs a', 'pismo'], ['.ex-qlist a', 'istrazi-pitanje'],
+  ];
+  document.addEventListener('click', (e) => {
+    for (const [sel, what] of TAPS) if (e.target.closest && e.target.closest(sel)) { use(what); return; }
+  }, { capture: true });
+  // what typing or choosing in these is counted as: the search, a list's filter, "my list", the home page's municipality
+  const CHANGES = [['form[data-search] input', 'pretraga'], ['input[data-filter]', 'filter'],
+    ['form[data-filter-cards]', 'filter'], ['form[data-filter-rows]', 'filter'], ['[data-mine-bar] select', 'moja-lista'],
+    ['form[data-pick-municipality] select', 'vrata-opstina']];
+  ['input', 'change'].forEach((kind) => document.addEventListener(kind, (e) => {
+    for (const [sel, what] of CHANGES) if (e.target.closest && e.target.closest(sel)) { use(what); return; }
+  }, { capture: true }));
+  // a search that found nothing: the field has three letters or more and, a moment later, no result to open
+  const field = document.querySelector('form[data-search] input');
+  if (field) {
+    let wait = 0;
+    field.addEventListener('input', () => {
+      clearTimeout(wait);
+      wait = setTimeout(() => {
+        const box = document.querySelector('form[data-search] [data-search-results]');
+        if (field.value.trim().length >= 3 && box && !box.querySelector('a')) use('pretraga-prazno');
+      }, 1500);
+    });
+  }
+
   // A table shown as a block per row on a phone keeps its roles for a screen reader, which a block's display takes
   // away in some browsers (29 Nov 2026, site.css "table.blocks").
   document.querySelectorAll('table.blocks').forEach((table) => {

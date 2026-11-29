@@ -105,6 +105,7 @@ class Site:
             "kind_name": lambda k: kind_name(k, loc),
             "check_name": lambda c: check_name(c, loc), "check_rule": lambda c: check_rule(c, loc, RULES),
             "analytics": config.ANALYTICS_TOKEN,
+            "counter": config.COUNTER if config.ANALYTICS_TOKEN else "",  # uses counted (site.js)
             # Javni uvid's bar, footer block and theme switch (family.py)
             "family_bar": family.bar, "family_foot": family.foot, "family_theme": family.theme,
             "repo_url": REPO_URL, "rik_url": RIK_PUBLIC, "feed_href": root + ("feed.en.xml" if loc == "en"

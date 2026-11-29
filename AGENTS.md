@@ -74,6 +74,14 @@ These are the project's promises to its readers. Never change them without the m
      pages send their address only to the site's own pages (`<meta name="referrer" content="same-origin">`, until
      then `no-referrer`), never to another site, so Cloudflare Web Analytics sums which page a reader opened from
      which; the same three places say so.
+   - **uses counted** (30 Nov 2026, the maintainer: "Slobodno kači za ovo bez mog odobrenja", for this site's
+     analytics; and "Odobravam brojace"): a sum per day for each of a fixed list of uses (a search, a filter typed, a table sorted, a map
+     tapped, a document opened, a tab taken, the script or theme switched; `site.js`), in the family's counter, the
+     Worker javni-uvid/zailiprotiv keeps (`config.COUNTER`), which keeps nothing else: the page sends only the use's
+     name, at most once per page opened, without cookies or the page's address; no device's mark, no words searched
+     for, no place, nothing about who. Only when the build counts visits; the about page lists them ("What the site
+     counts"), the footer and the home page say so; `test_only_the_uses_leave_the_page` keeps the scripts to the
+     site's own files and this.
 6. **The observer target list stays private.** It is never committed or built in GitHub Actions, because anyone
    with a GitHub account can download a public repository's build outputs.
 

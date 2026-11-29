@@ -13,7 +13,7 @@
   <li><strong>A flag is a question, not a verdict.</strong> It means the numbers are unusual and the minutes are worth a look. It is never an accusation.</li>
   <li><strong>Flags come from primary sources only:</strong> RIK's files and documents. A news report about a specific polling station can appear next to it as a note, marked as unconfirmed; a note never creates a flag.</li>
   <li><strong>No personal data.</strong> The minutes carry board members' names and signatures, so this site links to RIK's copies and never re-hosts or transcribes them.</li>
-  <li><strong>Nothing from third parties.</strong> No cookies, fonts or scripts from other servers{% if analytics %}, with one exception: visits are counted by Cloudflare Web Analytics, which sets no cookies and follows no one, only sums: visits to each page, and from which of our pages to which{% else %}, and no analytics{% endif %}.</li>
+  <li><strong>Nothing from third parties.</strong> No cookies, fonts or scripts from other servers{% if analytics %}, with one exception: visits are counted by Cloudflare Web Analytics, which sets no cookies and follows no one, only sums: visits to each page, and from which of our pages to which; our counter counts a few uses, only as a sum per day (<a href="#brojanje">what the site counts</a>){% else %}, and no analytics{% endif %}.</li>
 </ol>
 
 <h2>How the data is collected</h2>
@@ -28,6 +28,21 @@
   <li><strong>The archive:</strong> RIK's files as they were downloaded, in the <a href="{{ repo_url }}">repository on GitHub</a> under <code>data/rounds</code>. Each file's history shows what RIK published and when.</li>
   <li>None of them holds a name from RIK's documents. They link to the document instead.</li>
 </ul>
+{% if analytics %}
+<h2 id="brojanje">What the site counts</h2>
+<p>Visits are counted by Cloudflare Web Analytics, only as sums: visits to each page, and from which of our pages to which.</p>
+<p>Our counter also counts these, only as a sum per day:</p>
+<ul>
+  <li>how many times someone searched the site, found nothing, or opened a result (not what was searched for);</li>
+  <li>how many times someone chose "My list" or a municipality on the home page (not which);</li>
+  <li>how many times someone typed in a table's filter, sorted a table or opened the rest of a list;</li>
+  <li>how many times someone tapped a settlement on a map or saved a map's picture;</li>
+  <li>how many times RIK's minutes or another document were opened, a polling station printed or a table downloaded;</li>
+  <li>how many times someone went to a tab in the header (each tab apart), the page's contents, the row of elections or the path to the page;</li>
+  <li>how many times the script or the theme was switched, a question opened in Analyses, or what the browser remembered was cleared.</li>
+</ul>
+<p>There is no mark of the device, no address, no cookie and nothing about who did it, what they chose or which place they looked at. The counter is the one Za ili Protiv uses. It is there so we can see what is used on a phone and what is not.</p>
+{% endif %}
 {% else %}
 <h1>О пројекту</h1>
 <p class="lede">Независна архива изборних резултата које објављује Републичка изборна комисија (РИК), са истим проверама за свако бирачко место, ко год да су учесници.</p>
@@ -38,7 +53,7 @@
   <li><strong>Упозорење је питање, не закључак.</strong> Значи да су бројеви необични и да вреди погледати записник. Никада није оптужба.</li>
   <li><strong>Упозорења потичу само из примарних извора:</strong> РИК-ових датотека и докумената. Новински извештај о одређеном бирачком месту може да стоји поред њега као белешка, означена као непотврђена; белешка никада не ствара упозорење.</li>
   <li><strong>Без личних података.</strong> Записници садрже имена и потписе чланова одбора, па сајт води до РИК-ових примерака и никада их не преузима нити преписује.</li>
-  <li><strong>Ништа од трећих страна.</strong> Без колачића, фонтова и скрипти са других сервера{% if analytics %}, уз један изузетак. Посете броји Cloudflare Web Analytics, који не поставља колачиће и не прати појединце, само збирове: посете по страници и са које наше странице на коју{% else %}, и без аналитике{% endif %}.</li>
+  <li><strong>Ништа од трећих страна.</strong> Без колачића, фонтова и скрипти са других сервера{% if analytics %}, уз један изузетак. Посете броји Cloudflare Web Analytics, који не поставља колачиће и не прати појединце, само збирове: посете по страници и са које наше странице на коју. Наш бројач броји неке радње, само као збир по дану (<a href="#brojanje">шта сајт броји</a>){% else %}, и без аналитике{% endif %}.</li>
 </ol>
 
 <h2>Како се подаци прикупљају</h2>
@@ -53,6 +68,21 @@
   <li><strong>Архива:</strong> РИК-ове датотеке онакве какве су преузете, у <a href="{{ repo_url }}">репозиторијуму на GitHub-у</a>, у фасцикли <code>data/rounds</code>. Историја сваке датотеке показује шта је РИК објавио и када.</li>
   <li>Ни у једном од њих нема имена из РИК-ових докумената: уместо њих је веза на сам документ.</li>
 </ul>
+{% if analytics %}
+<h2 id="brojanje">Шта сајт броји</h2>
+<p>Посете броји Cloudflare Web Analytics, само као збирове: посете по страници и са које наше странице на коју.</p>
+<p>Наш бројач броји и ове ствари, само као збир по дану:</p>
+<ul>
+  <li>колико пута је неко претражио сајт, колико пута није ништа нашао, а колико пута је отворио резултат (не и шта је тражено);</li>
+  <li>колико пута је неко изабрао „Моја листа“ или општину на почетној страни (не и коју);</li>
+  <li>колико пута је неко куцао у филтер табеле, поређао табелу или отворио остатак списка;</li>
+  <li>колико пута је неко додирнуо насеље на мапи или сачувао слику мапе;</li>
+  <li>колико пута је отворен записник или други документ РИК-а, одштампано бирачко место или преузета табела;</li>
+  <li>колико пута је неко отишао на картицу у заглављу (посебно за сваку), на садржај стране, траку избора или путању до стране;</li>
+  <li>колико пута је промењено писмо или тема, отворено питање у Анализама или обрисано оно што је прегледач запамтио.</li>
+</ul>
+<p>Нема ознаке уређаја, адресе, колачића ни ичега о томе ко је то урадио, шта је изабрао или које место је гледао. Бројач је исти који користи За или Против. Служи да видимо шта се на телефону користи, а шта не.</p>
+{% endif %}
 {% endif %}
 
 <h2 id="checks">{{ t('about_checks') }}</h2>

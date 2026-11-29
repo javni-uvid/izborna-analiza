@@ -19,7 +19,7 @@
 {% for l in langs %}<link rel="alternate" hreflang="{{ l.lang }}" href="{{ l.href }}">
 {% endfor %}{% block head %}{% endblock %}
 </head>
-<body>
+<body{% if counter %} data-brojac="{{ counter }}"{% endif %}>
 <a class="skip" href="#main">{{ t('skip_to_main') }}</a>
 {{ family_bar(loc, link('index.html'))|safe }}
 <header class="top">
