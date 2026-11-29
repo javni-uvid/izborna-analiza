@@ -19,12 +19,17 @@ def test_letter_sizes_are_the_scale():
     assert {v for v in sizes if not re.fullmatch(r"var\(--t-(\d|h1|d1)\)", v)} <= allowed
     # nor can the shorthand slip a size past it: the body's 1rem and the map's SVG labels only
     assert set(re.findall(r"font:\s*([\d.]+(?:rem|px))", CSS)) <= {"1rem", "11px"}
-    steps = dict(re.findall(r"--t-(\w+):\s*([^;]+);", CSS))
+    steps: dict[str, str] = {}
+    for k, v in re.findall(r"--t-(\w+):\s*([^;]+);", CSS):
+        steps.setdefault(k, v)  # the scale's own; a phone's remap comes later, step to step
     family = dict(re.findall(r"--ju-t-(\w+):\s*([^;]+);", OSNOVA))
     assert all(steps[k] == f"var(--ju-t-{k})" for k in family)  # the family's scale, every step of it
     assert family["3"] == "1rem"  # body text is 16 px
     # in rem, not px: the body's text grows when the reader makes the browser's text bigger (phone rule 82)
     assert "font: 1rem/1.55" in CSS
+    # on a phone, reading text is 18 px and nothing is under 14, each step to a step of the family's (A2, 29 Nov 2026)
+    assert "@media (max-width: 600px) { :root { --t-1: var(--ju-t-2); --t-3: var(--ju-t-4); }" in CSS
+    assert family["2"] == ".875rem" and family["4"] == "1.125rem"
 
 
 def test_hover_only_where_there_is_a_mouse():
