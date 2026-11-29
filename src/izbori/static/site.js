@@ -66,9 +66,12 @@
               const label = `${m[0]} · ${d.bm} ${s[1]}${s[2] ? ` · ${s[2]}` : ''}`;
               let sub = (s[4] ? d.flagged.replace('{k}', s[4]) : d.clean).replace('{n}', s[5]);
               if (s[6]) sub += ` · ${d.former.replace('{n}', s[6])}`;
+              if (s[7]) sub = `${s[7]} · ${sub}`;  // the settlement, which a reader knows (30 Nov 2026)
               const tail = s[3] || s[1].replace(/[^0-9A-Za-z_-]/g, '_');  // /novi-sad/140/
               const f = fold(label);
-              return [f, s[6] ? `${f} ${fold(`${d.bm} ${s[6]}`)}` : f, [label, `${m[4]}/${tail}/`, sub]];
+              // found by its settlement and its address's other words too, but ranked by number as before
+              const also = s[7] || s[8] ? ` ${fold(`${s[7] || ''} ${s[8] || ''}`)}` : '';
+              return [f, (s[6] ? `${f} ${fold(`${d.bm} ${s[6]}`)}` : f) + also, [label, `${m[4]}/${tail}/`, sub]];
             });
             items = cities.concat(parts, mun, st);
           })

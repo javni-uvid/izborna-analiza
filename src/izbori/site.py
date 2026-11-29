@@ -886,11 +886,21 @@ class Site:
         order = sorted(names, key=lambda code: latin(names[code]))
         at = {code: i for i, code in enumerate(order)}
         rows = []
+        settl: dict[str, dict] = {}
         for p in self.places.places:
             s, k = p.newest, self.flagged_in(p)
             page = "" if p.id == station_path(s.key)[2:-5] else p.id[len(p.code) + 1:]  # the tail of its address
+            # a reader knows the village or the street, not the school's name (30 Nov 2026, the phone analysis): the
+            # station's settlement (shown in its line) and its address's words not already in its name, to be found by
+            if p.rounds[0] not in settl:
+                settl[p.rounds[0]] = self.settlements_of(p.rounds[0])
+            village = (settl[p.rounds[0]].get(s.key) or {}).get("s", "")
+            village = "" if fold_words(village) <= fold_words(names[p.code]) else village
+            seen = fold_words(s.name) | fold_words(village)
+            extra = " ".join(w for w in dict.fromkeys(re.findall(r"[^\W\d_]{3,}", p.address or "")) if fold_words(w) - seen)
             rows.append((-k, latin(names[p.code]), int(s.number) if s.number.isdigit() else 0, s.number,
-                         [at[p.code], s.number, conv(s.name), page, k, len(p.rounds), ", ".join(p.former_numbers)]))
+                         [at[p.code], s.number, conv(s.name), page, k, len(p.rounds), ", ".join(p.former_numbers),
+                          conv(village), conv(extra)]))
         rows.sort(key=lambda r: r[:4])
         data = {"m": [[conv(names[c]), c, len(self.mun_rounds[c]), self.mun_rounds[c][0], self.slugs[c]] for c in order],
                 "g": [[conv(c.name), slug, len(c.codes)] for slug, c in sorted(self.cities.items())],
@@ -1495,6 +1505,15 @@ def _write_pages(site: Site, job, send) -> None:
 
 
 LABELLED = ("station", "stations", "registered", "voted", "turnout", "invalid", "top_three", "flags", "flagged")
+
+
+def fold_words(text: str) -> set[str]:
+    """A text's words of three letters or more as the page's search folds them (site.js `fold`): Latin, lower case,
+    no diacritics, đ as dj. For telling which of an address's words a station's name and settlement don't already say."""
+    import unicodedata
+    t = latin(text or "").lower().replace("đ", "dj")
+    t = "".join(c for c in unicodedata.normalize("NFD", t) if not unicodedata.combining(c))
+    return set(re.findall(r"[^\W\d_]{3,}", t))
 
 
 def cell_labels() -> str:
