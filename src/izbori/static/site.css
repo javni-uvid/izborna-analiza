@@ -772,6 +772,9 @@ table.places td:nth-child(2) { min-width: 14rem; }
   table.blocks td { display: block; flex: 1 1 calc(50% - 10px); min-width: 0; padding: 0; border: 0; text-align: right; white-space: normal; }
   table.blocks td::before { float: left; margin-right: 8px; color: var(--ink-2); font-size: var(--t-2); font-weight: 400; text-align: left; }
   table.blocks td.warn { padding: 0 4px; }
+  /* a wide table's column widths in rem (Places to watch 15rem, places 14rem) are 480 px at the reader's 2x text:
+     none holds in a block (:nth-child(n) to outweigh them) */
+  table.blocks :is(td, th):nth-child(n) { min-width: 0; }
 }
 
 /* votes made readable */
@@ -834,7 +837,7 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
 /* Station history: groups by the number of elections flagged */
 .strip-key { margin-top: -4px; }
 .kgroup { border-top: 1px solid var(--border); }
-.kgroup > summary { list-style: none; display: flex; align-items: baseline; gap: 12px; padding: 14px 0; cursor: pointer; }
+.kgroup > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 14px 0; cursor: pointer; }
 .kgroup > summary::-webkit-details-marker { display: none; }
 .kgroup > summary::before { content: "▸"; color: var(--ink-2); }
 .kgroup[open] > summary::before { content: "▾"; }
@@ -955,3 +958,9 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
   .main-nav::-webkit-scrollbar { display: none; }
 }
 @media (max-width: 19em) and (max-width: 380px) { .brand { font-size: var(--t-2); } }
+/* a table's block at the reader's 2x text: each label above its value, which has the whole width of its half; beside
+   it, a flag's name had 112 px of a 390 px screen and ran past it (Places to watch) */
+@media (max-width: 19em) and (max-width: 600px) {
+  table.blocks td { text-align: left; }
+  table.blocks td::before { float: none; display: block; }
+}
