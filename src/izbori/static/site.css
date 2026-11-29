@@ -643,6 +643,12 @@ table.villages td b { font-weight: 600; }
   .deck { font-size: var(--t-3); }
   .card { padding: 14px; }
   .doc { white-space: normal; }  /* a document's name at 18 px is wider than a card at 320 */
+  /* the page's contents, held at the top while reading, are one row that scrolls sideways: in four rows they covered a
+     quarter of the screen (rule 6; the maintainer's pick D2, 29 Nov 2026); a link cut at the edge shows there is more */
+  .toc { white-space: nowrap; overflow-x: auto; scrollbar-width: none; line-height: 1.5; padding: 0; }
+  .toc::-webkit-scrollbar { display: none; }
+  .toc a { display: inline-block; padding: 10px 0; }
+  :root:has(.toc) { scroll-padding-top: 4rem; }  /* a heading jumped to is not under the row (WCAG 2.4.11) */
 }
 @media print {
   header.top, .filters, .round-nav, .foot, .theme-toggle, .crumbs, .tools, button.more { display: none; }
@@ -913,5 +919,6 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
 /* The reader's text at 2x (phone rule 83, 29 Nov 2026): what stays on one line at the usual size may wrap. A query in
    em follows the browser's text size, so no phone matches it at the usual 16 px (320 px is 20em). Last in the sheet. */
 @media (max-width: 19em) {
-  .toc a, .doc, .nowrap, .el-flags { white-space: normal; }
+  .doc, .nowrap, .el-flags { white-space: normal; }
+  @media (min-width: 601px) { .toc a { white-space: normal; } }  /* on a phone the row scrolls instead */
 }
