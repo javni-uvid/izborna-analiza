@@ -500,3 +500,11 @@ against them.
     the screen; characters under 14 px from 3–27% of a page to 1–3% (the maps' and charts' own labels, 11–12 px in
     their SVG, are what is left); sizes in a page's content from 4–9 to 3–7; pages 3–10% longer (the guide 25.3 →
     29.3 screens at 390, Novi Sad's page 18.3 → 18.7). What is under 16 is the tables, at 14 as before.
+  - **The page's contents in one row on a phone (29 Nov 2026, the maintainer: "1 može po preporuci", direction D2;
+    rule 6).** The contents of a municipality's, a city's and a round's page stay at the top while reading, as
+    before, but on a phone they are one row that scrolls sideways, its scrollbar hidden: a link cut at the screen's
+    edge shows there is more. Each link is 48 px tall to press. In rows they took 103–161 px of an 844 px screen
+    (12–19%, Novi Sad's eight links in four rows at 18 px); the row takes 48 (6%) on every such page, in both scripts.
+    A heading jumped to from the contents stops under the row (`scroll-padding-top`, WCAG 2.4.11). At the browser's
+    text at 2× the row still scrolls rather than wraps on a phone; a window under 19em on a larger screen wraps it as
+    before.
