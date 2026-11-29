@@ -167,7 +167,7 @@
   <div class="vi-panel" data-village-panel hidden></div>
   {% endif %}
   <div class="table-wrap">
-  <table class="villages" id="village-list" data-first="12" data-more="{{ t('vi_more' ~ q, n=i(villages|length)) }}" data-less="{{ t('vi_less') }}">
+  <table class="villages blocks" id="village-list" data-first="12" data-more="{{ t('vi_more' ~ q, n=i(villages|length)) }}" data-less="{{ t('vi_less') }}">
     <thead><tr><th>{{ t('vi_col_settlement' ~ q) }}</th><th class="num">{{ t('vi_col_stations') }}</th><th class="num">{{ t('vi_col_pop') }}</th><th class="num">{{ t('registered') }}</th><th class="num">{{ t('turnout') }}</th><th>{{ t('vi_col_first') }}</th>{% if index is not none %}<th class="num" data-mine="col-share">{{ t('co_col_mine') }}</th>{% endif %}</tr></thead>
     <tbody>
     {% for v in villages %}
@@ -184,13 +184,16 @@
     </tbody>
   </table>
   </div>
+  {{ mx.blocks_style('#village-list', [(':first-child', none, 'name'), (':nth-child(2)', t('vi_col_stations'), 'pair'),
+    (':nth-child(3)', t('vi_col_pop'), 'pair'), (':nth-child(4)', t('registered'), 'pair'), (':nth-child(5)', t('turnout'), 'pair'),
+    (':nth-child(6)', t('vi_col_first'), 'line'), ('[data-cell=vshare]', t('co_col_mine'), 'pair')]) }}
 </section>
 {% endif %}
 
 <h2 id="stations">{{ t('stations_heading') }}</h2>
 <p class="mun-line">{{ t('mun_stations', n=i(m.stations)) if m.counted == m.stations else t('mun_stations_counted', n=i(m.stations), counted=i(m.counted)) }}{% if m.flagged %} · <a href="{{ link(base + 'check.html') }}#m-{{ m.code }}">{{ t('mun_flagged', n=i(m.flagged)) }}</a>{% endif %}{% if index is not none %} · <span class="small muted">{{ t('co_table_note') }}</span>{% endif %}</p>
 <div class="table-wrap">
-<table class="stations" id="station-list" data-first="10" data-more="{{ t('stations_more', n=i(rows|length)) }}" data-less="{{ t('stations_less') }}">
+<table class="stations blocks" id="station-list" data-first="10" data-more="{{ t('stations_more', n=i(rows|length)) }}" data-less="{{ t('stations_less') }}">
   <thead><tr>
     <th class="num">{{ t('station_no') }}</th><th>{{ t('co_col_place') }}</th>
     <th class="num">{{ t('registered') }}</th><th class="num">{{ t('turnout') }}</th><th class="num">{{ t('invalid') }}</th>
@@ -216,6 +219,10 @@
   </tbody>
 </table>
 </div>
+{{ mx.blocks_style('#station-list', [(':first-child', t('station_no'), 'lead'), (':nth-child(2)', none, 'name'),
+  (':nth-child(3)', t('registered'), 'pair'), (':nth-child(4)', t('turnout'), 'pair'), (':nth-child(5)', t('invalid'), 'pair'),
+  ('[data-cell=share]', t('co_col_mine'), 'pair'), ('[data-cell=ctrl]', t('co_col_ctrl'), 'pair'), ('[colspan]', none, 'line'),
+  (':last-child', t('flags'), 'wide')]) }}
 
 <h2 id="all-votes">{{ t('all_votes_heading_pres' if rnd.kind == 'presidential' else 'all_votes_heading') }}</h2>
 <p class="rule">{{ t('all_votes_note_pres' if rnd.kind == 'presidential' else 'all_votes_note') }}</p>
@@ -302,7 +309,7 @@
     <p class="rule">{{ t('place_rule') }}</p>
     <label class="filter">{{ t('filter_search') }} <input type="search" data-filter="#places" autocomplete="off"></label>
     <div class="table-wrap">
-    <table class="compact places" id="places">
+    <table class="compact places blocks" id="places">
       <thead><tr>
         <th class="num">{{ t('station_no') }}</th><th>{{ t('station') }}</th>
         <th class="num">{{ t('col_elections') }}</th><th class="num">{{ t('col_flagged') }}</th>
@@ -319,6 +326,8 @@
       </tbody>
     </table>
     </div>
+    {{ mx.blocks_style('#places', [(':first-child', t('station_no'), 'lead'), (':nth-child(2)', none, 'name'),
+      (':nth-child(3)', t('col_elections'), 'pair'), (':nth-child(4)', t('col_flagged'), 'pair')]) }}
     </div>
   </details>
 </section>

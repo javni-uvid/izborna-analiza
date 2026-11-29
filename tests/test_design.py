@@ -188,3 +188,24 @@ def test_the_mark_and_the_icons(tmp_path):
         assert (HERE / "root" / f).stat().st_size < 50_000, f  # small: a favicon is asked for on every visit
     assert re.search(r"\.brand-mark \{[^}]*url\(brand-mark\.svg\)", CSS) and "url(brand-mark-dark.svg)" in CSS
     assert (HERE / "static" / "brand-mark.svg").exists() and (HERE / "static" / "brand-mark-dark.svg").exists()
+
+
+def test_a_wide_table_is_a_block_per_row_on_a_phone():
+    """The tables read a row at a time are a block per row on a phone (B3, 29 Nov 2026): the page writes each column's
+    name for its cells, in the page's own words, escaped for a CSS string; later entries win; nothing on a wide
+    screen."""
+    from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+    from izbori.site import safe_url
+    env = Environment(loader=FileSystemLoader(Path(izbori.__file__).parent / "templates"), autoescape=select_autoescape(),
+                      trim_blocks=True, lstrip_blocks=True)
+    env.filters["url"] = safe_url
+    mx = env.get_template("_macros.html").make_module({"t": lambda k, **kw: k})
+    css = str(mx.blocks_style("#t", [(":first-child", "БМ", "lead"), (":nth-child(2)", None, "name"),
+                                     (":nth-child(3)", 'a "b" \\ <c', "pair"), (":last-child", "Упозорења", "wide")]))
+    assert css.startswith("<style>@media (max-width: 600px) {") and css.endswith("}</style>")
+    assert '#t td:first-child::before { content: "БМ" " "; }' in css
+    assert "#t td:nth-child(2)::before { content: none; }" in css
+    assert '#t td:nth-child(3)::before { content: "a \\"b\\" \\\\ \\3c c"; }' in css
+    assert "#t td:last-child:not(:has(*)) { display: none; }" in css
+    assert "table.blocks tbody tr[hidden] { display: none; }" in CSS  # "show more" and the filters still hide rows

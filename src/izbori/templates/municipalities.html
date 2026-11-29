@@ -6,7 +6,7 @@
 {% if last %}<p class="muted small">{{ t('mun_index_last', title=last) }} {{ t('mun_index_cm') }} <a href="{{ link('r/' ~ last_rid ~ '/commissions.html') }}">{{ t('cm_heading') }}</a>.</p>{% endif %}
 <label class="filter">{{ t('search_mun') }} <input type="search" data-filter="#mun-index" autocomplete="off"></label>
 <div class="table-wrap">
-<table id="mun-index" class="compact mun-index">
+<table id="mun-index" class="compact mun-index blocks">
   <thead><tr><th scope="col">{{ t('mun_index_name') }}</th><th scope="col" class="num">{{ t('mun_index_elections') }}</th><th scope="col" class="num">{{ t('mun_index_stations') }}</th><th scope="col">{{ t('mun_index_commission') }}</th></tr></thead>
   <tbody>
   {% for m in rows %}
@@ -15,4 +15,6 @@
   </tbody>
 </table>
 </div>
+{{ mx.blocks_style('#mun-index', [(':first-child', none, 'name'), (':nth-child(2)', t('mun_index_elections'), 'pair'),
+  (':nth-child(3)', t('mun_index_stations'), 'line'), (':nth-child(4)', t('mun_index_commission'), 'line')]) }}
 {% endblock %}
