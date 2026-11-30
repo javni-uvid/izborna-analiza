@@ -647,6 +647,15 @@ table.villages td b { font-weight: 600; }
   .toc::-webkit-scrollbar { display: none; }
   .toc a { display: inline-block; padding: 10px 0; }
   :root:has(.toc) { scroll-padding-top: 4rem; }  /* a heading jumped to is not under the row (WCAG 2.4.11) */
+  /* the guide's contents the same way (30 Nov 2026, the phone analysis: 29 screens, read on election day with one
+     thumb, and its 16 links were only at the top) */
+  .guide-toc { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--border); margin: 12px 0 4px; }
+  .guide-toc ol { display: flex; gap: 0 18px; columns: auto; list-style: none; margin: 0; padding: 0; white-space: nowrap; overflow-x: auto; scrollbar-width: none; line-height: 1.5; }
+  .guide-toc ol::-webkit-scrollbar { display: none; }
+  .guide-toc li { margin: 0; }
+  .guide-toc a { display: inline-block; padding: 10px 0; }
+  :root:has(.guide-toc) { scroll-padding-top: 4rem; }
+  .guide h2[id] { scroll-margin-top: 4rem; }
 }
 @media print {
   header.top, .filters, .round-nav, .foot, .crumbs, .tools, button.more { display: none; }
