@@ -54,13 +54,17 @@ def load_colours(path) -> dict[tuple[str, int], int]:
 # the end of the free slots, so no other list gets one while a distinct colour is left (Pirot 2026: the Student list
 # in red, the next list in orange, one colour to the eye)
 PREFER = (1, 4, 3, 7, 6, 2, 5, 8)
-ALIKE = {8: (2, 5), 2: (8, 4, 5), 5: (8, 2), 1: (7,), 7: (1, 5), 3: (6,), 6: (3,), 4: (2,)}
+# and for a colour-blind reader (30 Nov 2026, the phone analysis: Machado 2009 simulation, CIEDE2000 under 10):
+# orange and dark green under protanopia; blue and purple, orange and red under deuteranopia; orange and red under
+# tritanopia. The pairs go both ways.
+ALIKE = {8: (2, 5), 2: (8, 4, 5, 6), 5: (8, 2), 1: (7,), 7: (1, 5), 3: (6,), 6: (3, 2), 4: (2,)}
 
 
-def slots(ranks: dict[int, int], manual: dict[int, int]) -> dict[int, int]:
+def slots(ranks: dict[int, int], manual: dict[int, int], meets: set | None = None) -> dict[int, int]:
     """Each list's palette slot: the maintainer's colour where one is set (manual: list index → slot), and the
     rest by rank in the election over the slots left, the look-alikes of a hand-set colour last; past the palette,
-    the "other" slot."""
+    the "other" slot. meets: the pairs of lists (frozensets of two indices) that lead side by side on one map; a
+    list takes no colour alike to one such neighbour's while a distinct colour is free (all lists when None)."""
     out = dict(manual)
     taken = set(manual.values())
     near = {a for k in taken for a in ALIKE.get(k, ())}
@@ -69,10 +73,24 @@ def slots(ranks: dict[int, int], manual: dict[int, int]) -> dict[int, int]:
     order = PREFER if manual else range(1, PALETTE + 1)
     free = [k for k in order if k not in taken and k not in near]
     free += [k for k in order if k not in taken and k in near]
-    for i in sorted(ranks, key=lambda i: ranks[i]):
-        if i in out:
-            continue
-        out[i] = free.pop(0) if free else PALETTE + 1
+    # each list in turn, by rank, takes the first free colour not alike to the colour of a list it leads beside on a
+    # map, while there is one (30 Nov 2026, the phone analysis: blue and purple met on 15 maps of 2023, orange and
+    # red on two of 2026); the same rule for every list, from where the lists lead alone. The lists that get a colour
+    # are the same as by rank alone; of them, those that lead beside another choose first, as the others never meet one
+    rest = [i for i in sorted(ranks, key=lambda i: ranks[i]) if i not in out]
+    coloured, past = rest[:len(free)], rest[len(free):]
+    if meets is not None:
+        coloured.sort(key=lambda i: not any(i in pair for pair in meets))  # stable: by rank within each
+    for i in past:
+        out[i] = PALETTE + 1
+    for i in coloured:
+        near_i = {a for j, k in out.items() if meets is None or frozenset((i, j)) in meets for a in ALIKE.get(k, ())}
+        pick = next((k for k in free if k not in near_i), free[0] if free else None)
+        if pick is None:
+            out[i] = PALETTE + 1
+        else:
+            free.remove(pick)
+            out[i] = pick
     return out
 
 
