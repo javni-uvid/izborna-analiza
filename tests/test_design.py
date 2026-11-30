@@ -220,7 +220,7 @@ def test_a_wide_table_is_a_block_per_row_on_a_phone():
     css = str(mx.blocks_style("#t", [(":first-child", "БМ", "lead"), (":nth-child(2)", None, "name"),
                                      (":nth-child(3)", 'a "b" \\ <c', "pair"), (":last-child", "Упозорења", "wide")]))
     assert css.startswith("<style>@media (max-width: 600px) {") and css.endswith("}</style>")
-    assert '#t td:first-child::before { content: "БМ" " "; }' in css
+    assert '#t td:first-child::before { content: "БМ" " "; border: 0; }' in css
     assert "#t td:nth-child(2)::before { content: none; }" in css
     assert '#t td:nth-child(3)::before { content: "a \\"b\\" \\\\ \\3c c"; }' in css
     assert "#t td:last-child:not(:has(*)) { display: none; }" in css
@@ -272,3 +272,18 @@ def test_a_station_opens_with_its_result():
     main = tpl[tpl.index("{% block main %}"):]
     assert main.index('class="st-line"') < main.index('class="el el-latest"') < main.index('class="across"')
     assert "st_intro" not in tpl and ".el-side { order: -1; }" not in CSS
+
+
+def test_long_lists_show_their_first_rows_on_a_phone():
+    """The long lists open with their filter, the first 12 rows and "Prikaži sve" on a phone (C3, 30 Nov 2026); a filter
+    in use shows every row it lets through; above 600 px nothing is cut."""
+    tpl = Path(izbori.__file__).parent / "templates"
+    for name, table in (("commissions.html", "cm-table"), ("municipalities.html", "mun-index"), ("round.html", "mun-table"),
+                        ("repeat.html", "rep-mun")):
+        text = (tpl / name).read_text(encoding="utf-8")
+        assert re.search(rf'<table [^>]*phone-first[^>]*id="{table}"|<table id="{table}" [^>]*phone-first', text), name
+        assert 'data-first="12"' in text and "t('ex_show_all') }} ({n})" in text, name
+    assert "table.cut:not(.filtering) > tbody > tr.later { display: none; }" in CSS
+    assert "table.phone-first.cut:not(.filtering) > tbody > tr.later { display: table-row; }" in CSS
+    site = (Path(izbori.__file__).parent / "static" / "site.js").read_text(encoding="utf-8")
+    assert site.count("filtering(") >= 2 and "dispatchEvent(new Event('rowschange'))" in site

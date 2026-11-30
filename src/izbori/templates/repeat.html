@@ -63,7 +63,7 @@
     {% set n = group|length %}{% set one = (n == 1) if loc == 'en' else (n % 10 == 1 and n % 100 != 11) %}
     <summary><h3>{{ t('repeat_group_title_one') if k == 1 else t('repeat_group_title', k=k) }}</h3> <span class="muted" data-count>{{ t('repeat_group_count_one' if one else 'repeat_group_count', n=i(n)) }}</span></summary>
     <div class="table-wrap">
-    <table class="compact repeat blocks">
+    <table class="compact repeat blocks phone-first" data-first="12" data-more="{{ t('ex_show_all') }} ({n})" data-less="{{ t('stations_less') }}">
       <thead><tr><th>{{ t('station') }}</th>{% for r in rounds %}<th title="{{ r.title }}">{{ r.short }}</th>{% endfor %}</tr></thead>
       <tbody>
       {% if not lazy %}{% include "_repeat_rows.html" %}{% endif %}
@@ -82,7 +82,7 @@
 <p>{{ t('repeat_mun_note') }}</p>
 {% if not muns %}<p class="muted">{{ t('repeat_mun_none') }}</p>{% else %}
 <div class="table-wrap">
-<table class="compact blocks" id="rep-mun">
+<table class="compact blocks phone-first" id="rep-mun" data-first="12" data-more="{{ t('ex_show_all') }} ({n})" data-less="{{ t('stations_less') }}">
   <thead><tr>
     <th>{{ t('municipality') }}</th><th class="num" data-sort>{{ t('repeat_above') }}</th>
     {% for r in rounds %}<th class="num" data-sort title="{{ r.title }}">{{ r.short }}<div class="small muted">{{ t('repeat_national', share=pct(r.national, 1)) }}</div></th>{% endfor %}

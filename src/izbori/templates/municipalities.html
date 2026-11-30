@@ -5,9 +5,11 @@
 <h1 class="page-title">{{ t('nav_municipalities') }}</h1>
 <p class="lede">{{ t('mun_index_lede') }}</p>
 {% if last %}<p class="muted small">{{ t('mun_index_last', title=last) }} {{ t('mun_index_cm') }} <a href="{{ link('r/' ~ last_rid ~ '/commissions.html') }}">{{ t('cm_heading') }}</a>.</p>{% endif %}
+{# a long list on a phone: the filter first and held at the top, the first 12 rows, then "Prikaži sve" (C3, 30 Nov 2026) #}
+<div class="listing">
 <label class="filter">{{ t('search_mun') }} <input type="search" data-filter="#mun-index" autocomplete="off"></label>
 <div class="table-wrap">
-<table id="mun-index" class="compact mun-index blocks">
+<table id="mun-index" class="compact mun-index blocks phone-first" data-first="12" data-more="{{ t('ex_show_all') }} ({n})" data-less="{{ t('stations_less') }}">
   <thead><tr><th scope="col">{{ t('mun_index_name') }}</th><th scope="col" class="num">{{ t('mun_index_elections') }}</th><th scope="col" class="num">{{ t('mun_index_stations') }}</th><th scope="col">{{ t('mun_index_commission') }}</th></tr></thead>
   <tbody>
   {% for m in rows %}
@@ -15,6 +17,7 @@
   {% endfor %}
   </tbody>
 </table>
+</div>
 </div>
 {{ mx.blocks_style('#mun-index', [(':first-child', none, 'name'), (':nth-child(2)', t('mun_index_elections'), 'pair'),
   (':nth-child(3)', t('mun_index_stations'), 'line'), (':nth-child(4)', t('mun_index_commission'), 'line')]) }}

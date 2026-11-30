@@ -138,6 +138,10 @@ header.top { background: var(--brand); color: var(--on-brand); border-bottom: 3p
 .langs a { display: flex; align-items: center; min-height: 44px; padding: 0 8px; text-decoration: none; color: var(--ink); }
 @media (hover: hover) { .langs a:hover { background: var(--surface); } }
 .langs a[aria-current] { font-weight: 600; }
+/* a long list's rows past the first (site.js): hidden while the list is cut and no filter is in use; the long lists of
+   C3 only on a phone */
+table.cut:not(.filtering) > tbody > tr.later { display: none; }
+@media (min-width: 601px) { table.phone-first.cut:not(.filtering) > tbody > tr.later { display: table-row; } .more.phone-only { display: none; } }
 /* a phone's bar at the bottom and the menu's two tabs (B3, below): not on a wider screen */
 .menu-word, .menu-more, .dno { display: none; }
 .round-nav { display: flex; gap: 6px 22px; flex-wrap: wrap; margin: 20px 0 4px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
@@ -784,6 +788,9 @@ table.places td:nth-child(2) { min-width: 14rem; }
   table.blocks th button.sort { min-height: 44px; }
   table.blocks :is(tbody, tfoot) tr { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--grid); }
   table.blocks tbody tr[hidden] { display: none; }
+  /* a long list's filter stays at the top while the list goes by (C3); a focused row is not left under it (rule 35) */
+  .listing > label.filter { position: sticky; top: 0; z-index: 3; display: block; width: auto; max-width: none; background: var(--page); padding: 6px 0 8px; margin: 0; box-shadow: 0 1px 0 var(--border); }
+  :root:has(.listing) { scroll-padding-top: 110px; }
   table.blocks tr.flagged { box-shadow: inset 3px 0 var(--critical); padding-left: 12px; }
   table.blocks tr.flagged td:first-child { box-shadow: none; }
   table.blocks :is(tbody, tfoot) th { flex: 1 1 60%; padding: 0; border: 0; text-align: left; white-space: normal; }  /* a group's, a subtotal's name */
@@ -791,6 +798,15 @@ table.places td:nth-child(2) { min-width: 14rem; }
   table.blocks td { display: block; flex: 1 1 calc(50% - 10px); min-width: 0; padding: 0; border: 0; text-align: right; white-space: normal; }
   table.blocks td::before { float: left; margin-right: 8px; color: var(--ink-2); font-size: var(--t-2); font-weight: 400; text-align: left; }
   table.blocks td.warn { padding: 0 4px; }
+  /* a block, easier to read (C3, 30 Nov 2026, the maintainer: "ulepšaj tu tabelu"): its name in bold, a little more
+     air between blocks, each number in bold tabular figures at the right of its half, and a dotted leader from its
+     label to it, so a label and its number read as a pair across the gap */
+  table.blocks :is(tbody, tfoot) tr { gap: 6px 24px; padding: 14px 0 16px; border-bottom-color: var(--border); }
+  table.blocks td { display: flex; flex-wrap: wrap; flex-basis: calc(50% - 12px); align-items: baseline; gap: 2px 6px; justify-content: flex-end; font-weight: 600; font-variant-numeric: tabular-nums; }
+  table.blocks td::before { float: none; margin: 0; flex: 1 0 auto; align-self: baseline; border-bottom: 1px dotted var(--grid); line-height: 1.1; }
+  table.blocks td:first-child, table.blocks td:first-child a { font-weight: 600; color: var(--ink); }
+  table.blocks td:first-child { font-size: var(--t-4); margin-bottom: 2px; }
+  table.blocks td :is(.small, .muted, small) { font-weight: 400; }
   /* a wide table's column widths in rem (Places to watch 15rem, places 14rem) are 480 px at the reader's 2x text:
      none holds in a block (:nth-child(n) to outweigh them) */
   table.blocks :is(td, th):nth-child(n) { min-width: 0; }
@@ -1016,5 +1032,8 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
    it, a flag's name had 112 px of a 390 px screen and ran past it (Places to watch) */
 @media (max-width: 19em) and (max-width: 600px) {
   table.blocks td { text-align: left; }
-  table.blocks td::before { float: none; display: block; }
+  table.blocks td::before { float: none; display: block; border-bottom: 0; }
+  table.blocks td { display: block; }
+  .listing > label.filter { position: static; box-shadow: none; }  /* at 2x text it would be a third of the screen */
+  :root:has(.listing) { scroll-padding-top: 0; }
 }

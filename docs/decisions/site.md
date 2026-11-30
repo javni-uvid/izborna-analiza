@@ -669,3 +669,20 @@ against them.
   field's name stands above it, visible on every screen (until then hidden, "Opština ili biračko mesto"). The field
   from 409 to 222 px at 390 (475 to 270 at 320, 1,102 to 702 at 2× text); the tabs' row the gallery's A2 showed is
   the bar at the bottom here.
+- **The long lists on a phone: the filter, the first 12, then "Prikaži sve"; and a block easier to read** (30 Nov
+  2026, the maintainer's pick C3 of the phone analysis: "C3 (ali ulepsaj tu tabelu)"). After B3 the long lists were
+  blocks, readable but long: Commissions 43 screens, Municipalities 30, a round's municipalities 47 (the page),
+  Places to watch 113. Under 600 px each now shows its filter, the first 12 rows and "Prikaži sve (189)" (the site's
+  words, with the count; "Prikaži manje" closes it), as a municipality's stations show their first ten: Commissions,
+  Municipalities, a round's municipalities, Places to watch's open groups and its municipalities (the long group
+  read in when opened, too). A filter in use shows every row it lets through, a sort counts the first rows again, a
+  link to a row further down and printing open the whole list. The filter of Commissions, Municipalities and a
+  round's municipalities stays at the top while its list goes by (not at the reader's 2× text, where it would take a
+  third of the screen; a focused row is not left under it). Above 600 px nothing is cut. The rows past the first are
+  a class the stylesheet hides (`later` in a `cut` table), so the filters' and sorts' `hidden` stay their own.
+  "Ulepšaj": in every block the name is bold and a step larger, each number bold in tabular figures at the right of its
+  half with a dotted leader from its label, so a label and its number read as a pair across the gap, and a little more
+  air between blocks; a long value (two flags in Places to watch) wraps under its label rather than squeezing it.
+  No new words. Measured on the pages built from this branch, 390 px: Commissions 43.4 screens to 6.9 (48.9 opened),
+  Municipalities 29.7 to 3.4, a round's page 47.1 to 15.9, Places to watch 112.6 to 17.1; Novi Sad's page 20.3 to
+  20.9 (the blocks' air). At 2× text Commissions 22.8 screens. Nothing wider than the screen.
