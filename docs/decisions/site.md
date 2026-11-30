@@ -627,3 +627,10 @@ against them.
   moved to it once by the head's line, before the first paint, so it holds and nothing flashes. "Kao na uređaju"
   forgets the choice and the device decides, which the old button could not do. Without the script the switch
   stays hidden and the device decides.
+- **A municipality's result right under its title** (30 Nov 2026, the maintainer's pick E2 of the phone analysis: "A2
+  B3 C3 (ali ulepsaj tu tabelu) D3 E2"; design rule 3, the result before the details). The coordinator's page of 8 Nov
+  put the reader's list, the comparison, the weak spots and the list by station first, and the result fifth: on a
+  phone it began 3,970 px down Novi Sad's page (the 4.7th screen). The same parts, in the same words, now begin with
+  "Rezultat u opštini", first in the contents too, as the 6 Nov order had it; the rest keeps its order. Measured on
+  the pages built from this branch, 390 px: the heading from 3,970 to 585 px on `/novi-sad/` (4,086 to 701 on an
+  earlier election's page), 11,254 to 1,220 at the reader's 2× text; the page's length is unchanged (20.3 screens).

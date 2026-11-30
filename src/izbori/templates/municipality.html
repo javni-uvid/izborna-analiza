@@ -19,7 +19,7 @@
 <h1>{{ name(m.name) }}</h1>
 <p class="mun-line">{{ t('mun_stations', n=i(m.stations)) if m.counted == m.stations else t('mun_stations_counted', n=i(m.stations), counted=i(m.counted)) }} · {{ t('registered') }}: {{ i(m.registered) }}{% if history %} · {{ t('mun_in_elections', n=i(history.n)) if history.n > 1 else t('mun_in_one_election') }} · <a href="{{ root }}feed/{{ m.code }}.{{ 'en' if loc == 'en' else 'sr' }}.xml" type="application/atom+xml">{{ t('mun_feed_short') }}</a> · <a href="{{ root }}api/m/{{ m.code }}.json" type="application/json">{{ t('json_link') }}</a>{% elif part %} · <a href="{{ mun_href(m.code) }}">{{ name(part_info.whole) }}</a>{% else %} · <a href="{{ mun_href(m.code) }}">{{ t('mun_across_link') }}</a>{% endif %}{% if city %} · <a href="{{ city_href(city.slug) }}">{{ t('mun_city_own' if city.own else 'mun_city_link', city=name(city.name), n=i(city.n)) }}</a>{% endif %}</p>
 <nav class="toc" aria-label="{{ t('on_this_page') }}">
-  <a href="#compare">{{ t('co_compare_heading') }}</a>{% if weak %} · <a href="#weak">{{ t('co_weak_heading') }}</a>{% endif %}{% if devs %} · <a href="#my-list-chart">{{ t('co_dev_heading') }}</a>{% endif %} · <a href="#result">{{ t('mun_result_heading') }}</a>{% if villages|length > 1 %} · <a href="#naselja">{{ t('vi_heading' ~ q) }}</a>{% endif %} · <a href="#stations">{{ t('stations_heading') }}</a>{% if history %} · <a href="#kroz-izbore">{{ t('mun_across_heading') }}</a>{% endif %}
+  <a href="#result">{{ t('mun_result_heading') }}</a> · <a href="#compare">{{ t('co_compare_heading') }}</a>{% if weak %} · <a href="#weak">{{ t('co_weak_heading') }}</a>{% endif %}{% if devs %} · <a href="#my-list-chart">{{ t('co_dev_heading') }}</a>{% endif %}{% if villages|length > 1 %} · <a href="#naselja">{{ t('vi_heading' ~ q) }}</a>{% endif %} · <a href="#stations">{{ t('stations_heading') }}</a>{% if history %} · <a href="#kroz-izbore">{{ t('mun_across_heading') }}</a>{% endif %}
 </nav>
 {% if strip|length > 1 %}
 <nav class="el-strip" aria-label="{{ t('mun_strip_label') }}">
@@ -28,8 +28,31 @@
 {% endif %}
 {{ mx.data_note() }}
 
+{# The result right under the title (30 Nov 2026, the maintainer's pick E2 of the phone analysis; design rule 3: the
+   result before the details), then the coordinator's parts. #}
+<h2 id="result">{{ t('mun_result_heading') }}</h2>
+<p class="mun-line">{{ t('mun_turnout_line', voted=i(m.voted), registered=i(m.registered), turnout=pct(m.turnout, 1), invalid=pct(m.invalid, 1)) }}</p>
+<p class="rule">{{ t('mun_result_note_local' if local_report(rnd.id) else 'mun_result_note') }}</p>
+<ul class="vote-list">
+{% for r in mres if not r.minor %}
+  <li><span class="vl-name">{{ r.number }}. {{ name(r.label) }}</span><span class="vl-n">{{ i(r.votes) }}</span><span class="vl-pct">{{ pct(r.share, 1) }}</span>
+    <span class="vl-bar" aria-hidden="true"><span style="width: {{ '%.1f'|format(r.w) }}%"></span></span>
+    {% if r.national is not none %}<span class="vl-ref small muted">{{ t('repeat_national', share=pct(r.national, 1)) }}</span>{% endif %}</li>
+{% endfor %}
+</ul>
+{% set minor = mres|selectattr('minor')|list %}
+{% if minor %}<details class="minor-votes"><summary>{{ t('minor_candidates' if rnd.kind == 'presidential' else 'minor_lists', n=minor|length) }}</summary>
+<ul class="vote-list">
+{% for r in minor %}
+  <li><span class="vl-name">{{ r.number }}. {{ name(r.label) }}</span><span class="vl-n">{{ i(r.votes) }}</span><span class="vl-pct">{{ pct(r.share, 1) }}</span>
+    <span class="vl-bar" aria-hidden="true"><span style="width: {{ '%.1f'|format(r.w) }}%"></span></span>
+    {% if r.national is not none %}<span class="vl-ref small muted">{{ t('repeat_national', share=pct(r.national, 1)) }}</span>{% endif %}</li>
+{% endfor %}
+</ul></details>{% endif %}
+
 {# The page for a coordinator (8 Nov 2026, drawn on the canvas and approved): their list, how the municipality
-   compares, the weak spots in their order, their list by station, the result, the stations. The parts marked
+   compares, the weak spots in their order, their list by station, the stations; since 30 Nov 2026 the result
+   comes first, above them. The parts marked
    data-mine are rendered for the leading list and redone by mun.js for the list the reader picks. #}
 {% if index is not none %}
 <div class="mine" data-mine-bar>
@@ -122,26 +145,6 @@
   <p class="legend small muted"><span><i class="sw"></i>{{ t('co_legend_above') }}</span><span><i class="sw neg"></i>{{ t('co_legend_below') }}</span><span><i class="sw line"></i>{{ t('co_legend_avg') }}</span>{% if ctrl_known %}<span><span class="nc"></span>{{ t('co_legend_nc') }}</span>{% endif %}</p>
 </section>
 {% endif %}
-
-<h2 id="result">{{ t('mun_result_heading') }}</h2>
-<p class="mun-line">{{ t('mun_turnout_line', voted=i(m.voted), registered=i(m.registered), turnout=pct(m.turnout, 1), invalid=pct(m.invalid, 1)) }}</p>
-<p class="rule">{{ t('mun_result_note_local' if local_report(rnd.id) else 'mun_result_note') }}</p>
-<ul class="vote-list">
-{% for r in mres if not r.minor %}
-  <li><span class="vl-name">{{ r.number }}. {{ name(r.label) }}</span><span class="vl-n">{{ i(r.votes) }}</span><span class="vl-pct">{{ pct(r.share, 1) }}</span>
-    <span class="vl-bar" aria-hidden="true"><span style="width: {{ '%.1f'|format(r.w) }}%"></span></span>
-    {% if r.national is not none %}<span class="vl-ref small muted">{{ t('repeat_national', share=pct(r.national, 1)) }}</span>{% endif %}</li>
-{% endfor %}
-</ul>
-{% set minor = mres|selectattr('minor')|list %}
-{% if minor %}<details class="minor-votes"><summary>{{ t('minor_candidates' if rnd.kind == 'presidential' else 'minor_lists', n=minor|length) }}</summary>
-<ul class="vote-list">
-{% for r in minor %}
-  <li><span class="vl-name">{{ r.number }}. {{ name(r.label) }}</span><span class="vl-n">{{ i(r.votes) }}</span><span class="vl-pct">{{ pct(r.share, 1) }}</span>
-    <span class="vl-bar" aria-hidden="true"><span style="width: {{ '%.1f'|format(r.w) }}%"></span></span>
-    {% if r.national is not none %}<span class="vl-ref small muted">{{ t('repeat_national', share=pct(r.national, 1)) }}</span>{% endif %}</li>
-{% endfor %}
-</ul></details>{% endif %}
 
 {% set placed = villages|selectattr('name')|list %}
 {% if placed|length > 1 %}
