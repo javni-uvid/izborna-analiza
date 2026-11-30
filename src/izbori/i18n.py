@@ -238,10 +238,13 @@ S: dict[str, tuple[str, str]] = {
     "nav_analyses": ("Анализе и подаци", "Analyses and data"),
     "nav_analyses_short": ("Анализе", "Analyses"),
     "menu_label": ("Језик и писмо", "Language and script"),
+    # on a phone: the bar at the bottom's first door, and the header menu's name, which then holds two of the tabs too (B3)
+    "nav_mine": ("Моје место", "My place"),
+    "menu_more": ("Мени", "Menu"),
     "search_label": ("Претрага", "Search"),
     "home_title": ("Свако бирачко место у Србији, кроз све изборе од 2022.", "Every polling station in Serbia, through every election since 2022."),
     "home_lede": ("Резултати, записници и бирачки одбори, из онога што објављује Републичка изборна комисија. Иста правила за сваку листу.", "Results, minutes and polling boards, from what the Republic Electoral Commission publishes. The same rules for every list."),
-    "search_field": ("Општина или бирачко место", "Municipality or polling station"),
+    "home_find": ("Нађи своје бирачко место", "Find your polling station"),  # A2, 30 Nov 2026
     "search_placeholder": ("назив бирачког места или општине", "the name of a polling station or municipality"),
     "search_try": ("Пробајте:", "Try:"),
     "doors_label": ("Три улаза", "Three ways in"),

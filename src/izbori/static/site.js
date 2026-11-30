@@ -125,6 +125,8 @@
       });
     });
     if (location.hash === '#pretraga') input.focus();
+    // the bottom bar's "Moje mesto" on the home page itself only changes the address's #: the field takes the focus
+    addEventListener('hashchange', () => { if (location.hash === '#pretraga') input.focus(); });
   }
 
   // The next election on the home page: how many days are left, by the reader's calendar; gone once it has passed.
@@ -388,10 +390,10 @@
   };
   // what a tap on these is counted as (the six tabs by their page)
   const TAPS = [
-    ['form[data-search] [data-search-results] a', 'pretraga-klik'], ['.main-nav a[href$="index.html"]', 'meni-pocetna'],
-    ['.main-nav a[href$="elections.html"]', 'meni-izbori'], ['.main-nav a[href$="municipalities.html"]', 'meni-koordinatori'],
-    ['.main-nav a[href$="repeat.html"]', 'meni-pracenje'], ['.main-nav a[href$="explore.html"]', 'meni-analize'],
-    ['.main-nav a[href$="guide.html"]', 'meni-vodic'], ['.el-strip a', 'traka'], ['.toc a', 'sadrzaj'], ['.crumbs a', 'mrvice'],
+    ['form[data-search] [data-search-results] a', 'pretraga-klik'], ['.main-nav a[href$="index.html"], .dno a[href$="#pretraga"]', 'meni-pocetna'],
+    [':is(.main-nav, .dno) a[href$="elections.html"]', 'meni-izbori'], [':is(.main-nav, .menu-more) a[href$="municipalities.html"]', 'meni-koordinatori'],
+    [':is(.main-nav, .dno) a[href$="repeat.html"]', 'meni-pracenje'], [':is(.main-nav, .menu-more) a[href$="explore.html"]', 'meni-analize'],
+    [':is(.main-nav, .dno) a[href$="guide.html"]', 'meni-vodic'], ['.el-strip a', 'traka'], ['.toc a', 'sadrzaj'], ['.crumbs a', 'mrvice'],
     ['button.sort', 'sortiranje'], ['button.more', 'vise'], ['[data-print]', 'stampa'], ['[data-table-csv]', 'csv'],
     ['[data-map-png]', 'slika'], ['a.doc', 'dokument'], ['[data-forget]', 'zaboravi'], ['.smap path[data-set]', 'mapa'],
     ['[data-tema]', 'tema'], ['.langs a', 'pismo'], ['.ex-qlist a', 'istrazi-pitanje'],
