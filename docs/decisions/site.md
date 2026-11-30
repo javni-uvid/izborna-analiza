@@ -686,6 +686,8 @@ against them.
   No new words. Measured on the pages built from this branch, 390 px: Commissions 43.4 screens to 6.9 (48.9 opened),
   Municipalities 29.7 to 3.4, a round's page 47.1 to 15.9, Places to watch 112.6 to 17.0 (a municipality from its page: 64 places, as before); Novi Sad's page 20.3 to
   20.9 (the blocks' air). At 2× text Commissions 22.8 screens. Nothing wider than the screen.
+  The phone workflow on the published pages (run 46348707874) found the blocks' number links (a commission's
+  documents, 16 × 22 px) under WCAG 2.5.8 on Municipalities at 360 and 390 px: such a link is a 24 px box now.
 - **Lists that lead side by side on a map get colours apart** (30 Nov 2026, the phone analysis's question 12, the
   maintainer: "mozemo sa tvojim preporukama za mala pitanja"; a neutral rule, the same for every list). Simulated
   colour blindness (Machado 2009, CIEDE2000 under 10) found three more pairs that read as one: orange and dark green
