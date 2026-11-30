@@ -158,12 +158,12 @@
 {% macro blocks_style(table, cells) %}<style>@media (max-width: 600px) {
 {%- for sel, label, kind in cells %}{% set c = table ~ ' td' ~ sel %}{% set q = '"' ~ (label|string|replace('\\', '\\\\')|replace('"', '\\"')|replace('<', '\\3c ')) ~ '"' %}
 {%- if kind == 'lead' %}
-{{ c }} { flex: 0 0 auto; display: block; font-weight: 600; } {{ c }}::before { content: {{ (q ~ ' " "')|safe }}; }
+{{ c }} { flex: 0 0 auto; display: block; font-weight: 600; } {{ c }}::before { content: {{ (q ~ ' " "')|safe }}; border: 0; }
 {%- else %}
 {{ c }}::before { content: {{ (q if label else 'none')|safe }}; }{% endif %}
 {%- if kind == 'lead' %}
 {%- elif kind == 'name' %} {{ c }} { flex: 1 1 60%; display: block; text-align: left; }
 {%- elif kind == 'line' %} {{ c }} { flex-basis: 100%; }
-{%- elif kind == 'wide' %} {{ c }} { flex-basis: 100%; display: block; text-align: left; } {{ c }}::before { display: block; float: none; margin-bottom: 2px; } {{ c }}:not(:has(*)) { display: none; }
+{%- elif kind == 'wide' %} {{ c }} { flex-basis: 100%; display: block; text-align: left; } {{ c }}::before { display: block; float: none; margin-bottom: 2px; border: 0; } {{ c }}:not(:has(*)) { display: none; }
 {%- endif %}{% endfor %}
 }</style>{% endmacro %}

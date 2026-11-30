@@ -21,9 +21,11 @@
 </ul>
 
 <p class="muted small">{{ t('cm_highlight', slow=slow_hours, late=late_hours) }}</p>
+{# a long list on a phone: the filter first and held at the top, the first 12 rows, then "Prikaži sve" (C3, 30 Nov 2026) #}
+<div class="listing">
 <label class="filter">{{ t('search_mun') }} <input type="search" data-filter="#cm-table" autocomplete="off"></label>
 <div class="table-wrap">
-<table class="compact cm blocks" id="cm-table">
+<table class="compact cm blocks phone-first" id="cm-table" data-first="12" data-more="{{ t('ex_show_all') }} ({n})" data-less="{{ t('stations_less') }}">
   <thead><tr>
     <th>{{ t('municipality') }}</th><th class="num" data-sort>{{ t('stations') }}</th>
     <th class="num" data-sort>{{ t('cm_minutes') }}</th><th class="num" data-sort>{{ t('cm_hours') }}</th>
@@ -48,6 +50,7 @@
   {% endfor %}
   </tbody>
 </table>
+</div>
 </div>
 {{ mx.blocks_style('#cm-table', [(':first-child', none, 'name'), (':nth-child(2)', t('stations'), 'pair'),
   (':nth-child(3)', t('cm_minutes'), 'pair'), (':nth-child(4)', t('cm_hours'), 'pair'), (':nth-child(5)', t('cm_late'), 'pair'),

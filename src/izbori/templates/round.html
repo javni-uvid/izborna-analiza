@@ -130,9 +130,11 @@
 
 <section id="municipalities">
   <h2>{{ t('municipalities_heading') }}</h2>
+  {# a long list on a phone: the filter first and held at the top, the first 12 rows, then "Prikaži sve" (C3, 30 Nov 2026) #}
+  <div class="listing">
   <label class="filter">{{ t('search_mun') }} <input type="search" data-filter="#mun-table" autocomplete="off"></label>
   <div class="table-wrap">
-  <table class="compact blocks" id="mun-table">
+  <table class="compact blocks phone-first" id="mun-table" data-first="12" data-more="{{ t('ex_show_all') }} ({n})" data-less="{{ t('stations_less') }}">
     <thead><tr>
       <th>{{ t('municipality') }}</th><th>{{ t('district') }}</th><th class="num">{{ t('stations') }}</th>
       <th class="num" data-sort>{{ t('turnout') }}</th><th class="num" data-sort>{{ t('invalid') }}</th>
@@ -152,6 +154,7 @@
     {% endfor %}
     </tbody>
   </table>
+  </div>
   </div>
   {{ mx.blocks_style('#mun-table', [(':first-child', none, 'name'), (':nth-child(2)', none, 'name'),
     (':nth-child(3)', t('stations'), 'pair'), (':nth-child(4)', t('turnout'), 'pair'), (':nth-child(5)', t('invalid'), 'pair'),

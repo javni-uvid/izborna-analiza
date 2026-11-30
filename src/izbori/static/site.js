@@ -145,6 +145,59 @@
       : el.dataset.in.replace('{n}', days).replace('{unit}', one ? el.dataset.one : el.dataset.many);
   });
 
+  // A long list: its first rows, and a button under them for the rest (a municipality's stations, 6 Nov 2026; the
+  // long lists of Commissions, Municipalities, a round's municipalities and Places to watch, C3, 30 Nov 2026). The
+  // rows past the first are marked `later`, which the stylesheet hides while the table is `cut`; a filter in use
+  // (`filtering`) shows every row it lets through, and after a sort or a group read in the first rows are counted
+  // again ('rowschange'). A link to a row further down (#bm-23) opens the whole list, and so does printing.
+  document.querySelectorAll('table[data-first]').forEach((table) => {
+    const first = Number(table.dataset.first);
+    const body = table.tBodies[0];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button secondary more';
+    if (table.id) button.setAttribute('aria-controls', table.id);
+    if (table.classList.contains('phone-first')) button.classList.add('phone-only');  // cut on a phone only
+    (table.closest('.table-wrap') || table).after(button);
+    let open = false;
+    const show = (all) => {
+      open = all;
+      const rows = [...body.rows];
+      // a button for a handful of rows is more work than the rows
+      const short = rows.length <= first + 5;
+      rows.forEach((r, i) => r.classList.toggle('later', i >= first));
+      table.classList.toggle('cut', !all && !short);
+      button.hidden = short || table.classList.contains('filtering');
+      button.textContent = (all ? table.dataset.less : table.dataset.more).replace('{n}', fmt.format(rows.length));
+      button.setAttribute('aria-expanded', String(all));
+    };
+    button.addEventListener('click', () => {
+      show(!open);
+      if (!open) button.scrollIntoView({ block: 'nearest' });
+    });
+    table.addEventListener('rowschange', () => show(open));
+    const target = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      return id ? [...body.rows].find((r) => r.id === id) : undefined;
+    };
+    const start = target();
+    show(Boolean(start) && [...body.rows].indexOf(start) >= first);
+    window.addEventListener('beforeprint', () => show(true));  // on paper, every row
+    window.addEventListener('hashchange', () => {
+      const row = target();
+      if (row && !open && row.classList.contains('later')) {
+        show(true);
+        row.scrollIntoView();
+      }
+    });
+  });
+  // a filter in use shows every row it lets through, not only the first ones
+  const filtering = (table, on) => {
+    if (!table.hasAttribute('data-first') || table.classList.contains('filtering') === on) return;
+    table.classList.toggle('filtering', on);
+    table.dispatchEvent(new Event('rowschange'));
+  };
+
   document.querySelectorAll('input[data-filter]').forEach((input) => {
     const table = document.querySelector(input.dataset.filter);
     if (!table) return;
@@ -153,6 +206,7 @@
     input.addEventListener('input', () => {
       const q = fold(input.value.trim());
       rows.forEach((r, i) => { r.hidden = Boolean(q) && !texts[i].includes(q); });
+      filtering(table, Boolean(q));
     });
   });
 
@@ -238,6 +292,7 @@
           read = true;
           rows = [...box.querySelectorAll('[data-k]')];
           texts = rows.map((r) => fold(r.dataset.text || ''));
+          box.querySelectorAll('table[data-first]').forEach((t) => t.dispatchEvent(new Event('rowschange')));
         });
       return reading;
     };
@@ -261,6 +316,7 @@
           a.textContent = back.dataset.text.replace('{mun}', mun.options[mun.selectedIndex].textContent);
         }
       }
+      box.querySelectorAll('table[data-first]').forEach((t) => filtering(t, Boolean(ty || same || q || mc)));
       let shown = 0;
       rows.forEach((r, i) => {
         const codes = ((same ? r.dataset.same : r.dataset.types) || '').split(' ').filter(Boolean);
@@ -295,43 +351,6 @@
     apply();
   });
 
-  // A long list of polling stations: the first rows, and a button under them for the rest. A link to a station
-  // further down (#bm-23) opens the whole list.
-  document.querySelectorAll('table[data-first]').forEach((table) => {
-    const first = Number(table.dataset.first);
-    const rows = [...table.tBodies[0].rows];
-    if (rows.length <= first + 5) return;  // a button for a handful of rows is more work than the rows
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'button secondary more';
-    if (table.id) button.setAttribute('aria-controls', table.id);
-    let open = false;
-    const show = (all) => {
-      open = all;
-      rows.forEach((r, i) => { r.hidden = !all && i >= first; });
-      button.textContent = all ? table.dataset.less : table.dataset.more;
-      button.setAttribute('aria-expanded', String(all));
-    };
-    button.addEventListener('click', () => {
-      show(!open);
-      if (!open) button.scrollIntoView({ block: 'nearest' });
-    });
-    (table.closest('.table-wrap') || table).after(button);
-    const target = () => {
-      const id = decodeURIComponent(location.hash.slice(1));
-      return id ? rows.find((r) => r.id === id) : undefined;
-    };
-    const start = target();
-    show(Boolean(start) && rows.indexOf(start) >= first);
-    window.addEventListener('beforeprint', () => show(true));  // on paper, every station
-    window.addEventListener('hashchange', () => {
-      const row = target();
-      if (row && row.hidden) {
-        show(true);
-        row.scrollIntoView();
-      }
-    });
-  });
 
   // a link to a folded election (the strip under a station's title, or a link from elsewhere) opens it
   const openFold = () => {
@@ -458,6 +477,7 @@
           return desc ? y - x : x - y;
         });
         body.append(...rows);
+        table.dispatchEvent(new Event('rowschange'));  // the first rows are counted again
       });
     });
   });
