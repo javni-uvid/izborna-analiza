@@ -590,13 +590,18 @@ against them.
     rules are `osnova/design/telefon.md`. The earlier round's municipality page in the list was a 404 since the tool
     came (`r/567956/m/89010.html`, measured as the 404 page): it is Barajevo's page of Belgrade's 2024 election now.
 - **The search finds a polling station by its village and its street** (30 Nov 2026, proposal 1 of the phone analysis,
-  `zailiprotiv-dirigent\izborna-telefonnaliza\ANALIZA.md`; no new words, so no one's pick). A reader knows the village
+  `zailiprotiv-dirigent/izborna-telefon/analiza/ANALIZA.md`; no new words, so no one's pick). A reader knows the village
   or the street, not the school's name: "Begeč" found nothing ("Ništa nije nađeno. Probajte naziv opštine."). Each
   place in `search.json` now carries its newest station's settlement (`settlements.json`; left out where it is the
   municipality's own name) and the words of its address its name and settlement don't already hold, letters only, so a
   number still ranks a station by its own number. The settlement is named first in the result's second line. A city's
   part and the municipality were already told apart there ("gradsko područje po četvrtima · deo: …" against
   "opština · izbori: …"). The message for no result stays.
+- **The guide's contents stay at the top on a phone** (30 Nov 2026, proposal 8 of the phone analysis; the same as the
+  municipality's contents, D2). The guide is 29 screens, read on election day with one thumb, and its 16 links were a
+  list of 480 px (57% of the screen) at the top only: they are now one row of 48 px that scrolls sideways and stays
+  while reading, without the list's numbers; a heading jumped to stops under it. Runner 46326250623: both scripts at
+  320–412 px, WebKit and 2× text, nothing wider than the screen, nothing clipped.
 - **The family's theme switch, at the foot of every page (29 Nov 2026, the maintainer: "Ujednači prekidače"; he
   named no form, and the form is the conductor's choice: Za ili Protiv's, javni-uvid/osnova#13).** After the family's
   block, "Tema: Svetla · Tamna · Kao na uređaju" (Cyrillic on the Cyrillic pages), the texts from osnova's
