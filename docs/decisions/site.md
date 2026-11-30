@@ -654,7 +654,7 @@ against them.
   the header now holds the name, the search and the menu (53 px), and a bar fixed at the bottom has four doors under
   the thumb: Moje mesto (the home page's search, focused), Izbori, Praćenje, Vodič, each an icon with its word
   (rule 10), 96 × 56 px at 390 (rule 23). Koordinatori and Analize, under their long names, are in the header's
-  menu, which then shows "Meni" instead of "Lat"; the languages stay in it. The door of the page one is on is marked
+  menu, which then shows "☰ Meni" instead of "Lat" (a new word, the maintainer: "Može"); the languages stay in it. The door of the page one is on is marked
   by weight and a gold pill behind its icon (at 2× text, where the icons give way to the words, by an underline), not
   by colour alone. The bar keeps to the safe area above a phone's home indicator; the page ends above it, so the
   footer and its theme switch are never under it (the switch's bottom 779 px, the bar's top 785), and
