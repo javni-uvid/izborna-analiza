@@ -706,3 +706,22 @@ against them.
   lead to the stations before and after it by number in the municipality's newest election (as Germany's
   Bundeswahlleiterin's pages do), none at either end, nor on the page of a place the newest election no longer has.
   No new words. Each link at least 48 × 44 px; nothing wider than the screen at 320 or at 2× text.
+- **The change in turnout and invalid ballots since the previous election** (30 Nov 2026, the maintainer, through
+  zailiprotiv's conductor, answered "1" to: "Prikazati samo promenu izlaznosti i nevažećih listića. Te dve brojke
+  postoje na svakim izborima i ne zavise od toga koja je lista koja. Uz liste ne stoji nikakva promena."; the words a
+  reader sees await his approval). A list's share beside the previous election is not shown, as the lists are not the
+  same across elections; turnout and invalid ballots are. On a station's and a municipality's page, the turnout and
+  invalid tiles end their line with the previous election's figure and the change in percentage points, never a
+  percent of a percent: "2023: 59,8% (+13,7 поена)", as the registered voters' tile already writes "2023: 337.290
+  (−0,1%)"; the sign says up or down, no colour, no word of judgement. **The previous election** is the newest one of
+  the same kind held before it in which the municipality voted (parliamentary with parliamentary, local with local;
+  `Site.same_kind_before`), none where there is none: another kind is not compared. **The same station**
+  (`places.same_before`): the place's station in that election, followed to this one at every step by a manual
+  correction, its address or its name, never by its number alone (a number is reused), with its registered voters
+  changed by at most 40% either way (`registered_redrawn`: more is most likely a redrawn area); otherwise no figure.
+  A municipality keeps its code and borders; its city settlement's page alone (`/novi-sad/grad/`) is not compared. In
+  the archive today only the 2026 parliamentary election has a previous one of its kind (2023): its 189
+  municipalities, abroad and the prisons, and 6,416 of its 8,392 stations get the figure; 808 stations had no station then, 981 were followed
+  by their number alone somewhere between, 187 changed their registered voters by more than 40% or were not counted.
+  A no-break space keeps "2023: 64,3%" and "+11,7 поена" whole in a narrow tile. Nothing wider than the screen at 320,
+  360 and 390 px in both scripts (the pages built from this branch, locally).

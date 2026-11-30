@@ -31,10 +31,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from izbori.boards import tokens
-from izbori.checks import GENERIC
+from izbori.checks import GENERIC, RULES
 from izbori.model import Station
 
 HOW = ("manual", "address", "name", "number")
+KNOWN = ("manual", "address", "name")  # joins that tell a station is the same one; a number alone may be reused
 RULES_FILE = "places.csv"
 
 
@@ -215,6 +216,25 @@ def match(places: list[Place], stations: list[Station], addresses: dict[str, str
             free_p.remove(p)
             out.append((p, s, "number"))
     return out
+
+
+def same_before(p: Place, rid: str, prev: str) -> Station | None:
+    """The place's station at the earlier election `prev`, where it is known to be the same station as at `rid`, for
+    the change in turnout and invalid ballots on its page (30 Nov 2026): followed from there to here at every step
+    by a manual correction, its address or its name, never by its number alone (a number is reused), and its
+    registered voters changed by at most `registered_redrawn` either way (more is most likely a redrawn area, as for
+    the registered_jump check). None otherwise: no figure rather than a doubtful one."""
+    if rid not in p.stations or prev not in p.stations:
+        return None
+    i, j = p.rounds.index(rid), p.rounds.index(prev)
+    if j <= i or any(p.how.get(r) not in KNOWN for r in p.rounds[i:j]):
+        return None
+    s, q = p.stations[rid], p.stations[prev]
+    if not (s.counted and q.counted and s.registered and q.registered):
+        return None
+    if abs(s.registered / q.registered - 1) > RULES["registered_redrawn"]:
+        return None
+    return q
 
 
 def follow(rounds: list[tuple[str, list[Station], dict[str, str]]], rules: Rules | None = None) -> Places:

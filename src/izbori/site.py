@@ -29,10 +29,10 @@ from izbori.history import Archive
 from izbori.links import safe_url
 from izbori.model import ABROAD, PRISONS, last_url
 from izbori.i18n import (BELGRADE, BUILT, LANG_ATTR, LOCALES, PREFIX, S, check_name, check_rule, collate, fmt_date, fmt_int,
-                         fmt_num, fmt_pct, fmt_time, keep, kind_name, latin_page, strip_keep, t)
+                         fmt_num, fmt_pct, fmt_points, fmt_time, keep, kind_name, latin_page, strip_keep, t)
 from izbori import (bysettlement, cities, commission, coordinator, documents, geo, highlights, narrative, publishing, schedule,
                     settlements)
-from izbori.places import RULES_FILE, Place, contradicts, follow
+from izbori.places import RULES_FILE, Place, contradicts, follow, same_before
 from izbori.report import Analysis, analyze, links
 from izbori.translit import latin
 
@@ -100,6 +100,10 @@ class Site:
             "mun_url": lambda code: self.mun_url(loc, code) if hasattr(self, "slugs") else "",
             "t": lambda key, **kw: t(key, loc, **kw), "i": lambda n: fmt_int(n, loc),
             "pct": lambda x, d=1: fmt_pct(x, loc, d), "num": lambda x, d=1: fmt_num(x, loc, d),
+            # a share at the previous election of the same kind and its change in points: "2023: 54,1% (+4,1 поена)"
+            "since": lambda now, before, year: t("prev_change", loc, year=year, v=fmt_pct(before, loc, 1),
+                                                 d=fmt_points(now - before, loc))
+            if now is not None and before is not None and year else "",
             "pval": lambda x: "< " + fmt_num(0.001, loc, 3) if x < 0.001 else fmt_num(x, loc, 3),
             "time": lambda v: fmt_time(v, loc), "date": lambda v: fmt_date(v, loc), "name": name,
             "kind_name": lambda k: kind_name(k, loc),
@@ -391,7 +395,8 @@ class Site:
                              "top": self.top_three(rid, s.votes) if s.counted else [],
                              "results": self.place_results(rid, s) if s.counted else ([], 0, 0),
                              "e": e, "leader": narrative.short_label(e.leader), "prev_reg": [((self.dates[r] or "")[:4] or cols[r]["short"], p.stations[r].registered)
-                                                  for r in p.rounds[i + 1:i + 3] if p.stations[r].registered]})
+                                                  for r in p.rounds[i + 1:i + 3] if p.stations[r].registered],
+                             "before": self.station_before(p, rid)})
                 story.append(e)
             hints = sorted(codes, key=strength)
             self.write(loc, path + "index.html", "station.html", p=p, s=p.newest, rows=rows, address=p.address,
@@ -399,6 +404,32 @@ class Site:
                        analysis=narrative.place(story, [cols[r]["short"] for r in self.mun_rounds[p.code]
                                                         if r not in p.stations], loc),
                        charts=self.trends(p.rounds, story, "mun", loc))
+
+    def same_kind_before(self, rid: str, code: str) -> str | None:
+        """The election a municipality's or a station's turnout and invalid ballots are compared with (30 Nov 2026):
+        the newest one of the same kind (parliamentary with parliamentary, local with local) held before this one in
+        which the municipality voted. None where there is none: another kind of election is not compared."""
+        kind, date = self.analyses[rid].round.kind, self.dates.get(rid) or ""
+        return next((r for r in self.mun_rounds.get(code, []) if self.analyses[r].round.kind == kind
+                     and "" < (self.dates.get(r) or "") < date), None) if date else None
+
+    def municipality_before(self, rid: str, code: str) -> dict | None:
+        """The municipality's turnout and invalid ballots at the previous election of the same kind; None where there
+        is none. A municipality keeps its code and its borders; its city settlement's page alone is not compared."""
+        prev = self.same_kind_before(rid, code)
+        m = self.mun_rows[prev].get(code) if prev else None
+        if m is None:
+            return None
+        return {"year": self.dates[prev][:4], "turnout": m["turnout"], "invalid": m["invalid"]}
+
+    def station_before(self, p: Place, rid: str) -> dict | None:
+        """The same station's turnout and invalid ballots at the previous election of the same kind, where it is
+        known to be the same station (places.same_before); None otherwise."""
+        prev = self.same_kind_before(rid, p.stations[rid].municipality_code)
+        q = same_before(p, rid, prev) if prev else None
+        if q is None:
+            return None
+        return {"year": self.dates[prev][:4], "turnout": q.turnout, "invalid": q.invalid_share}
 
     def place_where(self, p: Place) -> str:
         """Where a place is, for the line under its title (D3, 30 Nov 2026): its newest station's settlement and its
@@ -436,6 +467,7 @@ class Site:
     def place_inputs(self, p: Place, loc: str) -> str:
         """Everything a place's page is made from, as text to fingerprint."""
         parts = [p.id, p.rounds, sorted(p.how.items()), sorted(p.addresses.items()), self.place_where(p), self.neighbours(p),
+                 [self.same_kind_before(r, p.stations[r].municipality_code) for r in p.rounds],  # the tiles' "before"
                  [(r, self.shorts[loc][r], self.dates[r]) for r in self.mun_rounds[p.code]]]
         for rid in p.rounds:
             s = p.stations[rid]
@@ -1398,7 +1430,8 @@ class Site:
                    # a city settlement isn't a municipality: not ranked among them
                    "rank_turnout": rank_of(m["turnout"], self.peers[rid]["mun"]["turnout"]) if not part else None,
                    "rank_invalid": rank_of(m["invalid"], self.peers[rid]["mun"]["invalid"]) if not part else None,
-                   "prev_registered": prev_m["registered"] if prev_m and prev_m["registered"] else None}
+                   "prev_registered": prev_m["registered"] if prev_m and prev_m["registered"] else None,
+                   "before": self.municipality_before(rid, m["code"]) if not part else None}
         tt = lambda key, **kw: t(key, loc, **kw)  # noqa: E731
         show = latin if loc == "en" else (lambda x: x)
         data = json.dumps({"rid": rid, "default": index, "name": show(m["name"]),

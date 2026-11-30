@@ -1,7 +1,7 @@
 """The same polling place across elections: manual corrections, then address, then name, then number."""
 
 from izbori.model import Station
-from izbori.places import Rules, follow, load_rules
+from izbori.places import Rules, follow, load_rules, same_before
 
 
 def st(number: str, name: str = "", code: str = "70092") -> Station:
@@ -133,3 +133,24 @@ def test_real_archive(archive):
     zemun = next(p for p in places.places if p.id == "70157-14")
     # Zemun's local election of 2024 (from its commission's report) is the fifth, on the same day as Belgrade's
     assert [zemun.stations[r].number for r in zemun.rounds] == ["14", "14", "14", "10", "10"]
+
+
+def test_same_before_only_where_known_to_be_the_same_station():
+    """The change in turnout on a station's page (30 Nov 2026): only from a station followed by a correction, its
+    address or its name, never by its number alone, and with its registered voters within registered_redrawn."""
+    def at(number, name, registered=100):
+        s = st(number, name)
+        s.registered = registered
+        return s
+    old = [at("1", "ОШ АРНАЈЕВО"), at("7", "МЕСНА ЗАЈЕДНИЦА Г.БРДО - ЛИПОВИЦА"), at("9", "ДОМ ЗЛАТАР", 100)]
+    mid = [at("1", "ОШ АРНАЈЕВО"), at("7", "МЕСНА ЗАЈЕДНИЦА ГЛУМЧЕВО БРДО - ЛИПОВИЦА"), at("9", "ДОМ ЗЛАТАР", 100)]
+    new = [at("1", "ОШ АРНАЈЕВО"), at("7", "МЕСНА ЗАЈЕДНИЦА ГЛУМЧЕВО БРДО - ЛИПОВИЦА"), at("9", "ДОМ ЗЛАТАР", 150)]
+    places = follow([("a", old, {}), ("b", mid, {}), ("c", new, {})])
+    by = {p.id: p for p in places.places}
+    assert same_before(by["70092-1"], "c", "a") is old[0]  # by name at both steps
+    assert same_before(by["70092-1"], "c", "b") is mid[0]
+    assert same_before(by["70092-7"], "c", "a") is None  # joined by its number from a to b
+    assert same_before(by["70092-7"], "c", "b") is mid[1]  # by name from b to c
+    assert same_before(by["70092-9"], "c", "b") is None  # 100 to 150 registered: most likely a redrawn area
+    assert same_before(by["70092-9"], "b", "a") is old[2]
+    assert same_before(by["70092-1"], "a", "c") is None  # only an earlier election
