@@ -698,3 +698,9 @@ against them.
   are the same as by rank, and the maintainer's own colours stay. Measured over the archive: no such pair on a map of
   2022 or 2023, two of 2026 (blue and purple, where the maintainer's red and blue leave no third distinct colour). Some
   lists' colours change in 2022, 2023 and the provincial 2023; the hand-set ones of 2026 don't.
+- **‹ › to the neighbouring stations** (30 Nov 2026, the phone analysis's question 11, the maintainer: "mozemo sa tvojim
+  preporukama za mala pitanja"). A controller or coordinator goes through a municipality's stations one by one; the
+  way was back to the municipality's list each time. Under the line below a station's title, "‹ BM 1" and "BM 3 ›"
+  lead to the stations before and after it by number in the municipality's newest election (as Germany's
+  Bundeswahlleiterin's pages do), none at either end, nor on the page of a place the newest election no longer has.
+  No new words. Each link at least 48 × 44 px; nothing wider than the screen at 320 or at 2× text.

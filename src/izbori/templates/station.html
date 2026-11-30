@@ -68,6 +68,8 @@
    place is, how many elections the archive has here, and that its address and documents are below, in the newest
    election's block, with the link to the municipality's stations and the print button after it. #}
 <p class="st-line">{{ name(where) }} · {% if rows|length > 1 %}<a href="#raniji-izbori">{{ t('st_line_n', n=i(rows|length)) }}</a>{% else %}{{ t('st_line_n', n=i(rows|length)) }}{% endif %} · <a href="#mesto">{{ t('st_line_below') }}</a></p>
+{# the stations before and after this one in the municipality's newest election (30 Nov 2026, question 11) #}
+{% if around[0] or around[1] %}<nav class="st-around" aria-label="{{ t('stations_heading') }}">{% if around[0] %}<a href="{{ link(around[0].path) }}" rel="prev">‹ {{ t('station_no') }} {{ around[0].number }}</a>{% endif %}{% if around[1] %}<a href="{{ link(around[1].path) }}" rel="next">{{ t('station_no') }} {{ around[1].number }} ›</a>{% endif %}</nav>{% endif %}
 {% if rows|length > 1 %}
 <nav class="el-strip st-strip" aria-label="{{ t('st_strip_label') }}">
   {% for e in rows %}<a href="#e-{{ e.rid }}"{% if loop.first %} aria-current="page"{% endif %}>{{ e.short }}{% if loop.first %}<small>{{ e.date }} · {{ t('st_latest_note') }}</small>{% endif %}</a>{% endfor %}
