@@ -22,13 +22,17 @@
 <body{% if counter %} data-brojac="{{ counter }}"{% endif %}>
 <a class="skip" href="#main">{{ t('skip_to_main') }}</a>
 {{ family_bar(loc, link('index.html'))|safe }}
+{% set is_coord = page == 'municipalities.html' or page.startswith('m/') or '/m/' in page or (page.endswith('/index.html') and page.count('/') == 1) %}
+{% set is_elections = page == 'elections.html' or (page.startswith('r/') and '/m/' not in page) %}
+{% set parts = page.split('/') %}
+{% set is_place = parts|length == 3 and parts[2] == 'index.html' and parts[1][:1] in '0123456789' and parts[1] != '' %}
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="{{ link('index.html') }}"><span class="brand-mark" aria-hidden="true"></span>{{ t('site_name') }}</a>
     <nav class="main-nav" aria-label="{{ t('nav_main') }}">
       <a href="{{ link('index.html') }}"{% if page == 'index.html' %} aria-current="page"{% endif %}>{{ t('nav_home') }}</a>
-      <a href="{{ link('elections.html') }}"{% if page == 'elections.html' or (page.startswith('r/') and '/m/' not in page) %} aria-current="page"{% endif %}>{{ t('nav_elections') }}</a>
-      <a href="{{ link('municipalities.html') }}" data-short="{{ t('nav_coord_short') }}"{% if page == 'municipalities.html' or page.startswith('m/') or '/m/' in page or (page.endswith('/index.html') and page.count('/') == 1) %} aria-current="page"{% endif %}>{{ t('nav_coord') }}</a>
+      <a href="{{ link('elections.html') }}"{% if is_elections %} aria-current="page"{% endif %}>{{ t('nav_elections') }}</a>
+      <a href="{{ link('municipalities.html') }}" data-short="{{ t('nav_coord_short') }}"{% if is_coord %} aria-current="page"{% endif %}>{{ t('nav_coord') }}</a>
       <a href="{{ link('repeat.html') }}" data-short="{{ t('nav_repeat_short') }}"{% if page == 'repeat.html' %} aria-current="page"{% endif %}>{{ t('nav_repeat') }}</a>
       <a href="{{ link('explore.html') }}" data-short="{{ t('nav_analyses_short') }}"{% if page == 'explore.html' %} aria-current="page"{% endif %}>{{ t('nav_analyses') }}</a>
       <a href="{{ link('guide.html') }}" title="{{ t('nav_guide') }}"{% if page == 'guide.html' %} aria-current="page"{% endif %}>{{ t('nav_guide_short') }}</a>
@@ -36,8 +40,13 @@
     <div class="top-tools">
       <a class="icon-btn" href="{{ link('index.html') }}#pretraga" aria-label="{{ t('search_label') }}" title="{{ t('search_label') }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
       <details class="menu">
-        <summary><span class="visually-hidden">{{ t('menu_label') }}: </span>{{ {'lat': 'Lat', 'cyr': 'Ћир', 'en': 'EN'}[loc] }}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <summary><span class="visually-hidden menu-lang">{{ t('menu_label') }}: </span><span class="menu-lang">{{ {'lat': 'Lat', 'cyr': 'Ћир', 'en': 'EN'}[loc] }}</span><span class="menu-word"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>{{ t('menu_more') }}</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="menu-panel">
+          {# on a phone the header's tabs give way to the bar at the bottom, and these two come here (B3, 30 Nov 2026) #}
+          <nav class="menu-more" aria-label="{{ t('nav_main') }}">
+            <a href="{{ link('municipalities.html') }}"{% if is_coord %} aria-current="page"{% endif %}>{{ t('nav_coord') }}</a>
+            <a href="{{ link('explore.html') }}"{% if page == 'explore.html' %} aria-current="page"{% endif %}>{{ t('nav_analyses') }}</a>
+          </nav>
           <nav class="langs" aria-label="Language">
             {% for l in langs %}<a href="{{ l.href }}" lang="{{ l.lang }}" hreflang="{{ l.lang }}"{% if l.current %} aria-current="page"{% endif %}>{{ l.label }}</a>{% endfor %}
           </nav>
@@ -55,6 +64,15 @@
   {{ family_foot(loc, link('index.html'))|safe }}
   {{ family_theme(loc)|safe }}
 </footer>
+{# On a phone, four doors at the bottom, under the thumb (B3, 30 Nov 2026, the maintainer's pick of the phone analysis):
+   each an icon with its word, the current one marked by weight and a bar as well as colour; above 600 px it is hidden
+   and the header's tabs stay. #}
+<nav class="dno" aria-label="{{ t('nav_main') }}">
+  <a href="{{ link('index.html') }}#pretraga"{% if page == 'index.html' or is_place %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>{{ t('nav_mine') }}</a>
+  <a href="{{ link('elections.html') }}"{% if is_elections %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11h16v9H4zM8 11V4h8v7M10 7h4"/></svg>{{ t('nav_elections') }}</a>
+  <a href="{{ link('repeat.html') }}"{% if page == 'repeat.html' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>{{ t('nav_repeat_short') }}</a>
+  <a href="{{ link('guide.html') }}"{% if page == 'guide.html' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/></svg>{{ t('nav_guide_short') }}</a>
+</nav>
 <script src="{{ root }}static/site.js" defer></script><script src="{{ root }}static/tema.js" defer></script>
 {% if analytics %}
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ analytics }}"}'></script>

@@ -72,6 +72,13 @@ def test_site(site):
     nav = re.search(r'<nav class="main-nav".*?</nav>', home, re.S).group(0)
     assert [a for a in re.findall(r">([^<]+)</a>", nav)] == ["Početna", "Izbori", "Za kontrolore i koordinatore", "Mesta za praćenje",
                                                                "Analize i podaci", "Vodič"]
+    # on a phone, four doors at the bottom; Coordinators and Analyses in the header's menu (B3, 30 Nov 2026)
+    bar = re.search(r'<nav class="dno".*?</nav>', home, re.S).group(0)
+    assert re.findall(r"</svg>([^<]+)</a>", bar) == ["Moje mesto", "Izbori", "Praćenje", "Vodič"]
+    assert bar.count('aria-current="page"') == 1 and 'href="index.html#pretraga" aria-current="page"' in bar
+    more = re.search(r'<nav class="menu-more".*?</nav>', home, re.S).group(0)
+    assert re.findall(r">([^<]+)</a>", more) == ["Za kontrolore i koordinatore", "Analize i podaci"]
+    assert '<label for="pretraga" class="search-label">Nađi svoje biračko mesto</label>' in home
     for target in ('href="municipalities.html"', 'href="about.html#podaci"', 'href="elections.html"',
                    'href="repeat.html"', 'href="about.html"'):
         assert target in home, target

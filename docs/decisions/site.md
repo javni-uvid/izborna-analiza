@@ -647,3 +647,25 @@ against them.
   pages built from this branch, 390 px: the first list from 837 to 414 px and the last of the result's lines from
   1,069 to 646, so the whole result is on the first screen (844); at 2× text from 2,101 to 969; on a wide screen
   from 500 to 410. The page from 4.5 to 4.3 screens.
+- **On a phone, four doors at the bottom instead of the header's tabs** (30 Nov 2026, the maintainer's pick B3 of the
+  phone analysis, not the recommended B2: "A2 B3 C3 (ali ulepsaj tu tabelu) D3 E2"; **it replaces the decision of 20
+  Nov 2026** that on a phone the six tabs wrap to a second row, entry "zailiprotiv's look, and an audit" above). The
+  header took 141 px of an 844 px screen (17%, rule 6 asks about 15%), "Vodič" alone in its second row. Under 600 px
+  the header now holds the name, the search and the menu (53 px), and a bar fixed at the bottom has four doors under
+  the thumb: Moje mesto (the home page's search, focused), Izbori, Praćenje, Vodič, each an icon with its word
+  (rule 10), 96 × 56 px at 390 (rule 23). Koordinatori and Analize, under their long names, are in the header's
+  menu, which then shows "Meni" instead of "Lat"; the languages stay in it. The door of the page one is on is marked
+  by weight and a gold pill behind its icon (at 2× text, where the icons give way to the words, by an underline), not
+  by colour alone. The bar keeps to the safe area above a phone's home indicator; the page ends above it, so the
+  footer and its theme switch are never under it (the switch's bottom 779 px, the bar's top 785), and
+  `scroll-padding-bottom` keeps a focused element out from under it (rule 35); while a field has the keyboard the bar
+  is hidden. Above 600 px nothing changes. Taps on the doors and the menu's two links count as the tabs' uses
+  (`meni-…`). Measured on pages built from this branch, 390 px: the fixed parts 141 to 112 px (header 53 and bar 59,
+  13%); 320 px 141 to 125 in one row each (the menu's arrow drops under 380 px so the name, the search and "Meni"
+  fit); at the reader's 2× text 165 to 196 (header 121, bar 75): more, as the bar is fixed, but the doors stay
+  under the thumb. Nothing wider than the screen at 320–390, in both scripts, light and dark.
+- **The home page: the search first** (30 Nov 2026, the maintainer's pick A2, with its words "Nađi svoje biračko
+  mesto"; made one page with B3). On a phone the title is a step smaller (`--t-6`) and the lede `--t-2`, and the
+  field's name stands above it, visible on every screen (until then hidden, "Opština ili biračko mesto"). The field
+  from 409 to 222 px at 390 (475 to 270 at 320, 1,102 to 702 at 2× text); the tabs' row the gallery's A2 showed is
+  the bar at the bottom here.
