@@ -29,7 +29,7 @@ from izbori.history import Archive
 from izbori.links import safe_url
 from izbori.model import ABROAD, PRISONS, last_url
 from izbori.i18n import (BELGRADE, BUILT, LANG_ATTR, LOCALES, PREFIX, S, check_name, check_rule, collate, fmt_date, fmt_int,
-                         fmt_num, fmt_pct, fmt_points, fmt_time, keep, kind_name, latin_page, strip_keep, t)
+                         fmt_num, fmt_pct, fmt_points, fmt_time, keep, kind_name, latin_page, since_when, strip_keep, t)
 from izbori import (bysettlement, cities, commission, coordinator, documents, geo, highlights, narrative, publishing, schedule,
                     settlements)
 from izbori.places import RULES_FILE, Place, contradicts, follow, same_before
@@ -100,9 +100,10 @@ class Site:
             "mun_url": lambda code: self.mun_url(loc, code) if hasattr(self, "slugs") else "",
             "t": lambda key, **kw: t(key, loc, **kw), "i": lambda n: fmt_int(n, loc),
             "pct": lambda x, d=1: fmt_pct(x, loc, d), "num": lambda x, d=1: fmt_num(x, loc, d),
-            # a share at the previous election of the same kind and its change in points: "2023: 54,1% (+4,1 поена)"
-            "since": lambda now, before, year: t("prev_change", loc, year=year, v=fmt_pct(before, loc, 1),
-                                                 d=fmt_points(now - before, loc))
+            # a share at the previous election of the same kind and its change in points:
+            # "Парл. 2023: 54,1% (+4,1 поена)"
+            "since": lambda now, before, year, kind="": t("prev_change", loc, year=since_when(year, kind, loc),
+                                                          v=fmt_pct(before, loc, 1), d=fmt_points(now - before, loc))
             if now is not None and before is not None and year else "",
             "pval": lambda x: "< " + fmt_num(0.001, loc, 3) if x < 0.001 else fmt_num(x, loc, 3),
             "time": lambda v: fmt_time(v, loc), "date": lambda v: fmt_date(v, loc), "name": name,
@@ -420,7 +421,7 @@ class Site:
         m = self.mun_rows[prev].get(code) if prev else None
         if m is None:
             return None
-        return {"year": self.dates[prev][:4], "turnout": m["turnout"], "invalid": m["invalid"]}
+        return {"year": self.dates[prev][:4], "kind": self.analyses[prev].round.kind, "turnout": m["turnout"], "invalid": m["invalid"]}
 
     def station_before(self, p: Place, rid: str) -> dict | None:
         """The same station's turnout and invalid ballots at the previous election of the same kind, where it is
@@ -429,7 +430,7 @@ class Site:
         q = same_before(p, rid, prev) if prev else None
         if q is None:
             return None
-        return {"year": self.dates[prev][:4], "turnout": q.turnout, "invalid": q.invalid_share}
+        return {"year": self.dates[prev][:4], "kind": self.analyses[prev].round.kind, "turnout": q.turnout, "invalid": q.invalid_share}
 
     def place_where(self, p: Place) -> str:
         """Where a place is, for the line under its title (D3, 30 Nov 2026): its newest station's settlement and its

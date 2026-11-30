@@ -708,12 +708,12 @@ against them.
   No new words. Each link at least 48 × 44 px; nothing wider than the screen at 320 or at 2× text.
 - **The change in turnout and invalid ballots since the previous election** (30 Nov 2026, the maintainer, through
   zailiprotiv's conductor, answered "1" to: "Prikazati samo promenu izlaznosti i nevažećih listića. Te dve brojke
-  postoje na svakim izborima i ne zavise od toga koja je lista koja. Uz liste ne stoji nikakva promena."; the words a
-  reader sees await his approval). A list's share beside the previous election is not shown, as the lists are not the
+  postoje na svakim izborima i ne zavise od toga koja je lista koja. Uz liste ne stoji nikakva promena."; the words, asked "Da li odobravaš tekst `2023: 64,3% (+11,7
+  poena)` (ćirilicom „поена")?": "1 može"; asked "„2023" ili „Parl. 2023"?": "2 parl. 2023"). A list's share beside the previous election is not shown, as the lists are not the
   same across elections; turnout and invalid ballots are. On a station's and a municipality's page, the turnout and
   invalid tiles end their line with the previous election's figure and the change in percentage points, never a
-  percent of a percent: "2023: 59,8% (+13,7 поена)", as the registered voters' tile already writes "2023: 337.290
-  (−0,1%)"; the sign says up or down, no colour, no word of judgement. **The previous election** is the newest one of
+  percent of a percent: "Парл. 2023: 59,8% (+13,7 поена)", as the registered voters' tile writes "2023: 337.290
+  (−0,1%)" (that tile's year alone is left as it is: he has not decided it); the sign says up or down, no colour, no word of judgement. **The previous election** is the newest one of
   the same kind held before it in which the municipality voted (parliamentary with parliamentary, local with local;
   `Site.same_kind_before`), none where there is none: another kind is not compared. **The same station**
   (`places.same_before`): the place's station in that election, followed to this one at every step by a manual
@@ -723,5 +723,8 @@ against them.
   the archive today only the 2026 parliamentary election has a previous one of its kind (2023): its 189
   municipalities, abroad and the prisons, and 6,416 of its 8,392 stations get the figure; 808 stations had no station then, 981 were followed
   by their number alone somewhere between, 187 changed their registered voters by more than 40% or were not counted.
-  A no-break space keeps "2023: 64,3%" and "+11,7 поена" whole in a narrow tile. Nothing wider than the screen at 320,
-  360 and 390 px in both scripts (the pages built from this branch, locally).
+  The compared election is named by its kind's short word, the one the trend charts already use (`abbr_<kind>`:
+  Парл., Покр., Пред., Лок.; `i18n.since_when`), a no-break space before the year; every kind the archive has owns
+  one, so no new word was needed, and only parliamentary gets a figure today. Nothing wider than the screen at 320,
+  360 and 390 px in both scripts (the pages built from this branch, locally); at 320 px the Cyrillic station tile,
+  a third of the width, puts the colon of "Парл. 2023:" on the next line, since the name and year don't break.

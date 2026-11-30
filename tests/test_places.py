@@ -154,3 +154,10 @@ def test_same_before_only_where_known_to_be_the_same_station():
     assert same_before(by["70092-9"], "c", "b") is None  # 100 to 150 registered: most likely a redrawn area
     assert same_before(by["70092-9"], "b", "a") is old[2]
     assert same_before(by["70092-1"], "a", "c") is None  # only an earlier election
+
+
+def test_since_when_names_the_kind_and_the_year():
+    from izbori.i18n import since_when
+    assert since_when("2023", "parliamentary", "cyr") == "Парл.\u00a02023"
+    assert since_when("2023", "", "cyr") == "2023"
+    assert since_when("2023", "unknown", "cyr") == "2023"
