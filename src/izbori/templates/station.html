@@ -24,8 +24,8 @@
     </div>
     <div class="el-side">
       <div class="tiles el-tiles">
-        <div class="tile"><p class="tile-label">{{ t('turnout') }}</p><p class="tile-value">{{ pct(e.s.turnout, 1) }}</p><p class="tile-sub">{% if e.e.ref_turnout is not none %}{{ t('st_in_mun', p=pct(e.e.ref_turnout, 1)) }}{% endif %}{% if e.e.rank_turnout %} · {{ t('st_rank', r=e.e.rank_turnout[0], n=i(e.e.rank_turnout[1])) }}{% endif %}</p></div>
-        <div class="tile"><p class="tile-label">{{ t('invalid') }}</p><p class="tile-value">{{ pct(e.s.invalid_share, 1) }}</p><p class="tile-sub">{{ i(e.s.invalid) }}{% if e.e.ref_invalid is not none %} · {{ t('st_in_mun', p=pct(e.e.ref_invalid, 1)) }}{% endif %}</p></div>
+        <div class="tile"><p class="tile-label">{{ t('turnout') }}</p><p class="tile-value">{{ pct(e.s.turnout, 1) }}</p><p class="tile-sub">{% if e.e.ref_turnout is not none %}{{ t('st_in_mun', p=pct(e.e.ref_turnout, 1)) }}{% endif %}{% if e.e.rank_turnout %} · {{ t('st_rank', r=e.e.rank_turnout[0], n=i(e.e.rank_turnout[1])) }}{% endif %}{% if e.before and e.before.turnout is not none and e.s.turnout is not none %} · {{ since(e.s.turnout, e.before.turnout, e.before.year, e.before.kind) }}{% endif %}</p></div>
+        <div class="tile"><p class="tile-label">{{ t('invalid') }}</p><p class="tile-value">{{ pct(e.s.invalid_share, 1) }}</p><p class="tile-sub">{{ i(e.s.invalid) }}{% if e.e.ref_invalid is not none %} · {{ t('st_in_mun', p=pct(e.e.ref_invalid, 1)) }}{% endif %}{% if e.before and e.before.invalid is not none and e.s.invalid_share is not none %} · {{ since(e.s.invalid_share, e.before.invalid, e.before.year, e.before.kind) }}{% endif %}</p></div>
         <div class="tile"><p class="tile-label">{{ t('registered') }}</p><p class="tile-value">{{ i(e.s.registered) }}</p><p class="tile-sub">{% for short, n in e.prev_reg %}{{ t('st_prev_reg', short=short, n=i(n)) }}{% if not loop.last %} · {% endif %}{% endfor %}</p></div>
       </div>
       {% for f in e.flags %}

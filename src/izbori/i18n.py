@@ -625,6 +625,9 @@ S: dict[str, tuple[str, str]] = {
     "co_similar": ("сличне {v}", "similar {v}"),
     "co_rank": ("{r}. од {n}", "{r}. of {n}"),
     "co_prev_reg": ("{year}: {n} ({chg})", "{year}: {n} ({chg})"),
+    # turnout or invalid ballots at the previous election of the same kind, and the change in points (30 Nov 2026);
+    # {year} is since_when's "Парл. 2023", a no-break space inside it; the rest may wrap in a narrow tile
+    "prev_change": ("{year}: {v} ({d} поена)", "{year}: {v} ({d} points)"),
     "co_weak_heading": ("Слабе тачке", "Weak spots"),
     "co_weak_note": ("по реду важности за координатора; свака је једно правило, исто за сваку листу и општину", "in a coordinator's order of importance; each is one rule, the same for every list and municipality"),
     "co_w1_title": ("Упозорења на више избора", "Flags at more than one election"),
@@ -1286,6 +1289,23 @@ def fmt_pct(x: float | None, loc: str, digits: int = 1) -> str:
 
 def fmt_signed(n: int, loc: str) -> str:
     return ("+" if n > 0 else "−" if n < 0 else "") + fmt_int(abs(n), loc)
+
+
+def fmt_points(d: float | None, loc: str, digits: int = 1) -> str:
+    """A change of a share in percentage points, signed: 0.041 → "+4,1", −0.002 → "−0,2", a change that rounds to
+    nothing → "0,0" (never a percent of a percent)."""
+    if d is None:
+        return "—"
+    x = round(100 * d, digits)
+    return ("+" if x > 0 else "−" if x < 0 else "") + fmt_num(abs(x), loc, digits)
+
+
+def since_when(year: str, kind: str, loc: str) -> str:
+    """The compared election as the tiles write it (30 Nov 2026, the maintainer: "2 parl. 2023"): the kind's short
+    word, the one the trend charts use (`abbr_<kind>`), and the year, "Парл. 2023"; the year alone for a kind with no
+    short word."""
+    key = f"abbr_{kind}"
+    return f"{t(key, loc)} {year}" if kind and key in S else year
 
 
 def parse_time(value: str | None) -> datetime | None:
