@@ -602,6 +602,16 @@ against them.
   list of 480 px (57% of the screen) at the top only: they are now one row of 48 px that scrolls sideways and stays
   while reading, without the list's numbers; a heading jumped to stops under it. Runner 46326250623: both scripts at
   320–412 px, WebKit and 2× text, nothing wider than the screen, nothing clipped.
+- **Places to watch's long group is a page of its own, read into its fold when it is opened** (30 Nov 2026, proposal 9
+  of the phone analysis). The stations flagged in one election, 1,178 rows folded by default, were 1.37 MB of
+  repeat.html's 1.49 MB and 26,000 of its 28,000 elements, parsed by every phone that opened the page: with the CPU
+  slowed four times, 1,078 ms to DOMContentLoaded against 448 ms without them. They are now `repeat-1.html`, the same
+  rows under the group's title; `site.js` reads them into the fold when it is opened, or when the filter is used (also
+  from a municipality's link, `#m-<code>`), and the filter and its count then take them in. Until read, the count
+  says the whole page's number, as before; without scripts the fold links to the group's page under its own title, so
+  no new words. The rows are written once (`_repeat_rows.html`, for both pages). Measured and left as it is: the
+  municipality's table of every list at every station (222 × 19 in Novi Sad, in a closed fold) costs 60–80 ms of
+  876 ms on the same slowed CPU (7%), less than a data file and a script would be worth.
 - **The family's theme switch, at the foot of every page (29 Nov 2026, the maintainer: "Ujednači prekidače"; he
   named no form, and the form is the conductor's choice: Za ili Protiv's, javni-uvid/osnova#13).** After the family's
   block, "Tema: Svetla · Tamna · Kao na uređaju" (Cyrillic on the Cyrillic pages), the texts from osnova's

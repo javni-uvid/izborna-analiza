@@ -1164,6 +1164,11 @@ class Site:
             self.write(loc, "repeat.html", "repeat.html", rows=rep_rows, once=rep_once, n2=rep_n2, muns=rep_muns, groups=groups,
                        rounds=[c for c in columns if c["id"] in wide_ids], same=rep_same, checks=CHECKS, group_of=group_of,
                        st_path=self.st_path, mun_options=rep_mun_options, slugs=self.slugs)
+            one = next((g for k, g in groups if k == 1), [])
+            if len(one) > 200:  # the long group's own page, which repeat.html reads into its fold (30 Nov 2026)
+                self.write(loc, "repeat-1.html", "repeat_group.html", group=one, lazy=False,
+                           rounds=[c for c in columns if c["id"] in wide_ids], checks=CHECKS, group_of=group_of,
+                           st_path=self.st_path)
             cols = {c["id"]: c for c in columns}
             self.place_pages(loc, cols)
             self.municipality_pages(loc)

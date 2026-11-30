@@ -244,7 +244,8 @@ def test_only_the_uses_leave_the_page():
     calls = [(n, m) for n, t in js.items() for m in re.findall(r"fetch\(([^,)]+)", t)]
     assert sorted(calls) == sorted([("explore.js", "`${ROOT}api/r/${encodeURIComponent(rid"),  # .../stations.json
                                     ("explore.js", "`${ROOT}api/geo/municipalities.json`"),
-                                    ("site.js", "search.dataset.index"), ("site.js", "counter + '/e'")]), calls
+                                    ("site.js", "search.dataset.index"), ("site.js", "counter + '/e'"),
+                                    ("site.js", "g.dataset.src")]), calls  # a long group's own page (relPath)
     assert not any(re.search(r"sendBeacon|XMLHttpRequest|WebSocket|https?://", t.replace("http://www.w3.org/2000/svg", ""))
                    for t in js.values())  # an SVG's namespace is a name, not an address asked
     site = js["site.js"]
