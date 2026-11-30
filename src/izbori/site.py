@@ -1301,7 +1301,17 @@ class Site:
         ranks = {i: k + 1 for k, i in enumerate(sorted(range(len(a.round.contestants)), key=lambda i: -a.totals.votes[i]))}
         manual = {i: self.list_colours[(rid, c.number)] for i, c in enumerate(a.round.contestants)
                   if (rid, c.number) in self.list_colours}
-        ranks = maps.slots(ranks, manual)  # from here on: each list's colour slot, the maintainer's where set
+        # the lists that lead side by side on one map (a municipality's settlements, a city's municipalities): no two
+        # of them get colours alike (maps.slots, 30 Nov 2026)
+        meets: set = set()
+        def side_by_side(leaders) -> None:
+            ls = sorted({x for x in leaders if x is not None})
+            meets.update(frozenset((x, y)) for x in ls for y in ls if x < y)
+        for sts in by_code.values():
+            side_by_side(v["leader"] for v in coordinator.by_settlement(sts, settl, self.figures, None) if v["name"])
+        for c in self.cities.values():
+            side_by_side(leading(self.mun_votes[rid][code]) for code in c.codes if code in self.mun_votes[rid])
+        ranks = maps.slots(ranks, manual, meets)  # from here on: each list's colour slot, the maintainer's where set
         short = {i: narrative.short_label(self.labels[rid][i]) for i in range(len(a.round.contestants))}
         if loc == "en":
             short = {i: latin(v) for i, v in short.items()}

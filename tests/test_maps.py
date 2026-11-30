@@ -62,3 +62,18 @@ def test_a_name_that_would_cover_another_becomes_a_number():
 def test_lead_steps():
     assert [maps.lead_alpha(x) for x in (0.3, 0.4, 0.55, 0.65, 0.9)] == [0.3, 0.48, 0.66, 0.83, 1.0]
     assert [lab for lab, _ in maps.lead_ramp(lambda x: f"{round(100 * x)}%")] == ["< 40%", "40%–50%", "50%–60%", "60%–70%", "≥ 70%"]
+
+
+def test_lists_that_lead_side_by_side_get_colours_apart():
+    """Lists that lead beside each other on a map take no colours alike, for a colour-blind reader too (30 Nov 2026):
+    blue and purple met on 15 maps of 2023. Those that lead beside another choose first; the same lists get colours."""
+    ranks = {i: i + 1 for i in range(8)}
+    plain = maps.slots(ranks, {}, set())
+    assert plain == {i: i + 1 for i in range(8)}  # nobody meets: by rank, as before
+    meets = {frozenset((0, 6))}  # the first and the seventh lead side by side somewhere
+    got = maps.slots(ranks, {}, meets)
+    assert got[0] == 1 and got[6] not in maps.ALIKE[1] and got[6] != 1  # not purple beside blue
+    assert sorted(got.values()) == list(range(1, 9))
+    assert 6 in maps.ALIKE[2] and 2 in maps.ALIKE[6]  # orange and dark green under protanopia
+    many = {i: i + 1 for i in range(10)}
+    assert maps.slots(many, {}, {frozenset((0, 9))})[9] == 9  # past the palette stays "other"

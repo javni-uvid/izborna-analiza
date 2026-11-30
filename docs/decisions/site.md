@@ -686,3 +686,15 @@ against them.
   No new words. Measured on the pages built from this branch, 390 px: Commissions 43.4 screens to 6.9 (48.9 opened),
   Municipalities 29.7 to 3.4, a round's page 47.1 to 15.9, Places to watch 112.6 to 17.0 (a municipality from its page: 64 places, as before); Novi Sad's page 20.3 to
   20.9 (the blocks' air). At 2× text Commissions 22.8 screens. Nothing wider than the screen.
+- **Lists that lead side by side on a map get colours apart** (30 Nov 2026, the phone analysis's question 12, the
+  maintainer: "mozemo sa tvojim preporukama za mala pitanja"; a neutral rule, the same for every list). Simulated
+  colour blindness (Machado 2009, CIEDE2000 under 10) found three more pairs that read as one: orange and dark green
+  (protanopia), blue and purple, orange and red (deuteranopia, tritanopia); orange and dark green are now look-alikes
+  too (`maps.ALIKE`). The colours were given by rank, and only a hand-set colour's look-alikes waited, so two lists
+  leading side by side could get a pair: blue and purple on 15 municipalities' maps of 2023, one of 2022; in 2026
+  orange and red on two, blue and purple on three, orange and yellow on one. Now the build notes which lists lead
+  beside each other on one map (a municipality's settlements, a city's municipalities), and each takes the first free
+  colour not alike to such a neighbour's, those that lead beside another choosing first; the lists that get a colour
+  are the same as by rank, and the maintainer's own colours stay. Measured over the archive: no such pair on a map of
+  2022 or 2023, two of 2026 (blue and purple, where the maintainer's red and blue leave no third distinct colour). Some
+  lists' colours change in 2022, 2023 and the provincial 2023; the hand-set ones of 2026 don't.
