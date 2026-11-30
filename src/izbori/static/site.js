@@ -212,9 +212,34 @@
   document.querySelectorAll('form[data-filter-rows]').forEach((form) => {
     const box = document.querySelector(form.dataset.filterRows);
     if (!box) return;
-    const rows = [...box.querySelectorAll('[data-k]')];
-    const texts = rows.map((r) => fold(r.dataset.text || ''));
+    let rows = [...box.querySelectorAll('[data-k]')];
+    let texts = rows.map((r) => fold(r.dataset.text || ''));
     const groups = [...box.querySelectorAll('[data-group]')];
+    // A long group is a page of its own (data-src, 30 Nov 2026): its rows are read into the fold when it is opened or
+    // the filter is used, and the filter then counts them as the others.
+    const lazy = groups.filter((g) => g.dataset.src && relPath(g.dataset.src) !== null);
+    let reading = null;
+    let read = false;  // tried, whether or not it worked: a failed read is not tried again and again
+    const readAll = () => {
+      reading = reading || Promise.all(lazy.map((g) => fetch(g.dataset.src)
+        .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
+        .then((html) => {
+          const got = new DOMParser().parseFromString(html, 'text/html').querySelector('table.repeat tbody');
+          const body = g.querySelector('tbody');
+          if (!got || !body) return;
+          body.append(...[...got.rows].map((r) => document.importNode(r, true)));
+          const link = g.querySelector('[data-lazy-link]');
+          if (link) link.remove();
+          delete g.dataset.src;
+        }).catch(() => {})))  // the fold keeps its link to the page
+        .then(() => {
+          read = true;
+          rows = [...box.querySelectorAll('[data-k]')];
+          texts = rows.map((r) => fold(r.dataset.text || ''));
+        });
+      return reading;
+    };
+    lazy.forEach((g) => g.addEventListener('toggle', () => { if (g.open) readAll(); }));
     const f = (n) => form.querySelector(`[data-f="${n}"]`);
     const out = form.querySelector('output');
     const mun = f('mun');  // places to watch: the municipality, also chosen by #m-<code> from the municipality's page
@@ -224,6 +249,7 @@
       const same = f('same').checked;
       const q = fold(f('q').value.trim());
       const mc = mun ? mun.value : '';
+      if ((ty || same || q || mc) && !read && lazy.length) { readAll().then(apply); return; }
       if (back) {
         back.hidden = !mc;
         if (mc) {
@@ -242,12 +268,15 @@
         if (ok) shown += 1;
       });
       groups.forEach((g) => {
+        if (g.dataset.src) return;  // not read yet (no filter in use): it stays as the page wrote it
         const visible = g.querySelectorAll('[data-k]:not([hidden])').length;
         g.hidden = visible === 0;
         const c = g.querySelector('[data-count]');
         if (c) c.textContent = c.textContent.replace(/[\d.,]+/, fmt.format(visible));
         if (ty || same || q || mc) g.open = visible > 0 && visible <= 400;
       });
+      // a group not read yet is shown whole (no filter is in use then): its rows count as the page says
+      lazy.forEach((g) => { if (g.dataset.src) shown += Number(g.dataset.n) || 0; });
       if (out) out.textContent = out.dataset.shown.replace('{n}', fmt.format(shown));
     };
     const wanted = decodeURIComponent(location.hash.slice(1));
