@@ -634,3 +634,16 @@ against them.
   "Rezultat u opštini", first in the contents too, as the 6 Nov order had it; the rest keeps its order. Measured on
   the pages built from this branch, 390 px: the heading from 3,970 to 585 px on `/novi-sad/` (4,086 to 701 on an
   earlier election's page), 11,254 to 1,220 at the reader's 2× text; the page's length is unchanged (20.3 screens).
+- **A station's result right under its title** (30 Nov 2026, the maintainer's pick D3 of the phone analysis; the line
+  approved with it: "Begeč, opština Novi Sad · izbora u arhivi: 4 · adresa i dokumenti ispod"). The station's page is
+  64% of the site's views, and on a phone who got how many votes there began on the second screen (837 px), after the
+  address, a line of counts, two links, the strip of elections and the tiles. Now one line under the title says where
+  the place is (its newest station's settlement and its municipality; the municipality alone where the settlement
+  bears its name), how many elections the archive has there (a link to the earlier ones) and that the address and
+  documents are below (a link to them). The newest election's block always names the address (until then only where
+  it differed from the page's), and the link to the municipality's stations and the print button follow it. On a
+  phone the result comes before the tiles and the flags, the title is a step smaller (`--t-6`), and the strip of
+  elections is left to the line's link. The registered voters the old line gave are the third tile's. Measured on the
+  pages built from this branch, 390 px: the first list from 837 to 414 px and the last of the result's lines from
+  1,069 to 646, so the whole result is on the first screen (844); at 2× text from 2,101 to 969; on a wide screen
+  from 500 to 410. The page from 4.5 to 4.3 screens.

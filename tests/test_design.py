@@ -263,3 +263,12 @@ def test_the_result_comes_first():
     assert tpl.index('<h2 id="result">') < tpl.index('id="compare"') < tpl.index('<h2 id="stations">')
     toc = tpl[tpl.index('<nav class="toc"'):tpl.index("</nav>", tpl.index('<nav class="toc"'))]
     assert toc.index("#result") < toc.index("#compare")
+
+
+def test_a_station_opens_with_its_result():
+    """A station's page: one line under the title, then the newest election's result; on a phone the result before
+    the tiles (D3, 30 Nov 2026, the maintainer's pick)."""
+    tpl = (Path(izbori.__file__).parent / "templates" / "station.html").read_text(encoding="utf-8")
+    main = tpl[tpl.index("{% block main %}"):]
+    assert main.index('class="st-line"') < main.index('class="el el-latest"') < main.index('class="across"')
+    assert "st_intro" not in tpl and ".el-side { order: -1; }" not in CSS
