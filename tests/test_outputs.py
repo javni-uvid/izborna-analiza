@@ -451,6 +451,11 @@ def test_search_leads_to_pages_across_elections(site):
     assert "0; url=../novi-sad/" in (site / "novisad/index.html").read_text(encoding="utf-8")  # the run-together spelling
     # a village's station is found by the village (the phone analysis: "Begeč" found nothing)
     assert any(s[7] == "Begeč" and data["m"][s[0]][4] == "novi-sad" for s in data["s"])
+    # and its page says where it is under the title, its result next (D3, 30 Nov 2026), its address below
+    begec = (site / "novi-sad/1/index.html").read_text(encoding="utf-8")
+    assert '<p class="st-line">Begeč, opština Novi Sad · <a href="#raniji-izbori">izbora u arhivi: 4</a> · <a href="#mesto">' in begec
+    assert begec.index('class="st-line"') < begec.index('class="res-row"') < begec.index('id="mesto"')
+    assert re.search(r'id="mesto">\s*<dt>[^<]+</dt><dd>[^<]*<span class="muted">Adresa: [^<]*BEGEČ', begec)
     flagged = [s for s in data["s"] if s[4]]
     assert flagged and data["s"][:len(flagged)] == flagged  # flagged places first
 

@@ -720,7 +720,9 @@ S: dict[str, tuple[str, str]] = {
     "vi_legend_close": ("тесна победа (испод 5 поена)", "close win (under 5 points)"),
     "vi_legend_none": ("без резултата или без границе у попису", "no result or no census match"),
     "vi_map_note": ("Насеља са границом: {mapped} од {n}. Пређи преко насеља за назив и резултат.", "Settlements with a boundary: {mapped} of {n}. Hover a settlement for its name and result."),
-    "st_intro": ("Избора на овом месту у архиви: {n} · уписаних бирача на последњим: {reg}", "Elections at this place in the archive: {n} · registered voters at the latest: {reg}"),
+    # the line under a station's title (D3, 30 Nov 2026, the maintainer's pick): "Бегеч, општина Нови Сад · избора у архиви: 4 · адреса и документи испод"
+    "st_line_n": ("избора у архиви: {n}", "elections in the archive: {n}"),
+    "st_line_below": ("адреса и документи испод", "address and documents below"),
     "st_mun_link": ("{mun} на овим изборима: сва места →", "{mun} in this election: every station →"),
     "st_latest_note": ("последњи избори на овом месту", "the latest election at this place"),
     "st_strip_label": ("Избори на овом месту", "Elections at this place"),

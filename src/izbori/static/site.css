@@ -627,7 +627,11 @@ table.villages td b { font-weight: 600; }
   .el-strip { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
   .el-strip a { white-space: nowrap; }
   .mine select { min-width: 0; width: 100%; }
-  .el-side { order: -1; }
+  /* the station's result first, its tiles and flags under it (D3, 30 Nov 2026; until then the tiles came first and
+     the result on the second screen); the strip of its elections is the line's link to the earlier ones */
+  .el-latest { margin-top: 10px; }
+  .st-strip { display: none; }
+  .station-title { font-size: var(--t-6); }
   .res-row { grid-template-columns: minmax(0, 1fr) 56px 56px; }
   .res-bar { grid-column: 1 / -1; order: 3; margin-top: 4px; }
   .res-ref { order: 4; }
@@ -685,6 +689,10 @@ table.villages td b { font-weight: 600; }
 .crumbs + .page-title, .crumbs + .kicker { margin-top: 14px; }
 .crumbs + .round-nav { margin-top: 10px; }
 .station-title { margin: 4px 0 8px; }
+/* the line under a station's title, then its result (D3, 30 Nov 2026) */
+.st-line { margin: 0 0 6px; color: var(--ink-2); font-size: var(--t-2); font-variant-numeric: tabular-nums; }
+.st-line a { color: inherit; }
+.el-latest > .tools { margin-top: 14px; }
 .station-summary { margin: 12px 0; line-height: 1.8; }
 .station-latest { margin-top: 8px; }
 .station-timeline { gap: 0; }

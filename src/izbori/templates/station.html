@@ -5,7 +5,7 @@
 {# One election at this place: the result with bars, three tiles against the municipality, every flag as a
    sentence with what to check, then who sat on the board and what RIK published. The newest election is open
    on the page; the earlier ones fold into the same form. #}
-{% macro election_block(e) %}
+{% macro election_block(e, first=false) %}
 {% set rows, rest_n, rest_votes = e.results %}
 <div class="el-body">
   {% if e.s.counted %}
@@ -41,8 +41,10 @@
   {% else %}
   <p class="muted">{{ t('not_counted') }} · {{ t('registered') }}: {{ i(e.s.registered) }}</p>
   {% endif %}
-  <dl class="kv">
-    <dt>{{ t('station') }}</dt><dd>{{ t('station_no') }} {{ e.s.number }}{% if e.s.name %} · {{ name(e.s.name) }}{% endif %}{% if e.how %} <span class="joined small muted">({{ t('joined_' ~ e.how) }})</span>{% endif %}{% if e.address and e.address != address %} · <span class="muted">{{ t('address') }}: {{ name(e.address) }}</span>{% endif %}</dd>
+  {# the newest election's block always names the place's address: the line under the title says it is here #}
+  {% set where_at = e.address or (address if first else '') %}
+  <dl class="kv"{% if first %} id="mesto"{% endif %}>
+    <dt>{{ t('station') }}</dt><dd>{{ t('station_no') }} {{ e.s.number }}{% if e.s.name %} · {{ name(e.s.name) }}{% endif %}{% if e.how %} <span class="joined small muted">({{ t('joined_' ~ e.how) }})</span>{% endif %}{% if where_at and (first or where_at != address) %} · <span class="muted">{{ t('address') }}: {{ name(where_at) }}</span>{% endif %}</dd>
     {% if e.ctrl_known %}
     <dt>{{ t('st_ctrl') }}</dt><dd>{{ mx.controllers(e.ctrl, e.n_lists) }}{% if e.no_ctrl is not none %}<p class="small muted">{% if e.no_ctrl %}{{ t('st_no_ctrl', lists=e.no_ctrl|join(', ')) }}{% else %}{{ t('st_all_ctrl') }}{% endif %}</p>{% endif %}</dd>
     {% endif %}
@@ -62,11 +64,12 @@
 {% set po = part_of(s.key) %}{{ mx.crumbs([(t('crumbs_home'), link('index.html')), (name(mname(s.municipality)), mun_href(s.municipality_code))] + ([(name(po[0]), link(po[1]))] if po else []) + [(t('station_no') ~ ' ' ~ s.number, none)]) }}
 <p class="kicker">{{ name(mname(s.municipality)) }} · {{ t('st_kicker') }} · {{ t('station_history') }}</p>
 <h1 class="station-title">{{ t('station_no') }} {{ s.number }}{% if s.name %} · {{ name(s.name) }}{% endif %}</h1>
-{% if address %}<p class="muted">{{ t('address') }}: {{ name(address) }}</p>{% endif %}
-<p class="muted">{{ t('st_intro', n=i(rows|length), reg=i(s.registered)) }}</p>
-<p class="tools small"><a href="{{ link('r/' ~ rows[0].rid ~ '/m/' ~ s.municipality_code ~ '.html') }}">{{ t('st_mun_link', mun=name(mname(s.municipality))) }}</a> · <button type="button" class="link-button" data-print hidden>{{ t('print') }}</button></p>
+{# One line under the title, then the result (D3, 30 Nov 2026, the maintainer's pick of the phone analysis): where the
+   place is, how many elections the archive has here, and that its address and documents are below, in the newest
+   election's block, with the link to the municipality's stations and the print button after it. #}
+<p class="st-line">{{ name(where) }} · {% if rows|length > 1 %}<a href="#raniji-izbori">{{ t('st_line_n', n=i(rows|length)) }}</a>{% else %}{{ t('st_line_n', n=i(rows|length)) }}{% endif %} · <a href="#mesto">{{ t('st_line_below') }}</a></p>
 {% if rows|length > 1 %}
-<nav class="el-strip" aria-label="{{ t('st_strip_label') }}">
+<nav class="el-strip st-strip" aria-label="{{ t('st_strip_label') }}">
   {% for e in rows %}<a href="#e-{{ e.rid }}"{% if loop.first %} aria-current="page"{% endif %}>{{ e.short }}{% if loop.first %}<small>{{ e.date }} · {{ t('st_latest_note') }}</small>{% endif %}</a>{% endfor %}
 </nav>
 {% endif %}
@@ -74,7 +77,8 @@
 {% set latest = rows[0] %}
 <section class="el el-latest" id="e-{{ latest.rid }}">
   <div class="sec-head"><h2><a href="{{ link('r/' ~ latest.rid ~ '/m/' ~ latest.s.municipality_code ~ '.html') }}#bm-{{ latest.s.number }}">{{ latest.short }}</a></h2><span class="muted">{{ latest.date }} · {{ t('st_latest_note') }}</span>{% if latest.flags %}<span class="el-flags">{% if latest.flags|length == 1 %}{{ t('st_flags_one') }}{% else %}{{ t('st_flags_n', n=latest.flags|length) }}{% endif %}</span>{% endif %}</div>
-  {{ election_block(latest) }}
+  {{ election_block(latest, true) }}
+  <p class="tools small"><a href="{{ link('r/' ~ rows[0].rid ~ '/m/' ~ s.municipality_code ~ '.html') }}">{{ t('st_mun_link', mun=name(mname(s.municipality))) }}</a> · <button type="button" class="link-button" data-print hidden>{{ t('print') }}</button></p>
 </section>
 
 <section class="across" id="kroz-izbore">
