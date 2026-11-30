@@ -254,3 +254,12 @@ def test_only_the_uses_leave_the_page():
     named = set(re.findall(r",\s*'([a-z-]+)'\]", tables)) | set(re.findall(r"use\('([a-z-]+)'\)", site))
     assert named == USES, named ^ USES
     assert config.COUNTER == "https://glasovi.zailiprotiv.rs"
+
+
+def test_the_result_comes_first():
+    """A municipality's page opens with its result, right under the title (E2, 30 Nov 2026, the maintainer's pick):
+    before the coordinator's parts, and first in the page's contents."""
+    tpl = (Path(izbori.__file__).parent / "templates" / "municipality.html").read_text(encoding="utf-8")
+    assert tpl.index('<h2 id="result">') < tpl.index('id="compare"') < tpl.index('<h2 id="stations">')
+    toc = tpl[tpl.index('<nav class="toc"'):tpl.index("</nav>", tpl.index('<nav class="toc"'))]
+    assert toc.index("#result") < toc.index("#compare")
