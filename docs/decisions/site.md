@@ -684,5 +684,5 @@ against them.
   half with a dotted leader from its label, so a label and its number read as a pair across the gap, and a little more
   air between blocks; a long value (two flags in Places to watch) wraps under its label rather than squeezing it.
   No new words. Measured on the pages built from this branch, 390 px: Commissions 43.4 screens to 6.9 (48.9 opened),
-  Municipalities 29.7 to 3.4, a round's page 47.1 to 15.9, Places to watch 112.6 to 17.1; Novi Sad's page 20.3 to
+  Municipalities 29.7 to 3.4, a round's page 47.1 to 15.9, Places to watch 112.6 to 17.0 (a municipality from its page: 64 places, as before); Novi Sad's page 20.3 to
   20.9 (the blocks' air). At 2× text Commissions 22.8 screens. Nothing wider than the screen.
