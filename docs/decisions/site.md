@@ -596,7 +596,10 @@ against them.
   municipality's own name) and the words of its address its name and settlement don't already hold, letters only, so a
   number still ranks a station by its own number. The settlement is named first in the result's second line. A city's
   part and the municipality were already told apart there ("gradsko područje po četvrtima · deo: …" against
-  "opština · izbori: …"). The message for no result stays.
+  "opština · izbori: …"). The message for no result stays. Measured on the published site: `search.json` from 431,532
+  to 646,921 bytes (85,080 to 146,976 compressed, +73%); the first result, with the CPU slowed four times, 0.33 to
+  0.38 s on a fast network and about 0.35 to 0.54 s on a mobile one (4G emulated; the old index served from memory,
+  so its network time is left out: 62 KB more at 9 Mbit/s is some 55 ms).
 - **The guide's contents stay at the top on a phone** (30 Nov 2026, proposal 8 of the phone analysis; the same as the
   municipality's contents, D2). The guide is 29 screens, read on election day with one thumb, and its 16 links were a
   list of 480 px (57% of the screen) at the top only: they are now one row of 48 px that scrolls sideways and stays
@@ -611,7 +614,10 @@ against them.
   says the whole page's number, as before; without scripts the fold links to the group's page under its own title, so
   no new words. The rows are written once (`_repeat_rows.html`, for both pages). Measured and left as it is: the
   municipality's table of every list at every station (222 × 19 in Novi Sad, in a closed fold) costs 60–80 ms of
-  876 ms on the same slowed CPU (7%), less than a data file and a script would be worth.
+  876 ms on the same slowed CPU (7%), less than a data file and a script would be worth. Measured on the published
+  page: 1,078 to 899 ms to DOMContentLoaded (the group with two flags, open, stays in the page), 28,016 to 8,429
+  elements at load, 1.49 MB to 0.50 MB of HTML; the count says 1,543 and a municipality's link (#m-89010) 64, as
+  before.
 - **The family's theme switch, at the foot of every page (29 Nov 2026, the maintainer: "Ujednači prekidače"; he
   named no form, and the form is the conductor's choice: Za ili Protiv's, javni-uvid/osnova#13).** After the family's
   block, "Tema: Svetla · Tamna · Kao na uređaju" (Cyrillic on the Cyrillic pages), the texts from osnova's
