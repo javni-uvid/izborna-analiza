@@ -395,7 +395,7 @@ class Site:
                 story.append(e)
             hints = sorted(codes, key=strength)
             self.write(loc, path + "index.html", "station.html", p=p, s=p.newest, rows=rows, address=p.address,
-                       hints=hints, group_of=group_of, where=self.place_where(p),
+                       hints=hints, group_of=group_of, where=self.place_where(p), around=self.neighbours(p),
                        analysis=narrative.place(story, [cols[r]["short"] for r in self.mun_rounds[p.code]
                                                         if r not in p.stations], loc),
                        charts=self.trends(p.rounds, story, "mun", loc))
@@ -414,9 +414,28 @@ class Site:
             return mun[0].upper() + mun[1:]
         return f"{village}, {mun}"
 
+    def neighbours(self, p: Place) -> tuple[dict | None, dict | None]:
+        """The stations before and after a place in its municipality's newest election, by number, for the ‹ › under
+        its title (30 Nov 2026, the phone analysis's question 11): a controller goes from one to the next. None at
+        either end, and for a place the newest election no longer has."""
+        if not hasattr(self, "around_cache"):
+            self.around_cache = {}
+        code = p.code
+        if code not in self.around_cache:
+            newest = self.mun_rounds[code][0] if self.mun_rounds.get(code) else None
+            now = [q for q in self.places.in_municipality(code) if q.rounds[0] == newest]
+            now.sort(key=lambda q: (int(q.newest.number) if q.newest.number.isdigit() else 10 ** 9, q.newest.number))
+            self.around_cache[code] = {q.id: i for i, q in enumerate(now)}, now
+        at, now = self.around_cache[code]
+        if p.id not in at:
+            return None, None
+        i = at[p.id]
+        side = lambda q: {"number": q.newest.number, "path": self.place_path(q)} if q else None  # noqa: E731
+        return side(now[i - 1] if i > 0 else None), side(now[i + 1] if i + 1 < len(now) else None)
+
     def place_inputs(self, p: Place, loc: str) -> str:
         """Everything a place's page is made from, as text to fingerprint."""
-        parts = [p.id, p.rounds, sorted(p.how.items()), sorted(p.addresses.items()), self.place_where(p),
+        parts = [p.id, p.rounds, sorted(p.how.items()), sorted(p.addresses.items()), self.place_where(p), self.neighbours(p),
                  [(r, self.shorts[loc][r], self.dates[r]) for r in self.mun_rounds[p.code]]]
         for rid in p.rounds:
             s = p.stations[rid]

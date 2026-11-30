@@ -463,6 +463,11 @@ def test_search_leads_to_pages_across_elections(site):
     assert '<p class="st-line">Begeč, opština Novi Sad · <a href="#raniji-izbori">izbora u arhivi: 4</a> · <a href="#mesto">' in begec
     assert begec.index('class="st-line"') < begec.index('class="res-row"') < begec.index('id="mesto"')
     assert re.search(r'id="mesto">\s*<dt>[^<]+</dt><dd>[^<]*<span class="muted">Adresa: [^<]*BEGEČ', begec)
+    # ‹ › to the stations before and after it in the municipality's newest election (question 11, 30 Nov 2026)
+    assert '<nav class="st-around" aria-label="Biračka mesta"><a href="../../novi-sad/2/" rel="next">BM 2 ›</a></nav>' in begec
+    two = (site / "novi-sad/2/index.html").read_text(encoding="utf-8")
+    assert 'rel="prev">‹ BM 1</a><a href="../../novi-sad/3/" rel="next">BM 3 ›</a>' in two
+    assert "st-around" not in (site / "novi-sad/134-341143/index.html").read_text(encoding="utf-8")  # no longer a station
     flagged = [s for s in data["s"] if s[4]]
     assert flagged and data["s"][:len(flagged)] == flagged  # flagged places first
 
