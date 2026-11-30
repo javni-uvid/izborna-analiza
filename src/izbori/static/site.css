@@ -141,6 +141,7 @@ header.top { background: var(--brand); color: var(--on-brand); border-bottom: 3p
 /* a long list's rows past the first (site.js): hidden while the list is cut and no filter is in use; the long lists of
    C3 only on a phone */
 table.cut:not(.filtering) > tbody > tr.later { display: none; }
+button.more[hidden] { display: none; }  /* a short list's, or while a filter is in use (.button sets a display) */
 @media (min-width: 601px) { table.phone-first.cut:not(.filtering) > tbody > tr.later { display: table-row; } .more.phone-only { display: none; } }
 /* a phone's bar at the bottom and the menu's two tabs (B3, below): not on a wider screen */
 .menu-word, .menu-more, .dno { display: none; }
