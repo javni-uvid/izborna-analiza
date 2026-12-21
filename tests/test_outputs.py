@@ -22,7 +22,7 @@ def site(tmp_path_factory, archive):
     return build(archive, tmp_path_factory.mktemp("site") / "site", None, "https://example.org/x/")
 
 
-def test_site(site):
+def test_site(site, archive):
     out = site
     for prefix in ("", "cyr/"):
         for page in ("index.html", "guide.html", "about.html", "r/680072/index.html", "r/680072/check.html",
@@ -55,9 +55,20 @@ def test_site(site):
     assert 'id="lokalni"' in guide and "višem sudu" in guide and "<strong>četiri</strong>" in guide
 
     # the home page (8 Nov 2026): the search with examples, three doors, four cards about the latest election, the
-    # trust strip; nothing about a next election while none is in data/elections.csv
+    from izbori import schedule
+    from izbori.i18n import BELGRADE
+
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "Svako biračko mesto u Srbiji" in home and "data-next" not in home
+    ahead = schedule.upcoming(archive.root, datetime.now(BELGRADE).date())
+    assert ("data-next" in home) == bool(ahead)
+    if ahead and ahead[0]["day"].isoformat() == "2026-12-27":
+        assert "Predsednički izbori 2026" in home and "27. decembar" in home
+    for prefix in ("", "cyr/"):
+        elections = (out / prefix / "elections.html").read_text(encoding="utf-8")
+        for file in ("mesta.csv", "poredjenje.csv"):
+            rel = "predsednicki-2026-12-21/" + file
+            assert (out / rel).read_bytes() == (archive.root / rel).read_bytes()
+            assert ('../' if prefix else '') + rel in elections
     assert home.count('<article class="door') == 3 and "Za kontrolore i koordinatore" in home
     assert 'Probajte: <a href="novi-sad/"' in home and re.search(r'href="[a-z0-9-]+/\d+/"', home)  # by name: a municipality, a place
     assert '<select id="opstina" name="m" data-base="">' in home and 'value="bujanovac/"' in home

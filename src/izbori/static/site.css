@@ -330,6 +330,12 @@ select, input[type="search"] { font: inherit; font-size: var(--t-3); min-height:
 .home-hero .deck { max-width: 58ch; margin: 16px auto 0; }
 .home-hero .search { margin: 26px auto 0; width: 100%; max-width: 760px; text-align: left; }
 .search-try { margin: 10px 0 0; font-size: var(--t-2); color: var(--ink-2); }
+.pres-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 12px; }
+.home-hero .pres-links { justify-content: center; }
+.pres-links a, .pres-details summary { padding: 10px 0; font-weight: 600; }
+.pres-details { max-width: 62ch; }
+.pres-details summary { cursor: pointer; }
+.pres-details p { margin: 0 0 12px; text-align: left; }
 .next-strip { margin: 24px 0 0; }
 .next-strip .next-deadlines { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 24px; }
 .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }

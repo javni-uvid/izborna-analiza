@@ -1,15 +1,27 @@
 {% extends "base.html" %}
 {% import "_macros.html" as mx with context %}
-{% block title %}{{ t('nav_overview') }}{% endblock %}
+{% set pres = home.presidential and (latest.id == '824732' or (not home.presidential_results and (not home.next or home.next.day == '2026-12-27'))) %}
+{% block title %}{{ t('pres_title' if pres else 'nav_overview') }}{% endblock %}
 {% block main %}
 {# The home page as the maintainer designed it (7–8 Nov 2026): the question and the search, three doors (one per
    kind of reader), what stands out in the latest election, and why to trust the site. #}
 <section class="hero home-hero">
+  {% if pres %}
+  <p class="kicker">{{ t('pres_date') }}</p>
+  <h1>{{ t('pres_title') }}</h1>
+  {% if home.presidential_results %}
+  <p><a class="button" href="{{ link('r/824732/index.html') }}">{{ t('pres_results') }}</a></p>
+  {% else %}
+  <p class="deck">{{ t('pres_intro') }}</p>
+  {% endif %}
+  {% include "_presidential.html" %}
+  {% else %}
   <h1>{{ t('home_title') }}</h1>
   <p class="deck">{{ t('home_lede') }}</p>
+  {% endif %}
   <form class="search" role="search" data-search data-index="{{ link('search.json') }}" data-base="{{ link('') }}" action="{{ link('elections.html') }}" data-bm="{{ t('station_no') }}" data-mun-sub="{{ t('search_mun_sub', n='{n}') }}" data-city-sub="{{ t('search_city_sub', n='{n}') }}" data-part-sub="{{ t('search_part_sub', m='{m}') }}" data-flagged="{{ t('search_flagged', k='{k}', n='{n}') }}" data-clean="{{ t('search_clean', n='{n}') }}" data-former="{{ t('search_former', n='{n}') }}">
     {# the field's name above it (A2, 30 Nov 2026, the maintainer's pick of the phone analysis) #}
-    <label for="pretraga" class="search-label">{{ t('home_find') }}</label>
+    <label for="pretraga" class="search-label">{{ t('pres_search' if pres and not home.presidential_results else 'home_find') }}</label>
     <div class="search-row">
       <input id="pretraga" type="search" autocomplete="off" placeholder="{{ t('search_placeholder') }}">
       <button type="submit" class="button">{{ t('search_button') }}</button>

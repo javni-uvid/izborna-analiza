@@ -174,3 +174,17 @@ AGENTS.md.
   Bogatić, Kanjiža, Lapovo — tables or scans the reader doesn't cut), 2022 Bač (its site didn't answer), and 2026
   Kraljevo, Rača, Leskovac (one or two rows matched, Rača's against the addresses) and Mali Zvornik (it disagreed
   with the board decisions' addresses and was set aside).
+
+## Presidential directory, 21 December 2026
+
+The maintainer asked to import the polling stations and feature the presidential election on the home page.
+The calendar entry for 27 December also schedules the count. RIK lists round 824732 as type 1.
+The directory is a dated snapshot outside rounds/ so it cannot count as results. Its two CSVs are published
+unchanged on the home and elections pages. The home page links to the result page once the round is available.
+RIK’s 98th session reports 6,448,062 voters on 11 December (https://www.rik.parlament.gov.rs/vest/853697/98-sednica-republicke-izborne-komisije.php).
+
+One pass of Client.regions, municipalities and stations gave 8,308 unique IDs in 191 units. Match the exact
+municipality name to 680072 for the code and compare by municipality and number. Keep both IDs for Brus 11.
+Of 8,392 October keys, 85 are absent, 635 have a different label after stripping outer whitespace and one
+is ambiguous. The comparison contains only differences and both ambiguous rows. No December-only keys.
+Labels can contain private names, so neither CSV includes them. A different label need not mean a move.
