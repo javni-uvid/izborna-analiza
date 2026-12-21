@@ -333,7 +333,7 @@ input::placeholder, textarea::placeholder { opacity: 1; color: var(--ink-2); }
 .search-try { margin: 10px 0 0; font-size: var(--t-2); color: var(--ink-2); }
 .pres-lead { display: grid; width: 100%; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 4%;
   text-align: left; align-items: start; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
-.pres-lead h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; text-wrap: balance; }
+.pres-lead h1 { font-size: var(--t-h1); line-height: 1.12; text-wrap: balance; }
 .pres-date { margin: 0 0 10px; border-left: 4px solid var(--gold); padding-left: 10px; font-weight: 600; }
 .pres-links { display: grid; grid-template-columns: minmax(0, 1fr); }
 .pres-links a { display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -346,8 +346,8 @@ input::placeholder, textarea::placeholder { opacity: 1; color: var(--ink-2); }
 .pres-details p { margin: 0 0 12px; max-width: 62ch; }
 @media (max-width: 48rem) {
   .pres-lead { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-bottom: 4px; }
-  .pres-lead .pres-date { margin-top: 6px; font-size: 1rem; }
-  .home-hero .pres-lead .deck { font-size: 1.0625rem; margin: 12px 0 0; }
+  .pres-lead .pres-date { margin-top: 6px; font-size: var(--t-3); }
+  .home-hero .pres-lead .deck { font-size: var(--t-4); margin: 12px 0 0; }
   .pres-lead h1 { font-size: var(--t-6); }
 }
 .next-strip { margin: 24px 0 0; }
