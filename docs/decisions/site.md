@@ -728,3 +728,12 @@ against them.
   one, so no new word was needed, and only parliamentary gets a figure today. Nothing wider than the screen at 320,
   360 and 390 px in both scripts (the pages built from this branch, locally); at 320 px the Cyrillic station tile,
   a third of the width, puts the colon of "Парл. 2023:" on the next line, since the name and year don't break.
+
+## 21 December 2026, the presidential election on the home page
+
+The date and countdown share one line above the title. Documents and downloads have separate rows of at
+least 44 px, alongside the heading on wide screens. The disclosure explains the comparison. Until results
+arrive, search is explicitly for past elections. The deadlines keep their own heading. The three sections
+below the search use rules instead of heavy outlines and the four findings share one quiet surface.
+The narrow header has room for the Cyrillic name at 320 px. Checked both scripts and themes at 320, 390,
+430, 768 and 1280 px in Edge with the default and doubled root font size.

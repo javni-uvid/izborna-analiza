@@ -136,7 +136,7 @@
     const days = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()))
       / 86400000);
     if (days < 0) {
-      const box = el.closest('[data-next]');
+      const box = document.querySelector('[data-next]');
       if (box) box.hidden = true;
       return;
     }

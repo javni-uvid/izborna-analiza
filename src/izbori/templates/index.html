@@ -3,18 +3,24 @@
 {% set pres = home.presidential and (latest.id == '824732' or (not home.presidential_results and (not home.next or home.next.day == '2026-12-27'))) %}
 {% block title %}{{ t('pres_title' if pres else 'nav_overview') }}{% endblock %}
 {% block main %}
+{% set nx = home.next %}
+{% macro countdown() %}<span class="next-in" data-days-until="{{ nx.day }}" data-in="{{ t('next_in', n='{n}', unit='{unit}') }}" data-one="{{ t('next_day_one') }}" data-many="{{ t('next_day_many') }}" data-today="{{ t('next_today') }}" data-tomorrow="{{ t('next_tomorrow') }}"></span>{% endmacro %}
 {# The home page as the maintainer designed it (7–8 Nov 2026): the question and the search, three doors (one per
    kind of reader), what stands out in the latest election, and why to trust the site. #}
 <section class="hero home-hero">
   {% if pres %}
-  <p class="kicker">{{ t('pres_date') }}</p>
-  <h1>{{ t('pres_title') }}</h1>
-  {% if home.presidential_results %}
-  <p><a class="button" href="{{ link('r/824732/index.html') }}">{{ t('pres_results') }}</a></p>
-  {% else %}
-  <p class="deck">{{ t('pres_intro') }}</p>
-  {% endif %}
-  {% include "_presidential.html" %}
+  <div class="pres-lead">
+      <div>
+      <p class="pres-date">{{ t('pres_date') }}{% if nx and nx.day == '2026-12-27' %} {{ countdown() }}{% endif %}</p>
+      <h1>{{ t('pres_title') }}</h1>
+      {% if home.presidential_results %}
+      <p><a class="button" href="{{ link('r/824732/index.html') }}">{{ t('pres_results') }}</a></p>
+      {% else %}
+      <p class="deck">{{ t('pres_intro') }}</p>
+      {% endif %}
+      </div>
+    <div>{% include "_presidential.html" %}</div>
+  </div>
   {% else %}
   <h1>{{ t('home_title') }}</h1>
   <p class="deck">{{ t('home_lede') }}</p>
@@ -31,12 +37,15 @@
   <p class="search-try">{{ t('search_try') }} {% for ex in home.examples %}<a href="{{ link(ex.href) }}">{{ name(ex.label) }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
 </section>
 
-{% set nx = home.next %}
 {% if nx %}
 <aside class="next next-strip" data-next aria-labelledby="next-h">
+  {% if pres %}
+  <h2 id="next-h">{{ t('pres_deadlines') }}</h2>
+  {% else %}
   <p class="kicker">{{ t('next_kicker') }}</p>
   <h2 id="next-h">{% for k in nx.kinds %}{{ kind_name(k) }}{% if not loop.last %}{{ t('next_and') }}{% endif %}{% endfor %}</h2>
-  <p class="next-date">{{ date(nx.day) }} <span class="next-in" data-days-until="{{ nx.day }}" data-in="{{ t('next_in', n='{n}', unit='{unit}') }}" data-one="{{ t('next_day_one') }}" data-many="{{ t('next_day_many') }}" data-today="{{ t('next_today') }}" data-tomorrow="{{ t('next_tomorrow') }}"></span></p>
+  <p class="next-date">{{ date(nx.day) }} {{ countdown() }}</p>
+  {% endif %}
   {% for note in nx.notes %}<p class="next-note">{{ name(note) }}</p>{% endfor %}
   {% if nx.deadlines %}
   <ul class="next-deadlines">
