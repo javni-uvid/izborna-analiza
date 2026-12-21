@@ -22,7 +22,7 @@ def site(tmp_path_factory, archive):
     return build(archive, tmp_path_factory.mktemp("site") / "site", None, "https://example.org/x/")
 
 
-def test_site(site):
+def test_site(site, archive):
     out = site
     for prefix in ("", "cyr/"):
         for page in ("index.html", "guide.html", "about.html", "r/680072/index.html", "r/680072/check.html",
@@ -54,10 +54,21 @@ def test_site(site):
     # local elections: the differences, with the higher court for appeals and four copies of the minutes for lists
     assert 'id="lokalni"' in guide and "višem sudu" in guide and "<strong>četiri</strong>" in guide
 
-    # the home page (8 Nov 2026): the search with examples, three doors, four cards about the latest election, the
-    # trust strip; nothing about a next election while none is in data/elections.csv
+    # The calendar controls the countdown before the first results arrive.
+    from izbori import schedule
+    from izbori.i18n import BELGRADE
+
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "Svako biračko mesto u Srbiji" in home and "data-next" not in home
+    ahead = schedule.upcoming(archive.root, datetime.now(BELGRADE).date())
+    assert ("data-next" in home) == bool(ahead)
+    if ahead and ahead[0]["day"].isoformat() == "2026-12-27":
+        assert "Predsednički izbori 2026" in home and "27. decembar" in home
+    for prefix in ("", "cyr/"):
+        elections = (out / prefix / "elections.html").read_text(encoding="utf-8")
+        for file in ("mesta.csv", "poredjenje.csv"):
+            rel = "predsednicki-2026-12-21/" + file
+            assert (out / rel).read_bytes() == (archive.root / rel).read_bytes()
+            assert ('../' if prefix else '') + rel in elections
     assert home.count('<article class="door') == 3 and "Za kontrolore i koordinatore" in home
     assert 'Probajte: <a href="novi-sad/"' in home and re.search(r'href="[a-z0-9-]+/\d+/"', home)  # by name: a municipality, a place
     assert '<select id="opstina" name="m" data-base="">' in home and 'value="bujanovac/"' in home
@@ -78,7 +89,8 @@ def test_site(site):
     assert bar.count('aria-current="page"') == 1 and 'href="index.html#pretraga" aria-current="page"' in bar
     more = re.search(r'<nav class="menu-more".*?</nav>', home, re.S).group(0)
     assert re.findall(r">([^<]+)</a>", more) == ["Za kontrolore i koordinatore", "Analize i podaci"]
-    assert '<label for="pretraga" class="search-label">Nađi svoje biračko mesto</label>' in home
+    label = "Nađi svoje biračko mesto" if "824732" in archive.round_ids() else "Pretražite rezultate ranijih izbora"
+    assert f'<label for="pretraga" class="search-label">{label}</label>' in home
     for target in ('href="municipalities.html"', 'href="about.html#podaci"', 'href="elections.html"',
                    'href="repeat.html"', 'href="about.html"'):
         assert target in home, target
@@ -268,6 +280,7 @@ def test_home_shows_the_next_election(tmp_path, archive):
     out = build(Archive(data), tmp_path / "site", None, "https://example.org/x/")
     home = (out / "index.html").read_text(encoding="utf-8")
     assert 'class="next next-strip"' in home and f'data-days-until="{day.isoformat()}"' in home
+    assert "Nađi svoje biračko mesto" in home and "pres-lead" not in home
     assert "Lokalni izbori" in home and "Primerne opštine" in home
     first = day - timedelta(days=15)
     assert f"do {first.day}.{first.month}.{first.year}." in home and "predlog članova biračkih odbora" in home

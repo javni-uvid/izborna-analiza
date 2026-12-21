@@ -5,6 +5,13 @@
 {{ mx.crumbs([(t('crumbs_home'), link('index.html')), (t('nav_elections'), none)]) }}
 <h1 class="page-title">{{ t('rounds_heading') }}</h1>
 <p class="lede">{{ t('elections_lede') }}</p>
+{% if home.presidential %}
+<section class="next next-strip">
+  <h2>{{ t('pres_title') }}</h2>
+  <p class="next-date">{{ t('pres_date') }}</p>
+  {% include "_presidential.html" %}
+</section>
+{% endif %}
 {% if not rounds %}<p>{{ t('no_rounds') }}</p>{% else %}
 <div class="table-scroll">
 <table class="ledger">

@@ -1,15 +1,33 @@
 {% extends "base.html" %}
 {% import "_macros.html" as mx with context %}
-{% block title %}{{ t('nav_overview') }}{% endblock %}
+{% set pres = home.presidential and (latest.id == '824732' or (not home.presidential_results and (not home.next or home.next.day == '2026-12-27'))) %}
+{% block title %}{{ t('pres_title' if pres else 'nav_overview') }}{% endblock %}
 {% block main %}
+{% set nx = home.next %}
+{% macro countdown() %}<span class="next-in" data-days-until="{{ nx.day }}" data-in="{{ t('next_in', n='{n}', unit='{unit}') }}" data-one="{{ t('next_day_one') }}" data-many="{{ t('next_day_many') }}" data-today="{{ t('next_today') }}" data-tomorrow="{{ t('next_tomorrow') }}"></span>{% endmacro %}
 {# The home page as the maintainer designed it (7–8 Nov 2026): the question and the search, three doors (one per
    kind of reader), what stands out in the latest election, and why to trust the site. #}
 <section class="hero home-hero">
+  {% if pres %}
+  <div class="pres-lead">
+      <div>
+      <p class="pres-date">{{ t('pres_date') }}{% if nx and nx.day == '2026-12-27' %} {{ countdown() }}{% endif %}</p>
+      <h1>{{ t('pres_title') }}</h1>
+      {% if home.presidential_results %}
+      <p><a class="button" href="{{ link('r/824732/index.html') }}">{{ t('pres_results') }}</a></p>
+      {% else %}
+      <p class="deck">{{ t('pres_intro') }}</p>
+      {% endif %}
+      </div>
+    <div>{% include "_presidential.html" %}</div>
+  </div>
+  {% else %}
   <h1>{{ t('home_title') }}</h1>
   <p class="deck">{{ t('home_lede') }}</p>
+  {% endif %}
   <form class="search" role="search" data-search data-index="{{ link('search.json') }}" data-base="{{ link('') }}" action="{{ link('elections.html') }}" data-bm="{{ t('station_no') }}" data-mun-sub="{{ t('search_mun_sub', n='{n}') }}" data-city-sub="{{ t('search_city_sub', n='{n}') }}" data-part-sub="{{ t('search_part_sub', m='{m}') }}" data-flagged="{{ t('search_flagged', k='{k}', n='{n}') }}" data-clean="{{ t('search_clean', n='{n}') }}" data-former="{{ t('search_former', n='{n}') }}">
     {# the field's name above it (A2, 30 Nov 2026, the maintainer's pick of the phone analysis) #}
-    <label for="pretraga" class="search-label">{{ t('home_find') }}</label>
+    <label for="pretraga" class="search-label">{{ t('pres_search' if pres and not home.presidential_results else 'home_find') }}</label>
     <div class="search-row">
       <input id="pretraga" type="search" autocomplete="off" placeholder="{{ t('search_placeholder') }}">
       <button type="submit" class="button">{{ t('search_button') }}</button>
@@ -19,12 +37,15 @@
   <p class="search-try">{{ t('search_try') }} {% for ex in home.examples %}<a href="{{ link(ex.href) }}">{{ name(ex.label) }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
 </section>
 
-{% set nx = home.next %}
 {% if nx %}
 <aside class="next next-strip" data-next aria-labelledby="next-h">
+  {% if pres %}
+  <h2 id="next-h">{{ t('pres_deadlines') }}</h2>
+  {% else %}
   <p class="kicker">{{ t('next_kicker') }}</p>
   <h2 id="next-h">{% for k in nx.kinds %}{{ kind_name(k) }}{% if not loop.last %}{{ t('next_and') }}{% endif %}{% endfor %}</h2>
-  <p class="next-date">{{ date(nx.day) }} <span class="next-in" data-days-until="{{ nx.day }}" data-in="{{ t('next_in', n='{n}', unit='{unit}') }}" data-one="{{ t('next_day_one') }}" data-many="{{ t('next_day_many') }}" data-today="{{ t('next_today') }}" data-tomorrow="{{ t('next_tomorrow') }}"></span></p>
+  <p class="next-date">{{ date(nx.day) }} {{ countdown() }}</p>
+  {% endif %}
   {% for note in nx.notes %}<p class="next-note">{{ name(note) }}</p>{% endfor %}
   {% if nx.deadlines %}
   <ul class="next-deadlines">

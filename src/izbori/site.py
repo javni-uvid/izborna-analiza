@@ -1199,6 +1199,15 @@ class Site:
             self.publishing_of(rid)
             self.by_settlement_of(rid)
         home = self.home_data(rounds[0] if rounds else None)
+        snapshot = "predsednicki-2026-12-21"
+        if (self.archive.root / snapshot).is_dir():
+            for file in ("mesta.csv", "poredjenje.csv"):
+                rel = f"{snapshot}/{file}"
+                (self.out / snapshot).mkdir(exist_ok=True)
+                shutil.copyfile(self.archive.root / rel, self.out / rel)
+                self.produced.add(rel)
+            home["presidential"] = snapshot
+            home["presidential_results"] = "824732" in rids
         cards = self.highlights_of(rids[-1]) if rids else {}
 
         def pages_in(loc: str) -> None:
@@ -1219,7 +1228,7 @@ class Site:
                        last=self.shorts[loc][rids[-1]] if rids else "", last_rid=rids[-1] if rids else "")
             meta = json.dumps(self.explore_meta(loc), ensure_ascii=False, separators=(",", ":"))
             self.write(loc, "explore.html", "explore.html", meta=Markup(meta.replace("</", "<\\/")))
-            self.write(loc, "elections.html", "elections.html", rounds=summaries)
+            self.write(loc, "elections.html", "elections.html", rounds=summaries, home=home)
             self.write_search(loc)
             self.city_pages(loc)
             self.write(loc, "guide.html", f"guide.{'en' if loc == 'en' else 'sr'}.html",
