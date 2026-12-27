@@ -5844,5 +5844,8876 @@
     "name": "ОШ \"ВУК КАРАЏИЋ\""
    }
   ]
+ },
+ {
+  "t": "2026-12-27T21:08:24+00:00",
+  "round": "824732",
+  "title": "Председнички 2026",
+  "kind": "presidential",
+  "counted": 8307,
+  "total": 8307,
+  "flags": [
+   {
+    "id": "70769/29:changed",
+    "code": "changed",
+    "station": "70769/29",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "194",
+      "glasali_biraci": "89",
+      "listici_u_kutiji": "89",
+      "vazeci_glasovi": "87",
+      "nevazeci_listici": "2",
+      "lista_1": "5",
+      "lista_2": "11",
+      "lista_3": "71"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Љиг",
+    "mc": "70769",
+    "no": "29",
+    "name": "ШКОЛА"
+   },
+   {
+    "id": "70777/15:changed",
+    "code": "changed",
+    "station": "70777/15",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "219",
+      "glasali_biraci": "45",
+      "listici_u_kutiji": "45",
+      "vazeci_glasovi": "44",
+      "nevazeci_listici": "1",
+      "lista_1": "2",
+      "lista_2": "1",
+      "lista_3": "41"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Љубовија",
+    "mc": "70777",
+    "no": "15",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "71196/7:changed",
+    "code": "changed",
+    "station": "71196/7",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "689",
+      "glasali_biraci": "177",
+      "listici_u_kutiji": "177",
+      "vazeci_glasovi": "168",
+      "nevazeci_listici": "9",
+      "lista_1": "21",
+      "lista_2": "33",
+      "lista_3": "114"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Ћићевац",
+    "mc": "71196",
+    "no": "7",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "80012/12:changed",
+    "code": "changed",
+    "station": "80012/12",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "841",
+      "glasali_biraci": "203",
+      "listici_u_kutiji": "203",
+      "vazeci_glasovi": "194",
+      "nevazeci_listici": "9",
+      "lista_1": "16",
+      "lista_2": "34",
+      "lista_3": "144"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Ада",
+    "mc": "80012",
+    "no": "12",
+    "name": "ЗАБАВИШТЕ У ГУНАРОШУ"
+   },
+   {
+    "id": "70017/47:changed",
+    "code": "changed",
+    "station": "70017/47",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "157",
+      "glasali_biraci": "62",
+      "listici_u_kutiji": "62",
+      "vazeci_glasovi": "62",
+      "lista_1": "1",
+      "lista_2": "16",
+      "lista_3": "45"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Александровац",
+    "mc": "70017",
+    "no": "47",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70025/9:changed",
+    "code": "changed",
+    "station": "70025/9",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "109",
+      "glasali_biraci": "22",
+      "listici_u_kutiji": "22",
+      "vazeci_glasovi": "21",
+      "nevazeci_listici": "1",
+      "lista_1": "1",
+      "lista_2": "9",
+      "lista_3": "11"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Алексинац",
+    "mc": "70025",
+    "no": "9",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "80039/9:changed",
+    "code": "changed",
+    "station": "80039/9",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "698",
+      "glasali_biraci": "238",
+      "listici_u_kutiji": "238",
+      "vazeci_glasovi": "233",
+      "nevazeci_listici": "5",
+      "lista_1": "11",
+      "lista_2": "23",
+      "lista_3": "199"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Алибунар",
+    "mc": "80039",
+    "no": "9",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "80047/24:changed",
+    "code": "changed",
+    "station": "80047/24",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "734",
+      "glasali_biraci": "213",
+      "listici_u_kutiji": "213",
+      "vazeci_glasovi": "206",
+      "nevazeci_listici": "7",
+      "lista_1": "15",
+      "lista_2": "19",
+      "lista_3": "172"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Апатин",
+    "mc": "80047",
+    "no": "24",
+    "name": "МЕСНА КАНЦЕЛАРИЈА"
+   },
+   {
+    "id": "70033/21:changed",
+    "code": "changed",
+    "station": "70033/21",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "287",
+      "glasali_biraci": "83",
+      "listici_u_kutiji": "83",
+      "vazeci_glasovi": "81",
+      "nevazeci_listici": "2",
+      "lista_1": "7",
+      "lista_2": "14",
+      "lista_3": "60"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Аранђеловац",
+    "mc": "70033",
+    "no": "21",
+    "name": "МЕСНА КАНЦЕЛАРИЈА"
+   },
+   {
+    "id": "70041/1:changed",
+    "code": "changed",
+    "station": "70041/1",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "844",
+      "glasali_biraci": "398",
+      "listici_u_kutiji": "398",
+      "vazeci_glasovi": "387",
+      "nevazeci_listici": "11",
+      "lista_1": "16",
+      "lista_2": "30",
+      "lista_3": "341"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Ариље",
+    "mc": "70041",
+    "no": "1",
+    "name": "СПОРТСКА ХАЛА"
+   },
+   {
+    "id": "70050/9:changed",
+    "code": "changed",
+    "station": "70050/9",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "207",
+      "glasali_biraci": "52",
+      "listici_u_kutiji": "52",
+      "vazeci_glasovi": "50",
+      "nevazeci_listici": "2",
+      "lista_1": "2",
+      "lista_2": "8",
+      "lista_3": "40"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Бабушница",
+    "mc": "70050",
+    "no": "9",
+    "name": "ОСНОВНА ШКОЛА - ШКОЛСКА КУХИЊА"
+   },
+   {
+    "id": "70076/4:changed",
+    "code": "changed",
+    "station": "70076/4",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "352",
+      "glasali_biraci": "123",
+      "listici_u_kutiji": "123",
+      "vazeci_glasovi": "117",
+      "nevazeci_listici": "6",
+      "lista_1": "6",
+      "lista_2": "19",
+      "lista_3": "92"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Баточина",
+    "mc": "70076",
+    "no": "4",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "80063/8:changed",
+    "code": "changed",
+    "station": "80063/8",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1175",
+      "glasali_biraci": "534",
+      "listici_u_kutiji": "534",
+      "vazeci_glasovi": "522",
+      "nevazeci_listici": "12",
+      "lista_1": "17",
+      "lista_2": "34",
+      "lista_3": "471"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Бачка Паланка",
+    "mc": "80063",
+    "no": "8",
+    "name": "МЗ \"ДУНАВ\""
+   },
+   {
+    "id": "80071/25:changed",
+    "code": "changed",
+    "station": "80071/25",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "348",
+      "glasali_biraci": "52",
+      "listici_u_kutiji": "52",
+      "vazeci_glasovi": "51",
+      "nevazeci_listici": "1",
+      "lista_1": "6",
+      "lista_2": "4",
+      "lista_3": "41"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Бачка Топола",
+    "mc": "80071",
+    "no": "25",
+    "name": "ЗГРАДА ДОМА КУЛТУРЕ"
+   },
+   {
+    "id": "70068/52:changed",
+    "code": "changed",
+    "station": "70068/52",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "477",
+      "glasali_biraci": "203",
+      "listici_u_kutiji": "203",
+      "vazeci_glasovi": "194",
+      "nevazeci_listici": "9",
+      "lista_1": "7",
+      "lista_2": "29",
+      "lista_3": "158"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Бајина Башта",
+    "mc": "70068",
+    "no": "52",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70084/33:changed",
+    "code": "changed",
+    "station": "70084/33",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "178",
+      "glasali_biraci": "19",
+      "listici_u_kutiji": "19",
+      "vazeci_glasovi": "19",
+      "lista_2": "9",
+      "lista_3": "10"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Бела Паланка",
+    "mc": "70084",
+    "no": "33",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "80101/9:changed",
+    "code": "changed",
+    "station": "80101/9",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1597",
+      "glasali_biraci": "490",
+      "listici_u_kutiji": "490",
+      "vazeci_glasovi": "472",
+      "nevazeci_listici": "18",
+      "lista_1": "32",
+      "lista_2": "59",
+      "lista_3": "381"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Беочин",
+    "mc": "80101",
+    "no": "9",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "80110/36:changed",
+    "code": "changed",
+    "station": "80110/36",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "281",
+      "glasali_biraci": "63",
+      "listici_u_kutiji": "63",
+      "vazeci_glasovi": "57",
+      "nevazeci_listici": "6",
+      "lista_1": "7",
+      "lista_2": "6",
+      "lista_3": "44"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Бечеј",
+    "mc": "80110",
+    "no": "36",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "70262/30:changed",
+    "code": "changed",
+    "station": "70262/30",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "138",
+      "glasali_biraci": "38",
+      "listici_u_kutiji": "38",
+      "vazeci_glasovi": "37",
+      "nevazeci_listici": "1",
+      "lista_1": "1",
+      "lista_2": "15",
+      "lista_3": "21"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Блаце",
+    "mc": "70262",
+    "no": "30",
+    "name": "МЕСНА ЗАЈЕДНИЦА"
+   },
+   {
+    "id": "70297/14:changed",
+    "code": "changed",
+    "station": "70297/14",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "412",
+      "glasali_biraci": "56",
+      "listici_u_kutiji": "56",
+      "vazeci_glasovi": "56",
+      "lista_1": "7",
+      "lista_2": "12",
+      "lista_3": "37"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Бојник",
+    "mc": "70297",
+    "no": "14",
+    "name": "ОШ \"СТАНИМИР ВЕЉКОВИЋ-ЗЕЛЕ\""
+   },
+   {
+    "id": "70319/22:changed",
+    "code": "changed",
+    "station": "70319/22",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "179",
+      "glasali_biraci": "98",
+      "listici_u_kutiji": "98",
+      "vazeci_glasovi": "97",
+      "nevazeci_listici": "1",
+      "lista_1": "2",
+      "lista_2": "64",
+      "lista_3": "31"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Бољевац",
+    "mc": "70319",
+    "no": "22",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "70343/3:changed",
+    "code": "changed",
+    "station": "70343/3",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "376",
+      "glasali_biraci": "157",
+      "listici_u_kutiji": "157",
+      "vazeci_glasovi": "150",
+      "nevazeci_listici": "7",
+      "lista_1": "7",
+      "lista_2": "26",
+      "lista_3": "117"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Брус",
+    "mc": "70343",
+    "no": "3",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70343/5:changed",
+    "code": "changed",
+    "station": "70343/5",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "420",
+      "glasali_biraci": "143",
+      "listici_u_kutiji": "143",
+      "vazeci_glasovi": "140",
+      "nevazeci_listici": "3",
+      "lista_1": "11",
+      "lista_2": "28",
+      "lista_3": "101"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Брус",
+    "mc": "70343",
+    "no": "5",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70351/58:changed",
+    "code": "changed",
+    "station": "70351/58",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1814",
+      "glasali_biraci": "9",
+      "listici_u_kutiji": "9",
+      "vazeci_glasovi": "8",
+      "nevazeci_listici": "1",
+      "lista_1": "3",
+      "lista_3": "5"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Бујановац",
+    "mc": "70351",
+    "no": "58",
+    "name": "СШ \"СЕЗАИ СУРОИ\""
+   },
+   {
+    "id": "70378/28:changed",
+    "code": "changed",
+    "station": "70378/28",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "504",
+      "glasali_biraci": "103",
+      "listici_u_kutiji": "103",
+      "vazeci_glasovi": "100",
+      "nevazeci_listici": "3",
+      "lista_1": "7",
+      "lista_2": "18",
+      "lista_3": "75"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Варварин",
+    "mc": "70378",
+    "no": "28",
+    "name": "ОШ \"МИРКО ТОМИЋ\""
+   },
+   {
+    "id": "70378/34:changed",
+    "code": "changed",
+    "station": "70378/34",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "220",
+      "glasali_biraci": "56",
+      "listici_u_kutiji": "56",
+      "vazeci_glasovi": "56",
+      "lista_1": "6",
+      "lista_2": "6",
+      "lista_3": "44"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Варварин",
+    "mc": "70378",
+    "no": "34",
+    "name": "МЕСНА КАНЦЕЛАРИЈА"
+   },
+   {
+    "id": "70386/47:changed",
+    "code": "changed",
+    "station": "70386/47",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "141",
+      "glasali_biraci": "60",
+      "listici_u_kutiji": "60",
+      "vazeci_glasovi": "59",
+      "nevazeci_listici": "1",
+      "lista_1": "5",
+      "lista_2": "8",
+      "lista_3": "46"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Велика Плана",
+    "mc": "70386",
+    "no": "47",
+    "name": "МЕСНА ЗАЈЕДНИЦА \"КУПУСИНА\""
+   },
+   {
+    "id": "70394/19:changed",
+    "code": "changed",
+    "station": "70394/19",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "359",
+      "glasali_biraci": "104",
+      "listici_u_kutiji": "104",
+      "vazeci_glasovi": "100",
+      "nevazeci_listici": "4",
+      "lista_1": "14",
+      "lista_2": "36",
+      "lista_3": "50"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Велико Градиште",
+    "mc": "70394",
+    "no": "19",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70408/33:changed",
+    "code": "changed",
+    "station": "70408/33",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "282",
+      "glasali_biraci": "76",
+      "listici_u_kutiji": "76",
+      "vazeci_glasovi": "71",
+      "nevazeci_listici": "5",
+      "lista_1": "3",
+      "lista_3": "68"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Владимирци",
+    "mc": "70408",
+    "no": "33",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70416/37:changed",
+    "code": "changed",
+    "station": "70416/37",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "145",
+      "glasali_biraci": "67",
+      "listici_u_kutiji": "67",
+      "vazeci_glasovi": "63",
+      "nevazeci_listici": "4",
+      "lista_1": "1",
+      "lista_2": "16",
+      "lista_3": "46"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Владичин Хан",
+    "mc": "70416",
+    "no": "37",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70424/33:changed",
+    "code": "changed",
+    "station": "70424/33",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "336",
+      "glasali_biraci": "100",
+      "listici_u_kutiji": "100",
+      "vazeci_glasovi": "100",
+      "lista_1": "4",
+      "lista_2": "12",
+      "lista_3": "84"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Власотинце",
+    "mc": "70424",
+    "no": "33",
+    "name": "ПРОСТОРИЈА ФК \"БУДУЋНОСТ\""
+   },
+   {
+    "id": "80462/34:changed",
+    "code": "changed",
+    "station": "80462/34",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "826",
+      "glasali_biraci": "277",
+      "listici_u_kutiji": "277",
+      "vazeci_glasovi": "273",
+      "nevazeci_listici": "4",
+      "lista_1": "8",
+      "lista_2": "82",
+      "lista_3": "183"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Врбас",
+    "mc": "80462",
+    "no": "34",
+    "name": "ПУ \"БОШКО БУХА\""
+   },
+   {
+    "id": "70459/12:changed",
+    "code": "changed",
+    "station": "70459/12",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "945",
+      "glasali_biraci": "385",
+      "listici_u_kutiji": "385",
+      "vazeci_glasovi": "372",
+      "nevazeci_listici": "13",
+      "lista_1": "15",
+      "lista_2": "39",
+      "lista_3": "318"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Врњачка Бања",
+    "mc": "70459",
+    "no": "12",
+    "name": "БИВШИ ЛОКАЛ З.З.\"ВРЊЦИ\""
+   },
+   {
+    "id": "70467/17:changed",
+    "code": "changed",
+    "station": "70467/17",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "70",
+      "glasali_biraci": "12",
+      "listici_u_kutiji": "12",
+      "vazeci_glasovi": "8",
+      "nevazeci_listici": "4",
+      "lista_1": "1",
+      "lista_2": "3",
+      "lista_3": "4"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Гаџин Хан",
+    "mc": "70467",
+    "no": "17",
+    "name": "МЕСНА ЗАЈЕДНИЦА"
+   },
+   {
+    "id": "70467/23:changed",
+    "code": "changed",
+    "station": "70467/23",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "77",
+      "glasali_biraci": "30",
+      "listici_u_kutiji": "30",
+      "vazeci_glasovi": "29",
+      "nevazeci_listici": "1",
+      "lista_1": "2",
+      "lista_2": "6",
+      "lista_3": "21"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Гаџин Хан",
+    "mc": "70467",
+    "no": "23",
+    "name": "ОШ \"ВИТКО И СВЕТА\""
+   },
+   {
+    "id": "70475/5:changed",
+    "code": "changed",
+    "station": "70475/5",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "177",
+      "glasali_biraci": "59",
+      "listici_u_kutiji": "59",
+      "vazeci_glasovi": "55",
+      "nevazeci_listici": "4",
+      "lista_1": "3",
+      "lista_2": "24",
+      "lista_3": "28"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Голубац",
+    "mc": "70475",
+    "no": "5",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "71048/30:changed",
+    "code": "changed",
+    "station": "71048/30",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "366",
+      "glasali_biraci": "119",
+      "listici_u_kutiji": "119",
+      "vazeci_glasovi": "118",
+      "nevazeci_listici": "1",
+      "lista_1": "1",
+      "lista_2": "41",
+      "lista_3": "76"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Јагодина",
+    "mc": "71048",
+    "no": "30",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "71048/63:changed",
+    "code": "changed",
+    "station": "71048/63",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "820",
+      "glasali_biraci": "342",
+      "listici_u_kutiji": "342",
+      "vazeci_glasovi": "337",
+      "nevazeci_listici": "5",
+      "lista_1": "10",
+      "lista_2": "39",
+      "lista_3": "288"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Јагодина",
+    "mc": "71048",
+    "no": "63",
+    "name": "КОМЕРЦИЈАЛА ФАБРИКЕ КАБЛОВА"
+   },
+   {
+    "id": "70327/48:changed",
+    "code": "changed",
+    "station": "70327/48",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "220",
+      "glasali_biraci": "94",
+      "listici_u_kutiji": "94",
+      "vazeci_glasovi": "94",
+      "lista_1": "7",
+      "lista_2": "4",
+      "lista_3": "83"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Бор",
+    "mc": "70327",
+    "no": "48",
+    "name": "ДЕЧИЈЕ ОДМАРАЛИШТЕ"
+   },
+   {
+    "id": "70360/69:changed",
+    "code": "changed",
+    "station": "70360/69",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "383",
+      "glasali_biraci": "119",
+      "listici_u_kutiji": "119",
+      "vazeci_glasovi": "114",
+      "nevazeci_listici": "5",
+      "lista_1": "4",
+      "lista_2": "25",
+      "lista_3": "85"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Ваљево",
+    "mc": "70360",
+    "no": "69",
+    "name": "ОШ \"МИЛОВАН ГЛИШИЋ\""
+   },
+   {
+    "id": "70360/84:changed",
+    "code": "changed",
+    "station": "70360/84",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "126",
+      "glasali_biraci": "17",
+      "listici_u_kutiji": "17",
+      "vazeci_glasovi": "16",
+      "nevazeci_listici": "1",
+      "lista_2": "2",
+      "lista_3": "14"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Ваљево",
+    "mc": "70360",
+    "no": "84",
+    "name": "ПРОДАВНИЦА ОЛГЕ РАНИСАВЉЕВИЋ"
+   },
+   {
+    "id": "70432/14:changed",
+    "code": "changed",
+    "station": "70432/14",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "609",
+      "glasali_biraci": "160",
+      "listici_u_kutiji": "160",
+      "vazeci_glasovi": "158",
+      "nevazeci_listici": "2",
+      "lista_1": "9",
+      "lista_2": "22",
+      "lista_3": "127"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Врање",
+    "mc": "70432",
+    "no": "14",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70432/84:changed",
+    "code": "changed",
+    "station": "70432/84",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "407",
+      "glasali_biraci": "124",
+      "listici_u_kutiji": "124",
+      "vazeci_glasovi": "119",
+      "nevazeci_listici": "5",
+      "lista_1": "7",
+      "lista_2": "35",
+      "lista_3": "77"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Врање",
+    "mc": "70432",
+    "no": "84",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "80128/55:changed",
+    "code": "changed",
+    "station": "80128/55",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "523",
+      "glasali_biraci": "94",
+      "listici_u_kutiji": "94",
+      "vazeci_glasovi": "92",
+      "nevazeci_listici": "2",
+      "lista_1": "4",
+      "lista_2": "4",
+      "lista_3": "84"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Вршац",
+    "mc": "80128",
+    "no": "55",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "70556/48:changed",
+    "code": "changed",
+    "station": "70556/48",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "253",
+      "glasali_biraci": "75",
+      "listici_u_kutiji": "75",
+      "vazeci_glasovi": "72",
+      "nevazeci_listici": "3",
+      "lista_1": "11",
+      "lista_2": "13",
+      "lista_3": "48"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Зајечар",
+    "mc": "70556",
+    "no": "48",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "70556/50:changed",
+    "code": "changed",
+    "station": "70556/50",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "100",
+      "glasali_biraci": "35",
+      "listici_u_kutiji": "35",
+      "vazeci_glasovi": "35",
+      "lista_1": "8",
+      "lista_2": "11",
+      "lista_3": "16"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Зајечар",
+    "mc": "70556",
+    "no": "50",
+    "name": "МЕСНА ЗАЈЕДНИЦА"
+   },
+   {
+    "id": "80152/7:changed",
+    "code": "changed",
+    "station": "80152/7",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1673",
+      "glasali_biraci": "492",
+      "listici_u_kutiji": "492",
+      "vazeci_glasovi": "484",
+      "nevazeci_listici": "8",
+      "lista_1": "21",
+      "lista_2": "27",
+      "lista_3": "436"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Зрењанин",
+    "mc": "80152",
+    "no": "7",
+    "name": "ОШ \"СВЕТОЗАР МАРКОВИЋ-ТОЗА\""
+   },
+   {
+    "id": "80209/27:changed",
+    "code": "changed",
+    "station": "80209/27",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "745",
+      "glasali_biraci": "183",
+      "listici_u_kutiji": "183",
+      "vazeci_glasovi": "175",
+      "nevazeci_listici": "8",
+      "lista_1": "11",
+      "lista_2": "17",
+      "lista_3": "147"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Кикинда",
+    "mc": "80209",
+    "no": "27",
+    "name": "ОШ \"ЖАРКО ЗРЕЊАНИН\""
+   },
+   {
+    "id": "70645/112:changed",
+    "code": "changed",
+    "station": "70645/112",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "516",
+      "glasali_biraci": "111",
+      "listici_u_kutiji": "111",
+      "vazeci_glasovi": "107",
+      "nevazeci_listici": "4",
+      "lista_1": "6",
+      "lista_2": "7",
+      "lista_3": "94"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Крагујевац",
+    "mc": "70645",
+    "no": "112",
+    "name": "МЗ БОТУЊЕ - ОШ \"19. ОКТОБАР\""
+   },
+   {
+    "id": "70645/122:changed",
+    "code": "changed",
+    "station": "70645/122",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "210",
+      "glasali_biraci": "26",
+      "listici_u_kutiji": "26",
+      "vazeci_glasovi": "26",
+      "lista_1": "2",
+      "lista_2": "1",
+      "lista_3": "23"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Крагујевац",
+    "mc": "70645",
+    "no": "122",
+    "name": "МЗ ВЕЛИКЕ ПЧЕЛИЦЕ - МЕСНА КАНЦЕЛАРИЈА"
+   },
+   {
+    "id": "70645/136:changed",
+    "code": "changed",
+    "station": "70645/136",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "99",
+      "glasali_biraci": "35",
+      "listici_u_kutiji": "35",
+      "vazeci_glasovi": "34",
+      "nevazeci_listici": "1",
+      "lista_2": "8",
+      "lista_3": "26"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Крагујевац",
+    "mc": "70645",
+    "no": "136",
+    "name": "МЗ ДОЊЕ ГРБИЦЕ - КУЋА ЖЕЉКА РАДИСАВЉЕВИЋА"
+   },
+   {
+    "id": "70645/173:changed",
+    "code": "changed",
+    "station": "70645/173",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "908",
+      "glasali_biraci": "373",
+      "listici_u_kutiji": "373",
+      "vazeci_glasovi": "369",
+      "nevazeci_listici": "4",
+      "lista_1": "10",
+      "lista_2": "9",
+      "lista_3": "350"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Крагујевац",
+    "mc": "70645",
+    "no": "173",
+    "name": "МЗ СТАРА РАДНИЧКА КОЛОНИЈА - ОШ \"СТАНИСЛАВ СРЕМЧЕВИЋ\""
+   },
+   {
+    "id": "70653/27:changed",
+    "code": "changed",
+    "station": "70653/27",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1453",
+      "glasali_biraci": "568",
+      "listici_u_kutiji": "568",
+      "vazeci_glasovi": "551",
+      "nevazeci_listici": "17",
+      "lista_1": "20",
+      "lista_2": "46",
+      "lista_3": "485"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Краљево",
+    "mc": "70653",
+    "no": "27",
+    "name": "ОШ \"СВЕТИ САВА\""
+   },
+   {
+    "id": "70653/90:changed",
+    "code": "changed",
+    "station": "70653/90",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "222",
+      "glasali_biraci": "46",
+      "listici_u_kutiji": "46",
+      "vazeci_glasovi": "42",
+      "nevazeci_listici": "4",
+      "lista_1": "5",
+      "lista_2": "14",
+      "lista_3": "23"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Краљево",
+    "mc": "70653",
+    "no": "90",
+    "name": "МЕСНА ЗАЈЕДНИЦА"
+   },
+   {
+    "id": "70653/91:changed",
+    "code": "changed",
+    "station": "70653/91",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "206",
+      "glasali_biraci": "44",
+      "listici_u_kutiji": "44",
+      "vazeci_glasovi": "44",
+      "lista_1": "1",
+      "lista_2": "3",
+      "lista_3": "40"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Краљево",
+    "mc": "70653",
+    "no": "91",
+    "name": "ПРОДАВНИЦА БАЛТИЋ ЉУБИШЕ - НИКОЉАЧА"
+   },
+   {
+    "id": "70670/104:changed",
+    "code": "changed",
+    "station": "70670/104",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "312",
+      "glasali_biraci": "70",
+      "listici_u_kutiji": "70",
+      "vazeci_glasovi": "70",
+      "lista_1": "6",
+      "lista_2": "22",
+      "lista_3": "42"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Крушевац",
+    "mc": "70670",
+    "no": "104",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70670/25:changed",
+    "code": "changed",
+    "station": "70670/25",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1919",
+      "glasali_biraci": "587",
+      "listici_u_kutiji": "587",
+      "vazeci_glasovi": "575",
+      "nevazeci_listici": "12",
+      "lista_1": "19",
+      "lista_2": "68",
+      "lista_3": "488"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Крушевац",
+    "mc": "70670",
+    "no": "25",
+    "name": "ОШ \"ДОСИТЕЈ ОБРАДОВИЋ\""
+   },
+   {
+    "id": "70670/73:changed",
+    "code": "changed",
+    "station": "70670/73",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "513",
+      "glasali_biraci": "90",
+      "listici_u_kutiji": "90",
+      "vazeci_glasovi": "87",
+      "nevazeci_listici": "3",
+      "lista_1": "3",
+      "lista_2": "18",
+      "lista_3": "66"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Крушевац",
+    "mc": "70670",
+    "no": "73",
+    "name": "ПОСЛОВНИ ПРОСТОР ЛАТИНКЕ МИЉКОВИЋ"
+   },
+   {
+    "id": "70726/130:changed",
+    "code": "changed",
+    "station": "70726/130",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "86",
+      "glasali_biraci": "15",
+      "listici_u_kutiji": "15",
+      "vazeci_glasovi": "15",
+      "lista_1": "3",
+      "lista_3": "12"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Лесковац",
+    "mc": "70726",
+    "no": "130",
+    "name": "ОШ \"ЈОСИФ ПАНЧИЋ\" - ИЗДВОЈЕНО ОДЕЉЕЊЕ"
+   },
+   {
+    "id": "70726/177:changed",
+    "code": "changed",
+    "station": "70726/177",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "116",
+      "glasali_biraci": "10",
+      "listici_u_kutiji": "10",
+      "vazeci_glasovi": "10",
+      "lista_2": "3",
+      "lista_3": "7"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Лесковац",
+    "mc": "70726",
+    "no": "177",
+    "name": "ОШ \"АЦА СИНАДИНОВИЋ\" - ИЗДВОЈЕНО ОДЕЉЕЊЕ"
+   },
+   {
+    "id": "70726/178:changed",
+    "code": "changed",
+    "station": "70726/178",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "86",
+      "glasali_biraci": "28",
+      "listici_u_kutiji": "28",
+      "vazeci_glasovi": "27",
+      "nevazeci_listici": "1",
+      "lista_1": "8",
+      "lista_3": "19"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Лесковац",
+    "mc": "70726",
+    "no": "178",
+    "name": "ПРОСТОРИЈЕ СТОЈИЛКОВИЋ ДЕЈАНА"
+   },
+   {
+    "id": "70726/36:changed",
+    "code": "changed",
+    "station": "70726/36",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1882",
+      "glasali_biraci": "357",
+      "listici_u_kutiji": "357",
+      "vazeci_glasovi": "350",
+      "nevazeci_listici": "7",
+      "lista_1": "15",
+      "lista_2": "35",
+      "lista_3": "300"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Лесковац",
+    "mc": "70726",
+    "no": "36",
+    "name": "МЗ \"ХИСАР\""
+   },
+   {
+    "id": "70726/48:changed",
+    "code": "changed",
+    "station": "70726/48",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "587",
+      "glasali_biraci": "177",
+      "listici_u_kutiji": "177",
+      "vazeci_glasovi": "176",
+      "nevazeci_listici": "1",
+      "lista_1": "14",
+      "lista_2": "36",
+      "lista_3": "126"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Лесковац",
+    "mc": "70726",
+    "no": "48",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "70734/22:changed",
+    "code": "changed",
+    "station": "70734/22",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "338",
+      "glasali_biraci": "120",
+      "listici_u_kutiji": "120",
+      "vazeci_glasovi": "117",
+      "nevazeci_listici": "3",
+      "lista_1": "5",
+      "lista_2": "22",
+      "lista_3": "90"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Лозница",
+    "mc": "70734",
+    "no": "22",
+    "name": "КАНЦЕЛАРИЈА САВЕТА МЕСНЕ ЗАЈЕДНИЦЕ"
+   },
+   {
+    "id": "70734/69:changed",
+    "code": "changed",
+    "station": "70734/69",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "482",
+      "glasali_biraci": "106",
+      "listici_u_kutiji": "106",
+      "vazeci_glasovi": "102",
+      "nevazeci_listici": "4",
+      "lista_1": "11",
+      "lista_2": "6",
+      "lista_3": "85"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Лозница",
+    "mc": "70734",
+    "no": "69",
+    "name": "ОШ \"ВУК КАРАЏИЋ\" - ИЗДВОЈЕНО ОДЕЉЕЊЕ"
+   },
+   {
+    "id": "70874/56:changed",
+    "code": "changed",
+    "station": "70874/56",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "373",
+      "glasali_biraci": "44",
+      "listici_u_kutiji": "44",
+      "vazeci_glasovi": "44",
+      "lista_2": "6",
+      "lista_3": "38"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Нови Пазар",
+    "mc": "70874",
+    "no": "56",
+    "name": "ОШ \"ДОСИТЕЈ ОБРАДОВИЋ\""
+   },
+   {
+    "id": "70874/60:changed",
+    "code": "changed",
+    "station": "70874/60",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "93",
+      "glasali_biraci": "11",
+      "listici_u_kutiji": "11",
+      "vazeci_glasovi": "11",
+      "lista_1": "1",
+      "lista_2": "3",
+      "lista_3": "7"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Нови Пазар",
+    "mc": "70874",
+    "no": "60",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70874/89:changed",
+    "code": "changed",
+    "station": "70874/89",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1504",
+      "glasali_biraci": "270",
+      "listici_u_kutiji": "270",
+      "vazeci_glasovi": "260",
+      "nevazeci_listici": "10",
+      "lista_1": "2",
+      "lista_2": "4",
+      "lista_3": "254"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Нови Пазар",
+    "mc": "70874",
+    "no": "89",
+    "name": "ЗАВОД ЗА ЈАВНО ЗДРАВЉЕ"
+   },
+   {
+    "id": "70874/91:changed",
+    "code": "changed",
+    "station": "70874/91",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1666",
+      "glasali_biraci": "247",
+      "listici_u_kutiji": "247",
+      "vazeci_glasovi": "244",
+      "nevazeci_listici": "3",
+      "lista_1": "3",
+      "lista_2": "1",
+      "lista_3": "240"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Нови Пазар",
+    "mc": "70874",
+    "no": "91",
+    "name": "ОШ \"ВУК КАРАЏИЋ\""
+   },
+   {
+    "id": "89010/87:changed",
+    "code": "changed",
+    "station": "89010/87",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1216",
+      "glasali_biraci": "350",
+      "listici_u_kutiji": "350",
+      "vazeci_glasovi": "347",
+      "nevazeci_listici": "3",
+      "lista_1": "15",
+      "lista_2": "19",
+      "lista_3": "313"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Нови Сад",
+    "mc": "89010",
+    "no": "87",
+    "name": "ОШ \"ДУШАН РАДОВИЋ\""
+   },
+   {
+    "id": "80314/59:changed",
+    "code": "changed",
+    "station": "80314/59",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1042",
+      "glasali_biraci": "401",
+      "listici_u_kutiji": "401",
+      "vazeci_glasovi": "397",
+      "nevazeci_listici": "4",
+      "lista_1": "17",
+      "lista_2": "27",
+      "lista_3": "353"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Панчево",
+    "mc": "80314",
+    "no": "59",
+    "name": "ПОЉОПРИВРЕДНА ШКОЛА \"ЈОСФ ПАНЧИЋ\""
+   },
+   {
+    "id": "80314/63:changed",
+    "code": "changed",
+    "station": "80314/63",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "540",
+      "glasali_biraci": "164",
+      "listici_u_kutiji": "164",
+      "vazeci_glasovi": "157",
+      "nevazeci_listici": "7",
+      "lista_1": "10",
+      "lista_2": "12",
+      "lista_3": "135"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Панчево",
+    "mc": "80314",
+    "no": "63",
+    "name": "ИНСТИТУТ \"ЈОСИФ ПАНЧИЋ\""
+   },
+   {
+    "id": "70939/30:changed",
+    "code": "changed",
+    "station": "70939/30",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "755",
+      "glasali_biraci": "324",
+      "listici_u_kutiji": "324",
+      "vazeci_glasovi": "321",
+      "nevazeci_listici": "3",
+      "lista_1": "12",
+      "lista_2": "29",
+      "lista_3": "280"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Пирот",
+    "mc": "70939",
+    "no": "30",
+    "name": "ЕКОНОМСКА ШКОЛА"
+   },
+   {
+    "id": "70939/51:changed",
+    "code": "changed",
+    "station": "70939/51",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "200",
+      "glasali_biraci": "69",
+      "listici_u_kutiji": "69",
+      "vazeci_glasovi": "66",
+      "nevazeci_listici": "3",
+      "lista_1": "11",
+      "lista_2": "22",
+      "lista_3": "33"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Пирот",
+    "mc": "70939",
+    "no": "51",
+    "name": "ДЕЧИЈИ ВРТИЋ"
+   },
+   {
+    "id": "70947/58:changed",
+    "code": "changed",
+    "station": "70947/58",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "565",
+      "glasali_biraci": "99",
+      "listici_u_kutiji": "99",
+      "vazeci_glasovi": "94",
+      "nevazeci_listici": "5",
+      "lista_1": "10",
+      "lista_2": "12",
+      "lista_3": "72"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Пожаревац",
+    "mc": "70947",
+    "no": "58",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "71099/9:changed",
+    "code": "changed",
+    "station": "71099/9",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1348",
+      "glasali_biraci": "394",
+      "listici_u_kutiji": "394",
+      "vazeci_glasovi": "387",
+      "nevazeci_listici": "7",
+      "lista_1": "12",
+      "lista_2": "18",
+      "lista_3": "357"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Смедерево",
+    "mc": "71099",
+    "no": "9",
+    "name": "МЗ \"ПЛАВИНАЦ\""
+   },
+   {
+    "id": "80381/64:changed",
+    "code": "changed",
+    "station": "80381/64",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "696",
+      "glasali_biraci": "186",
+      "listici_u_kutiji": "186",
+      "vazeci_glasovi": "179",
+      "nevazeci_listici": "7",
+      "lista_1": "8",
+      "lista_2": "34",
+      "lista_3": "137"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Сомбор",
+    "mc": "80381",
+    "no": "64",
+    "name": "ДОМ КУЛТУРЕ - МАЛА САЛА"
+   },
+   {
+    "id": "80403/36:changed",
+    "code": "changed",
+    "station": "80403/36",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1446",
+      "glasali_biraci": "478",
+      "listici_u_kutiji": "478",
+      "vazeci_glasovi": "466",
+      "nevazeci_listici": "12",
+      "lista_1": "26",
+      "lista_2": "32",
+      "lista_3": "408"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Сремска Митровица",
+    "mc": "80403",
+    "no": "36",
+    "name": "СШ \"9. МАЈ\""
+   },
+   {
+    "id": "80403/54:changed",
+    "code": "changed",
+    "station": "80403/54",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "724",
+      "glasali_biraci": "192",
+      "listici_u_kutiji": "192",
+      "vazeci_glasovi": "185",
+      "nevazeci_listici": "7",
+      "lista_1": "12",
+      "lista_2": "18",
+      "lista_3": "155"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Сремска Митровица",
+    "mc": "80403",
+    "no": "54",
+    "name": "МЗ \"СЛОБОДАН БАЈИЋ - ПАЈА\" - МОНТАЖНИ ОБЈЕКАТ"
+   },
+   {
+    "id": "80438/10:changed",
+    "code": "changed",
+    "station": "80438/10",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1337",
+      "glasali_biraci": "462",
+      "listici_u_kutiji": "462",
+      "vazeci_glasovi": "449",
+      "nevazeci_listici": "13",
+      "lista_1": "12",
+      "lista_2": "18",
+      "lista_3": "419"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Суботица",
+    "mc": "80438",
+    "no": "10",
+    "name": "БИВШИ \"СУБОЗАН\""
+   },
+   {
+    "id": "80438/45:changed",
+    "code": "changed",
+    "station": "80438/45",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "924",
+      "glasali_biraci": "304",
+      "listici_u_kutiji": "304",
+      "vazeci_glasovi": "301",
+      "nevazeci_listici": "3",
+      "lista_1": "9",
+      "lista_2": "14",
+      "lista_3": "278"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Суботица",
+    "mc": "80438",
+    "no": "45",
+    "name": "ОШ \"СВЕТИ САВА\""
+   },
+   {
+    "id": "80438/64:changed",
+    "code": "changed",
+    "station": "80438/64",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "492",
+      "glasali_biraci": "171",
+      "listici_u_kutiji": "171",
+      "vazeci_glasovi": "169",
+      "nevazeci_listici": "2",
+      "lista_1": "7",
+      "lista_2": "7",
+      "lista_3": "155"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Суботица",
+    "mc": "80438",
+    "no": "64",
+    "name": "МЗ \"МАЛИ РАДАНОВАЦ\" - ПОДРУМ"
+   },
+   {
+    "id": "71145/67:changed",
+    "code": "changed",
+    "station": "71145/67",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "848",
+      "glasali_biraci": "404",
+      "listici_u_kutiji": "404",
+      "vazeci_glasovi": "395",
+      "nevazeci_listici": "9",
+      "lista_1": "13",
+      "lista_2": "20",
+      "lista_3": "362"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Ужице",
+    "mc": "71145",
+    "no": "67",
+    "name": "ДОМ УЧЕНИКА СРЕДЊИХ ШКОЛА - II УЛАЗ"
+   },
+   {
+    "id": "71242/33:changed",
+    "code": "changed",
+    "station": "71242/33",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "180",
+      "glasali_biraci": "79",
+      "listici_u_kutiji": "79",
+      "vazeci_glasovi": "74",
+      "nevazeci_listici": "5",
+      "lista_1": "6",
+      "lista_2": "13",
+      "lista_3": "55"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Чачак",
+    "mc": "71242",
+    "no": "33",
+    "name": "БИВША ОСНОВНА ШКОЛА У ЦАГАЊАМА"
+   },
+   {
+    "id": "71242/98:changed",
+    "code": "changed",
+    "station": "71242/98",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "339",
+      "glasali_biraci": "115",
+      "listici_u_kutiji": "115",
+      "vazeci_glasovi": "112",
+      "nevazeci_listici": "3",
+      "lista_1": "6",
+      "lista_2": "7",
+      "lista_3": "99"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Чачак",
+    "mc": "71242",
+    "no": "98",
+    "name": "МЕСНА ЗАЈЕДНИЦА ПРИДВОРИЦА (СТАРА ЈЕЗДИНСКА ШКОЛА)"
+   },
+   {
+    "id": "71269/38:changed",
+    "code": "changed",
+    "station": "71269/38",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1468",
+      "glasali_biraci": "336",
+      "listici_u_kutiji": "336",
+      "vazeci_glasovi": "323",
+      "nevazeci_listici": "13",
+      "lista_1": "18",
+      "lista_2": "27",
+      "lista_3": "278"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Шабац",
+    "mc": "71269",
+    "no": "38",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "71269/47:changed",
+    "code": "changed",
+    "station": "71269/47",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1175",
+      "glasali_biraci": "366",
+      "listici_u_kutiji": "366",
+      "vazeci_glasovi": "356",
+      "nevazeci_listici": "10",
+      "lista_1": "17",
+      "lista_2": "42",
+      "lista_3": "297"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Град Шабац",
+    "mc": "71269",
+    "no": "47",
+    "name": "ОСНОВНА ШКОЛА - НОВА ЗГРАДА"
+   },
+   {
+    "id": "70092/6:changed",
+    "code": "changed",
+    "station": "70092/6",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "879",
+      "glasali_biraci": "237",
+      "listici_u_kutiji": "237",
+      "vazeci_glasovi": "226",
+      "nevazeci_listici": "11",
+      "lista_1": "18",
+      "lista_2": "29",
+      "lista_3": "179"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Барајево",
+    "mc": "70092",
+    "no": "6",
+    "name": "ОШ \"ГЛУМЧЕВО БРДО\""
+   },
+   {
+    "id": "70106/31:changed",
+    "code": "changed",
+    "station": "70106/31",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1817",
+      "glasali_biraci": "831",
+      "listici_u_kutiji": "831",
+      "vazeci_glasovi": "820",
+      "nevazeci_listici": "11",
+      "lista_1": "12",
+      "lista_2": "36",
+      "lista_3": "772"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Вождовац",
+    "mc": "70106",
+    "no": "31",
+    "name": "ПРЕДУЗЕЋЕ \"ЛИПАКС\""
+   },
+   {
+    "id": "70106/92:changed",
+    "code": "changed",
+    "station": "70106/92",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1244",
+      "glasali_biraci": "439",
+      "listici_u_kutiji": "439",
+      "vazeci_glasovi": "434",
+      "nevazeci_listici": "5",
+      "lista_1": "9",
+      "lista_2": "25",
+      "lista_3": "400"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Вождовац",
+    "mc": "70106",
+    "no": "92",
+    "name": "ОШ \"ЈАЈИНЦИ\""
+   },
+   {
+    "id": "70114/43:changed",
+    "code": "changed",
+    "station": "70114/43",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1295",
+      "glasali_biraci": "571",
+      "listici_u_kutiji": "571",
+      "vazeci_glasovi": "561",
+      "nevazeci_listici": "10",
+      "lista_1": "5",
+      "lista_2": "21",
+      "lista_3": "535"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Врачар",
+    "mc": "70114",
+    "no": "43",
+    "name": "ОШ \"СИНИША НИКОЛАЈЕВИЋ\""
+   },
+   {
+    "id": "70114/57:changed",
+    "code": "changed",
+    "station": "70114/57",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1028",
+      "glasali_biraci": "471",
+      "listici_u_kutiji": "471",
+      "vazeci_glasovi": "465",
+      "nevazeci_listici": "6",
+      "lista_1": "16",
+      "lista_2": "23",
+      "lista_3": "426"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Врачар",
+    "mc": "70114",
+    "no": "57",
+    "name": "ПЛАНИНАРСКИ СПОРТСКИ КЛУБ ПОБЕДА"
+   },
+   {
+    "id": "70114/9:changed",
+    "code": "changed",
+    "station": "70114/9",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "697",
+      "glasali_biraci": "326",
+      "listici_u_kutiji": "326",
+      "vazeci_glasovi": "319",
+      "nevazeci_listici": "7",
+      "lista_2": "17",
+      "lista_3": "302"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Врачар",
+    "mc": "70114",
+    "no": "9",
+    "name": "ПОСЛОВНИ ПРОСТОР \"ХЕМОФАРМ\" А.Д."
+   },
+   {
+    "id": "70122/10:changed",
+    "code": "changed",
+    "station": "70122/10",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1579",
+      "glasali_biraci": "511",
+      "listici_u_kutiji": "511",
+      "vazeci_glasovi": "507",
+      "nevazeci_listici": "4",
+      "lista_1": "13",
+      "lista_2": "12",
+      "lista_3": "482"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Гроцка",
+    "mc": "70122",
+    "no": "10",
+    "name": "ОШ \"СВЕТИ САВА\" (ЦЕНТАР)"
+   },
+   {
+    "id": "70149/42:changed",
+    "code": "changed",
+    "station": "70149/42",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1723",
+      "glasali_biraci": "686",
+      "listici_u_kutiji": "685",
+      "vazeci_glasovi": "681",
+      "nevazeci_listici": "4",
+      "lista_1": "13",
+      "lista_2": "21",
+      "lista_3": "647"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Звездара",
+    "mc": "70149",
+    "no": "42",
+    "name": "ОШ \"МАРИЈА БУРСАЋ\" - 2"
+   },
+   {
+    "id": "70157/109:changed",
+    "code": "changed",
+    "station": "70157/109",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1308",
+      "glasali_biraci": "228",
+      "listici_u_kutiji": "228",
+      "vazeci_glasovi": "218",
+      "nevazeci_listici": "10",
+      "lista_1": "17",
+      "lista_2": "21",
+      "lista_3": "180"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Земун",
+    "mc": "70157",
+    "no": "109",
+    "name": "ОШ \"БРАНКО РАДИЧЕВИЋ\" - ИСТУРЕНО ОДЕЉЕЊЕ БУСИЈЕ"
+   },
+   {
+    "id": "70157/5:changed",
+    "code": "changed",
+    "station": "70157/5",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1444",
+      "glasali_biraci": "635",
+      "listici_u_kutiji": "635",
+      "vazeci_glasovi": "627",
+      "nevazeci_listici": "8",
+      "lista_1": "17",
+      "lista_2": "23",
+      "lista_3": "587"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Земун",
+    "mc": "70157",
+    "no": "5",
+    "name": "ОШ \"СВЕТОЗАР МИЛЕТИЋ\""
+   },
+   {
+    "id": "70165/41:changed",
+    "code": "changed",
+    "station": "70165/41",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "191",
+      "glasali_biraci": "90",
+      "listici_u_kutiji": "90",
+      "vazeci_glasovi": "89",
+      "nevazeci_listici": "1",
+      "lista_1": "3",
+      "lista_2": "10",
+      "lista_3": "76"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Лазаревац",
+    "mc": "70165",
+    "no": "41",
+    "name": "МЕСНА КАНЦЕЛАРИЈА"
+   },
+   {
+    "id": "71331/16:changed",
+    "code": "changed",
+    "station": "71331/16",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1697",
+      "glasali_biraci": "709",
+      "listici_u_kutiji": "709",
+      "vazeci_glasovi": "696",
+      "nevazeci_listici": "13",
+      "lista_1": "16",
+      "lista_2": "26",
+      "lista_3": "654"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Медијана",
+    "mc": "71331",
+    "no": "16",
+    "name": "ВАТРОГАСНИ ДОМ"
+   },
+   {
+    "id": "70173/1:changed",
+    "code": "changed",
+    "station": "70173/1",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1167",
+      "glasali_biraci": "377",
+      "listici_u_kutiji": "377",
+      "vazeci_glasovi": "368",
+      "nevazeci_listici": "9",
+      "lista_1": "25",
+      "lista_2": "31",
+      "lista_3": "312"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Младеновац",
+    "mc": "70173",
+    "no": "1",
+    "name": "СВЕЧАНА САЛА ГО МЛАДЕНОВАЦ"
+   },
+   {
+    "id": "70173/42:changed",
+    "code": "changed",
+    "station": "70173/42",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "478",
+      "glasali_biraci": "149",
+      "listici_u_kutiji": "149",
+      "vazeci_glasovi": "147",
+      "nevazeci_listici": "2",
+      "lista_1": "8",
+      "lista_2": "28",
+      "lista_3": "111"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Младеновац",
+    "mc": "70173",
+    "no": "42",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70181/40:changed",
+    "code": "changed",
+    "station": "70181/40",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "890",
+      "glasali_biraci": "411",
+      "listici_u_kutiji": "411",
+      "vazeci_glasovi": "408",
+      "nevazeci_listici": "3",
+      "lista_1": "4",
+      "lista_2": "18",
+      "lista_3": "386"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Нови Београд",
+    "mc": "70181",
+    "no": "40",
+    "name": "ОШ \"РАТКО МИТРОВИЋ\""
+   },
+   {
+    "id": "70181/58:changed",
+    "code": "changed",
+    "station": "70181/58",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "981",
+      "glasali_biraci": "445",
+      "listici_u_kutiji": "445",
+      "vazeci_glasovi": "438",
+      "nevazeci_listici": "7",
+      "lista_1": "5",
+      "lista_2": "17",
+      "lista_3": "416"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Нови Београд",
+    "mc": "70181",
+    "no": "58",
+    "name": "ОШ \"КРАЉ АЛЕКСАНДАР I\""
+   },
+   {
+    "id": "70190/19:changed",
+    "code": "changed",
+    "station": "70190/19",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1597",
+      "glasali_biraci": "655",
+      "listici_u_kutiji": "655",
+      "vazeci_glasovi": "641",
+      "nevazeci_listici": "14",
+      "lista_1": "26",
+      "lista_2": "45",
+      "lista_3": "570"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Обреновац",
+    "mc": "70190",
+    "no": "19",
+    "name": "ОШ \"ЈЕФИМИЈА\" У РОЈКОВЦУ"
+   },
+   {
+    "id": "70190/31:changed",
+    "code": "changed",
+    "station": "70190/31",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1515",
+      "glasali_biraci": "217",
+      "listici_u_kutiji": "216",
+      "vazeci_glasovi": "213",
+      "nevazeci_listici": "3",
+      "lista_1": "6",
+      "lista_2": "4",
+      "lista_3": "203"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Обреновац",
+    "mc": "70190",
+    "no": "31",
+    "name": "ТЕХНИЧКА ШКОЛА ОБРЕНОВАЦ"
+   },
+   {
+    "id": "70203/120:changed",
+    "code": "changed",
+    "station": "70203/120",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1347",
+      "glasali_biraci": "404",
+      "listici_u_kutiji": "404",
+      "vazeci_glasovi": "397",
+      "nevazeci_listici": "7",
+      "lista_1": "16",
+      "lista_2": "15",
+      "lista_3": "366"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Палилула (Београд)",
+    "mc": "70203",
+    "no": "120",
+    "name": "ОШ \"РАДЕ ДРАИНАЦ\""
+   },
+   {
+    "id": "70203/7:changed",
+    "code": "changed",
+    "station": "70203/7",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1728",
+      "glasali_biraci": "765",
+      "listici_u_kutiji": "765",
+      "vazeci_glasovi": "753",
+      "nevazeci_listici": "12",
+      "lista_1": "19",
+      "lista_2": "21",
+      "lista_3": "713"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Палилула (Београд)",
+    "mc": "70203",
+    "no": "7",
+    "name": "ОШ \"СТАРИНА НОВАК\""
+   },
+   {
+    "id": "70203/78:changed",
+    "code": "changed",
+    "station": "70203/78",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1833",
+      "glasali_biraci": "516",
+      "listici_u_kutiji": "516",
+      "vazeci_glasovi": "510",
+      "nevazeci_listici": "6",
+      "lista_1": "21",
+      "lista_2": "34",
+      "lista_3": "455"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Палилула (Београд)",
+    "mc": "70203",
+    "no": "78",
+    "name": "ОШ \"РАДЕ ДРАИНАЦ\""
+   },
+   {
+    "id": "71323/12:changed",
+    "code": "changed",
+    "station": "71323/12",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1268",
+      "glasali_biraci": "462",
+      "listici_u_kutiji": "462",
+      "vazeci_glasovi": "453",
+      "nevazeci_listici": "9",
+      "lista_1": "14",
+      "lista_2": "38",
+      "lista_3": "401"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Палилула (Ниш)",
+    "mc": "71323",
+    "no": "12",
+    "name": "ГИМНАЗИЈА \"СВЕТОЗАР МАРКОВИЋ\""
+   },
+   {
+    "id": "71307/7:changed",
+    "code": "changed",
+    "station": "71307/7",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1440",
+      "glasali_biraci": "561",
+      "listici_u_kutiji": "561",
+      "vazeci_glasovi": "558",
+      "nevazeci_listici": "3",
+      "lista_1": "22",
+      "lista_2": "37",
+      "lista_3": "499"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Пантелеј",
+    "mc": "71307",
+    "no": "7",
+    "name": "ОШ \"ЧЕГАР\""
+   },
+   {
+    "id": "70211/30:changed",
+    "code": "changed",
+    "station": "70211/30",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1333",
+      "glasali_biraci": "548",
+      "listici_u_kutiji": "548",
+      "vazeci_glasovi": "537",
+      "nevazeci_listici": "11",
+      "lista_1": "19",
+      "lista_2": "22",
+      "lista_3": "496"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Раковица",
+    "mc": "70211",
+    "no": "30",
+    "name": "ВАТРОГАСНИ ДОМ"
+   },
+   {
+    "id": "70211/67:changed",
+    "code": "changed",
+    "station": "70211/67",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1592",
+      "glasali_biraci": "545",
+      "listici_u_kutiji": "545",
+      "vazeci_glasovi": "536",
+      "nevazeci_listici": "9",
+      "lista_1": "23",
+      "lista_2": "51",
+      "lista_3": "462"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Раковица",
+    "mc": "70211",
+    "no": "67",
+    "name": "\"ШКОЛИЦА\""
+   },
+   {
+    "id": "70238/1:changed",
+    "code": "changed",
+    "station": "70238/1",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "283",
+      "glasali_biraci": "71",
+      "listici_u_kutiji": "71",
+      "vazeci_glasovi": "71",
+      "lista_1": "8",
+      "lista_2": "12",
+      "lista_3": "51"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Сопот",
+    "mc": "70238",
+    "no": "1",
+    "name": "МЕСНА ЗАЈЕДНИЦА"
+   },
+   {
+    "id": "70238/29:changed",
+    "code": "changed",
+    "station": "70238/29",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "671",
+      "glasali_biraci": "244",
+      "listici_u_kutiji": "244",
+      "vazeci_glasovi": "242",
+      "nevazeci_listici": "2",
+      "lista_1": "21",
+      "lista_2": "16",
+      "lista_3": "205"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Сопот",
+    "mc": "70238",
+    "no": "29",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70246/24:changed",
+    "code": "changed",
+    "station": "70246/24",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "941",
+      "glasali_biraci": "422",
+      "listici_u_kutiji": "422",
+      "vazeci_glasovi": "415",
+      "nevazeci_listici": "7",
+      "lista_1": "4",
+      "lista_2": "22",
+      "lista_3": "389"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Стари Град",
+    "mc": "70246",
+    "no": "24",
+    "name": "ОШ \"ДРАГАН КОВАЧЕВИЋ\""
+   },
+   {
+    "id": "71293/23:changed",
+    "code": "changed",
+    "station": "71293/23",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "726",
+      "glasali_biraci": "236",
+      "listici_u_kutiji": "236",
+      "vazeci_glasovi": "235",
+      "nevazeci_listici": "1",
+      "lista_1": "12",
+      "lista_2": "12",
+      "lista_3": "211"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Сурчин",
+    "mc": "71293",
+    "no": "23",
+    "name": "\"АУТОКОМЕРЦ\""
+   },
+   {
+    "id": "71315/28:changed",
+    "code": "changed",
+    "station": "71315/28",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "479",
+      "glasali_biraci": "128",
+      "listici_u_kutiji": "128",
+      "vazeci_glasovi": "124",
+      "nevazeci_listici": "4",
+      "lista_1": "12",
+      "lista_2": "21",
+      "lista_3": "91"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Црвени крст",
+    "mc": "71315",
+    "no": "28",
+    "name": "ОШ \"БРАНИСЛАВ НУШИЋ\""
+   },
+   {
+    "id": "71315/34:changed",
+    "code": "changed",
+    "station": "71315/34",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "284",
+      "glasali_biraci": "68",
+      "listici_u_kutiji": "68",
+      "vazeci_glasovi": "67",
+      "nevazeci_listici": "1",
+      "lista_1": "6",
+      "lista_2": "2",
+      "lista_3": "59"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Црвени крст",
+    "mc": "71315",
+    "no": "34",
+    "name": "ОШ \"БРАНИСЛАВ НУШИЋ\""
+   },
+   {
+    "id": "70254/106:changed",
+    "code": "changed",
+    "station": "70254/106",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1658",
+      "glasali_biraci": "477",
+      "listici_u_kutiji": "477",
+      "vazeci_glasovi": "466",
+      "nevazeci_listici": "11",
+      "lista_1": "21",
+      "lista_2": "40",
+      "lista_3": "405"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Чукарица",
+    "mc": "70254",
+    "no": "106",
+    "name": "ПОШТА - ШАЛТЕР САЛА"
+   },
+   {
+    "id": "70254/107:changed",
+    "code": "changed",
+    "station": "70254/107",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1862",
+      "glasali_biraci": "500",
+      "listici_u_kutiji": "500",
+      "vazeci_glasovi": "493",
+      "nevazeci_listici": "7",
+      "lista_1": "24",
+      "lista_2": "44",
+      "lista_3": "425"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Градска општина Чукарица",
+    "mc": "70254",
+    "no": "107",
+    "name": "ПОШТА - ЕКСПЕДИЦИЈА"
+   },
+   {
+    "id": "70491/31:changed",
+    "code": "changed",
+    "station": "70491/31",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "174",
+      "glasali_biraci": "38",
+      "listici_u_kutiji": "38",
+      "vazeci_glasovi": "37",
+      "nevazeci_listici": "1",
+      "lista_1": "3",
+      "lista_2": "9",
+      "lista_3": "25"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Деспотовац",
+    "mc": "70491",
+    "no": "31",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "70513/37:changed",
+    "code": "changed",
+    "station": "70513/37",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "287",
+      "glasali_biraci": "84",
+      "listici_u_kutiji": "84",
+      "vazeci_glasovi": "84",
+      "lista_1": "6",
+      "lista_2": "5",
+      "lista_3": "73"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Дољевац",
+    "mc": "70513",
+    "no": "37",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70521/4:changed",
+    "code": "changed",
+    "station": "70521/4",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "300",
+      "glasali_biraci": "89",
+      "listici_u_kutiji": "89",
+      "vazeci_glasovi": "86",
+      "nevazeci_listici": "3",
+      "lista_1": "3",
+      "lista_2": "6",
+      "lista_3": "77"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Жабари",
+    "mc": "70521",
+    "no": "4",
+    "name": "ОШ \"ХЕРОЈ РОСА ТРИФУНОВИЋ\""
+   },
+   {
+    "id": "70530/16:changed",
+    "code": "changed",
+    "station": "70530/16",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "501",
+      "glasali_biraci": "125",
+      "listici_u_kutiji": "125",
+      "vazeci_glasovi": "124",
+      "nevazeci_listici": "1",
+      "lista_1": "13",
+      "lista_2": "29",
+      "lista_3": "82"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Жагубица",
+    "mc": "70530",
+    "no": "16",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "70564/41:changed",
+    "code": "changed",
+    "station": "70564/41",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "670",
+      "glasali_biraci": "137",
+      "listici_u_kutiji": "137",
+      "vazeci_glasovi": "132",
+      "nevazeci_listici": "5",
+      "lista_1": "9",
+      "lista_2": "28",
+      "lista_3": "95"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Ивањица",
+    "mc": "70564",
+    "no": "41",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70564/46:changed",
+    "code": "changed",
+    "station": "70564/46",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "651",
+      "glasali_biraci": "207",
+      "listici_u_kutiji": "207",
+      "vazeci_glasovi": "201",
+      "nevazeci_listici": "6",
+      "lista_1": "15",
+      "lista_2": "9",
+      "lista_3": "177"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Ивањица",
+    "mc": "70564",
+    "no": "46",
+    "name": "ОШ \"СРЕТЕН ЛАЗАРЕВИЋ\""
+   },
+   {
+    "id": "80179/15:changed",
+    "code": "changed",
+    "station": "80179/15",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1636",
+      "glasali_biraci": "521",
+      "listici_u_kutiji": "521",
+      "vazeci_glasovi": "506",
+      "nevazeci_listici": "15",
+      "lista_1": "20",
+      "lista_2": "37",
+      "lista_3": "449"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Инђија",
+    "mc": "80179",
+    "no": "15",
+    "name": "ТЕХНИЧКА ШКОЛА \"МИХАЈЛО ПУПИН\""
+   },
+   {
+    "id": "80179/31:changed",
+    "code": "changed",
+    "station": "80179/31",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1157",
+      "glasali_biraci": "317",
+      "listici_u_kutiji": "317",
+      "vazeci_glasovi": "310",
+      "nevazeci_listici": "7",
+      "lista_1": "16",
+      "lista_2": "26",
+      "lista_3": "268"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Инђија",
+    "mc": "80179",
+    "no": "31",
+    "name": "ОШ \"СЛОБОДАН БАЈИЋ - ПАЈА\""
+   },
+   {
+    "id": "80195/22:changed",
+    "code": "changed",
+    "station": "80195/22",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "957",
+      "glasali_biraci": "149",
+      "listici_u_kutiji": "149",
+      "vazeci_glasovi": "136",
+      "nevazeci_listici": "13",
+      "lista_1": "12",
+      "lista_2": "37",
+      "lista_3": "87"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Кањижа",
+    "mc": "80195",
+    "no": "22",
+    "name": "МЕСНА ЗАЈЕДНИЦА МАРТОНОШ"
+   },
+   {
+    "id": "70599/22:changed",
+    "code": "changed",
+    "station": "70599/22",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "117",
+      "glasali_biraci": "48",
+      "listici_u_kutiji": "48",
+      "vazeci_glasovi": "46",
+      "nevazeci_listici": "2",
+      "lista_1": "4",
+      "lista_2": "11",
+      "lista_3": "31"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Кнић",
+    "mc": "70599",
+    "no": "22",
+    "name": "МЕСНА ЗАЈЕДНИЦА - ДОМ"
+   },
+   {
+    "id": "70599/3:changed",
+    "code": "changed",
+    "station": "70599/3",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "86",
+      "glasali_biraci": "34",
+      "listici_u_kutiji": "34",
+      "vazeci_glasovi": "34",
+      "lista_1": "2",
+      "lista_2": "5",
+      "lista_3": "27"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Кнић",
+    "mc": "70599",
+    "no": "3",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "80217/6:changed",
+    "code": "changed",
+    "station": "80217/6",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1092",
+      "glasali_biraci": "458",
+      "listici_u_kutiji": "458",
+      "vazeci_glasovi": "447",
+      "nevazeci_listici": "11",
+      "lista_1": "17",
+      "lista_2": "29",
+      "lista_3": "401"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Ковачица",
+    "mc": "80217",
+    "no": "6",
+    "name": "ОШ \"МЛАДА ПОКОЉЕЊА\""
+   },
+   {
+    "id": "80225/11:changed",
+    "code": "changed",
+    "station": "80225/11",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1221",
+      "glasali_biraci": "376",
+      "listici_u_kutiji": "376",
+      "vazeci_glasovi": "366",
+      "nevazeci_listici": "10",
+      "lista_1": "21",
+      "lista_2": "34",
+      "lista_3": "311"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Ковин",
+    "mc": "80225",
+    "no": "11",
+    "name": "ЗАБАВИШТЕ - ТРЕПЕЗАРИЈА"
+   },
+   {
+    "id": "90131/2:changed",
+    "code": "changed",
+    "station": "90131/2",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "2122",
+      "glasali_biraci": "65",
+      "listici_u_kutiji": "65",
+      "vazeci_glasovi": "65",
+      "lista_1": "3",
+      "lista_2": "25",
+      "lista_3": "37"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Косово Поље",
+    "mc": "90131",
+    "no": "2",
+    "name": "ОСНОВНА ШКОЛА „ДРИНКА ПАВЛОВИЋ“ – ПОМОЋНА ЗГРАДА"
+   },
+   {
+    "id": "70629/29:changed",
+    "code": "changed",
+    "station": "70629/29",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "568",
+      "glasali_biraci": "345",
+      "listici_u_kutiji": "345",
+      "vazeci_glasovi": "324",
+      "nevazeci_listici": "21",
+      "lista_1": "10",
+      "lista_2": "26",
+      "lista_3": "288"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Косјерић",
+    "mc": "70629",
+    "no": "29",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "70661/30:changed",
+    "code": "changed",
+    "station": "70661/30",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1315",
+      "glasali_biraci": "423",
+      "listici_u_kutiji": "423",
+      "vazeci_glasovi": "403",
+      "nevazeci_listici": "20",
+      "lista_1": "24",
+      "lista_2": "49",
+      "lista_3": "330"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Крупањ",
+    "mc": "70661",
+    "no": "30",
+    "name": "ДОМ ПЕНЗИОНЕРА"
+   },
+   {
+    "id": "80233/5:changed",
+    "code": "changed",
+    "station": "80233/5",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "691",
+      "glasali_biraci": "266",
+      "listici_u_kutiji": "266",
+      "vazeci_glasovi": "254",
+      "nevazeci_listici": "12",
+      "lista_1": "7",
+      "lista_2": "9",
+      "lista_3": "238"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Кула",
+    "mc": "80233",
+    "no": "5",
+    "name": "ОШ \"ИСА БАЈИЋ\""
+   },
+   {
+    "id": "70688/2:changed",
+    "code": "changed",
+    "station": "70688/2",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "454",
+      "glasali_biraci": "123",
+      "listici_u_kutiji": "123",
+      "vazeci_glasovi": "119",
+      "nevazeci_listici": "4",
+      "lista_1": "16",
+      "lista_2": "10",
+      "lista_3": "93"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Куршумлија",
+    "mc": "70688",
+    "no": "2",
+    "name": "ГИМНАЗИЈА \"РАДОШ ЈОВАНОВИЋ СЕЉА\""
+   },
+   {
+    "id": "70696/14:changed",
+    "code": "changed",
+    "station": "70696/14",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "540",
+      "glasali_biraci": "146",
+      "listici_u_kutiji": "145",
+      "vazeci_glasovi": "142",
+      "nevazeci_listici": "3",
+      "lista_1": "17",
+      "lista_2": "28",
+      "lista_3": "97"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Кучево",
+    "mc": "70696",
+    "no": "14",
+    "name": "МЕСНА ЗАЈЕДНИЦА"
+   },
+   {
+    "id": "70700/21:changed",
+    "code": "changed",
+    "station": "70700/21",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "375",
+      "glasali_biraci": "176",
+      "listici_u_kutiji": "176",
+      "vazeci_glasovi": "168",
+      "nevazeci_listici": "8",
+      "lista_1": "2",
+      "lista_2": "21",
+      "lista_3": "145"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Лајковац",
+    "mc": "70700",
+    "no": "21",
+    "name": "КУЋА ЖИВКОВИЋ СЛОБОДАНА"
+   },
+   {
+    "id": "70718/24:changed",
+    "code": "changed",
+    "station": "70718/24",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "658",
+      "glasali_biraci": "187",
+      "listici_u_kutiji": "187",
+      "vazeci_glasovi": "181",
+      "nevazeci_listici": "6",
+      "lista_1": "7",
+      "lista_2": "26",
+      "lista_3": "148"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Лебане",
+    "mc": "70718",
+    "no": "24",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "90158/1:changed",
+    "code": "changed",
+    "station": "90158/1",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1553",
+      "glasali_biraci": "179",
+      "listici_u_kutiji": "179",
+      "vazeci_glasovi": "177",
+      "nevazeci_listici": "2",
+      "lista_1": "1",
+      "lista_2": "12",
+      "lista_3": "164"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Лепосавић",
+    "mc": "90158",
+    "no": "1",
+    "name": "ОСНОВНА ШКОЛА „СУТЈЕСКА“"
+   },
+   {
+    "id": "70742/27:changed",
+    "code": "changed",
+    "station": "70742/27",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "378",
+      "glasali_biraci": "205",
+      "listici_u_kutiji": "205",
+      "vazeci_glasovi": "194",
+      "nevazeci_listici": "11",
+      "lista_1": "14",
+      "lista_2": "37",
+      "lista_3": "143"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Лучани",
+    "mc": "70742",
+    "no": "27",
+    "name": "МЕСНА ЗАЈЕДНИЦА"
+   },
+   {
+    "id": "80241/21:changed",
+    "code": "changed",
+    "station": "80241/21",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "467",
+      "glasali_biraci": "68",
+      "listici_u_kutiji": "68",
+      "vazeci_glasovi": "66",
+      "nevazeci_listici": "2",
+      "lista_1": "9",
+      "lista_2": "14",
+      "lista_3": "43"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Мали Иђош",
+    "mc": "80241",
+    "no": "21",
+    "name": "ОШ \"НИКОЛА ЂУРКОВИЋ\" - ПРОСТОРИЈА 1"
+   },
+   {
+    "id": "70807/14:changed",
+    "code": "changed",
+    "station": "70807/14",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "497",
+      "glasali_biraci": "159",
+      "listici_u_kutiji": "159",
+      "vazeci_glasovi": "148",
+      "nevazeci_listici": "11",
+      "lista_1": "8",
+      "lista_2": "30",
+      "lista_3": "110"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Мало Црниће",
+    "mc": "70807",
+    "no": "14",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "70785/23:changed",
+    "code": "changed",
+    "station": "70785/23",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "457",
+      "glasali_biraci": "150",
+      "listici_u_kutiji": "150",
+      "vazeci_glasovi": "135",
+      "nevazeci_listici": "15",
+      "lista_1": "11",
+      "lista_2": "29",
+      "lista_3": "95"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Мајданпек",
+    "mc": "70785",
+    "no": "23",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "70823/15:changed",
+    "code": "changed",
+    "station": "70823/15",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "172",
+      "glasali_biraci": "37",
+      "listici_u_kutiji": "37",
+      "vazeci_glasovi": "37",
+      "lista_2": "10",
+      "lista_3": "27"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Мерошина",
+    "mc": "70823",
+    "no": "15",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70831/19:changed",
+    "code": "changed",
+    "station": "70831/19",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "271",
+      "glasali_biraci": "158",
+      "listici_u_kutiji": "158",
+      "vazeci_glasovi": "154",
+      "nevazeci_listici": "4",
+      "lista_1": "8",
+      "lista_2": "22",
+      "lista_3": "124"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Мионица",
+    "mc": "70831",
+    "no": "19",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70831/27:changed",
+    "code": "changed",
+    "station": "70831/27",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "147",
+      "glasali_biraci": "46",
+      "listici_u_kutiji": "46",
+      "vazeci_glasovi": "40",
+      "nevazeci_listici": "6",
+      "lista_1": "4",
+      "lista_2": "4",
+      "lista_3": "32"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Мионица",
+    "mc": "70831",
+    "no": "27",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70866/34:changed",
+    "code": "changed",
+    "station": "70866/34",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "762",
+      "glasali_biraci": "275",
+      "listici_u_kutiji": "275",
+      "vazeci_glasovi": "270",
+      "nevazeci_listici": "5",
+      "lista_1": "9",
+      "lista_2": "24",
+      "lista_3": "237"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Нова Варош",
+    "mc": "70866",
+    "no": "34",
+    "name": "ЗГРАДА \"ЕЛЕКТРОДИСТРИБУЦИЈЕ\""
+   },
+   {
+    "id": "70866/7:changed",
+    "code": "changed",
+    "station": "70866/7",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "32",
+      "glasali_biraci": "10",
+      "listici_u_kutiji": "10",
+      "vazeci_glasovi": "10",
+      "lista_3": "10"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Нова Варош",
+    "mc": "70866",
+    "no": "7",
+    "name": "ПРОДАВНИЦА"
+   },
+   {
+    "id": "80250/12:changed",
+    "code": "changed",
+    "station": "80250/12",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "421",
+      "glasali_biraci": "191",
+      "listici_u_kutiji": "191",
+      "vazeci_glasovi": "180",
+      "nevazeci_listici": "11",
+      "lista_1": "13",
+      "lista_2": "25",
+      "lista_3": "142"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Нова Црња",
+    "mc": "80250",
+    "no": "12",
+    "name": "ОШ \"4. ОКТОБАР\""
+   },
+   {
+    "id": "80250/23:changed",
+    "code": "changed",
+    "station": "80250/23",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "249",
+      "glasali_biraci": "63",
+      "listici_u_kutiji": "63",
+      "vazeci_glasovi": "59",
+      "nevazeci_listici": "4",
+      "lista_1": "5",
+      "lista_2": "11",
+      "lista_3": "43"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Нова Црња",
+    "mc": "80250",
+    "no": "23",
+    "name": "ОШ \"СТАНКО КРСТИН\""
+   },
+   {
+    "id": "80268/22:changed",
+    "code": "changed",
+    "station": "80268/22",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "546",
+      "glasali_biraci": "126",
+      "listici_u_kutiji": "126",
+      "vazeci_glasovi": "116",
+      "nevazeci_listici": "10",
+      "lista_1": "7",
+      "lista_2": "21",
+      "lista_3": "88"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Нови Бечеј",
+    "mc": "80268",
+    "no": "22",
+    "name": "ОШ \"ДР ЂОРЂЕ ЈОАНОВИЋ\""
+   },
+   {
+    "id": "80276/11:changed",
+    "code": "changed",
+    "station": "80276/11",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "549",
+      "glasali_biraci": "123",
+      "listici_u_kutiji": "123",
+      "vazeci_glasovi": "113",
+      "nevazeci_listici": "10",
+      "lista_1": "9",
+      "lista_2": "10",
+      "lista_3": "94"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Нови Кнежевац",
+    "mc": "80276",
+    "no": "11",
+    "name": "ДВД НОВИ КНЕЖЕВАЦ"
+   },
+   {
+    "id": "80292/25:changed",
+    "code": "changed",
+    "station": "80292/25",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "243",
+      "glasali_biraci": "44",
+      "listici_u_kutiji": "44",
+      "vazeci_glasovi": "43",
+      "nevazeci_listici": "1",
+      "lista_1": "3",
+      "lista_2": "5",
+      "lista_3": "35"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Опово",
+    "mc": "80292",
+    "no": "25",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70882/14:changed",
+    "code": "changed",
+    "station": "70882/14",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "341",
+      "glasali_biraci": "167",
+      "listici_u_kutiji": "167",
+      "vazeci_glasovi": "164",
+      "nevazeci_listici": "3",
+      "lista_1": "6",
+      "lista_2": "18",
+      "lista_3": "140"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Осечина",
+    "mc": "70882",
+    "no": "14",
+    "name": "ОВЦ \"БРАЋА НЕДИЋ\""
+   },
+   {
+    "id": "80306/12:changed",
+    "code": "changed",
+    "station": "80306/12",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "844",
+      "glasali_biraci": "207",
+      "listici_u_kutiji": "207",
+      "vazeci_glasovi": "203",
+      "nevazeci_listici": "4",
+      "lista_1": "14",
+      "lista_2": "22",
+      "lista_3": "167"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Оџаци",
+    "mc": "80306",
+    "no": "12",
+    "name": "ОШ \"КОСТА СТАМЕНКОВИЋ\""
+   },
+   {
+    "id": "70904/28:changed",
+    "code": "changed",
+    "station": "70904/28",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "573",
+      "glasali_biraci": "117",
+      "listici_u_kutiji": "117",
+      "vazeci_glasovi": "115",
+      "nevazeci_listici": "2",
+      "lista_1": "10",
+      "lista_2": "16",
+      "lista_3": "89"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Параћин",
+    "mc": "70904",
+    "no": "28",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "70904/36:changed",
+    "code": "changed",
+    "station": "70904/36",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "415",
+      "glasali_biraci": "134",
+      "listici_u_kutiji": "134",
+      "vazeci_glasovi": "130",
+      "nevazeci_listici": "4",
+      "lista_1": "17",
+      "lista_2": "30",
+      "lista_3": "83"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Параћин",
+    "mc": "70904",
+    "no": "36",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70912/44:changed",
+    "code": "changed",
+    "station": "70912/44",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1055",
+      "glasali_biraci": "215",
+      "listici_u_kutiji": "215",
+      "vazeci_glasovi": "209",
+      "nevazeci_listici": "6",
+      "lista_1": "26",
+      "lista_2": "69",
+      "lista_3": "114"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Петровац на Млави",
+    "mc": "70912",
+    "no": "44",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "80322/10:changed",
+    "code": "changed",
+    "station": "80322/10",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "496",
+      "glasali_biraci": "99",
+      "listici_u_kutiji": "99",
+      "vazeci_glasovi": "96",
+      "nevazeci_listici": "3",
+      "lista_1": "6",
+      "lista_2": "12",
+      "lista_3": "78"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Пећинци",
+    "mc": "80322",
+    "no": "10",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "80322/13:changed",
+    "code": "changed",
+    "station": "80322/13",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "587",
+      "glasali_biraci": "179",
+      "listici_u_kutiji": "179",
+      "vazeci_glasovi": "174",
+      "nevazeci_listici": "5",
+      "lista_1": "13",
+      "lista_2": "14",
+      "lista_3": "147"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Пећинци",
+    "mc": "80322",
+    "no": "13",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "80349/12:changed",
+    "code": "changed",
+    "station": "80349/12",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "120",
+      "glasali_biraci": "49",
+      "listici_u_kutiji": "49",
+      "vazeci_glasovi": "48",
+      "nevazeci_listici": "1",
+      "lista_1": "3",
+      "lista_2": "7",
+      "lista_3": "38"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Пландиште",
+    "mc": "80349",
+    "no": "12",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "70955/32:changed",
+    "code": "changed",
+    "station": "70955/32",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "236",
+      "glasali_biraci": "95",
+      "listici_u_kutiji": "95",
+      "vazeci_glasovi": "92",
+      "nevazeci_listici": "3",
+      "lista_2": "7",
+      "lista_3": "85"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Пожега",
+    "mc": "70955",
+    "no": "32",
+    "name": "МЕСНА ЗАЈЕДНИЦА"
+   },
+   {
+    "id": "70963/4:changed",
+    "code": "changed",
+    "station": "70963/4",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1778",
+      "glasali_biraci": "15",
+      "listici_u_kutiji": "15",
+      "vazeci_glasovi": "14",
+      "nevazeci_listici": "1",
+      "lista_1": "3",
+      "lista_2": "1",
+      "lista_3": "10"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Прешево",
+    "mc": "70963",
+    "no": "4",
+    "name": "ЗГРАДА СКУПШТИНЕ ОПШТИНЕ - КАТАСТАР"
+   },
+   {
+    "id": "70971/16:changed",
+    "code": "changed",
+    "station": "70971/16",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1176",
+      "glasali_biraci": "287",
+      "listici_u_kutiji": "287",
+      "vazeci_glasovi": "280",
+      "nevazeci_listici": "7",
+      "lista_1": "19",
+      "lista_2": "25",
+      "lista_3": "236"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Прибој",
+    "mc": "70971",
+    "no": "16",
+    "name": "ОШ \"ВУК КАРАЏИЋ\""
+   },
+   {
+    "id": "70980/53:changed",
+    "code": "changed",
+    "station": "70980/53",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "760",
+      "glasali_biraci": "257",
+      "listici_u_kutiji": "257",
+      "vazeci_glasovi": "249",
+      "nevazeci_listici": "8",
+      "lista_1": "9",
+      "lista_2": "22",
+      "lista_3": "218"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Пријепоље",
+    "mc": "70980",
+    "no": "53",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "70998/40:changed",
+    "code": "changed",
+    "station": "70998/40",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "456",
+      "glasali_biraci": "87",
+      "listici_u_kutiji": "87",
+      "vazeci_glasovi": "84",
+      "nevazeci_listici": "3",
+      "lista_1": "6",
+      "lista_2": "4",
+      "lista_3": "74"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Прокупље",
+    "mc": "70998",
+    "no": "40",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "71013/2:changed",
+    "code": "changed",
+    "station": "71013/2",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "382",
+      "glasali_biraci": "145",
+      "listici_u_kutiji": "145",
+      "vazeci_glasovi": "133",
+      "nevazeci_listici": "12",
+      "lista_1": "8",
+      "lista_2": "8",
+      "lista_3": "117"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Рача",
+    "mc": "71013",
+    "no": "2",
+    "name": "МЕСНА КАНЦЕЛАРИЈА"
+   },
+   {
+    "id": "71021/30:changed",
+    "code": "changed",
+    "station": "71021/30",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "71",
+      "glasali_biraci": "22",
+      "listici_u_kutiji": "22",
+      "vazeci_glasovi": "22",
+      "lista_2": "6",
+      "lista_3": "16"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Рашка",
+    "mc": "71021",
+    "no": "30",
+    "name": "КУЋА ЦВЕЈОВИЋ БОГДАНА"
+   },
+   {
+    "id": "71030/21:changed",
+    "code": "changed",
+    "station": "71030/21",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "287",
+      "glasali_biraci": "109",
+      "listici_u_kutiji": "109",
+      "vazeci_glasovi": "101",
+      "nevazeci_listici": "8",
+      "lista_1": "1",
+      "lista_2": "20",
+      "lista_3": "80"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Рековац",
+    "mc": "71030",
+    "no": "21",
+    "name": "МЕСНА КАНЦЕЛАРИЈА"
+   },
+   {
+    "id": "71030/29:changed",
+    "code": "changed",
+    "station": "71030/29",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "158",
+      "glasali_biraci": "40",
+      "listici_u_kutiji": "40",
+      "vazeci_glasovi": "39",
+      "nevazeci_listici": "1",
+      "lista_1": "9",
+      "lista_2": "6",
+      "lista_3": "24"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Рековац",
+    "mc": "71030",
+    "no": "29",
+    "name": "ПРИВАТНИ ОБЈЕКАТ МИЈАЈЛОВИЋ ЧАСЛАВА (БИВША ЗАДРУЖНА ПРОДАВНИЦА)"
+   },
+   {
+    "id": "71056/12:changed",
+    "code": "changed",
+    "station": "71056/12",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1065",
+      "glasali_biraci": "269",
+      "listici_u_kutiji": "269",
+      "vazeci_glasovi": "238",
+      "nevazeci_listici": "31",
+      "lista_1": "26",
+      "lista_2": "48",
+      "lista_3": "164"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Свилајнац",
+    "mc": "71056",
+    "no": "12",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "71064/21:changed",
+    "code": "changed",
+    "station": "71064/21",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "245",
+      "glasali_biraci": "87",
+      "listici_u_kutiji": "87",
+      "vazeci_glasovi": "87",
+      "lista_1": "7",
+      "lista_2": "19",
+      "lista_3": "61"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Сврљиг",
+    "mc": "71064",
+    "no": "21",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "80365/5:changed",
+    "code": "changed",
+    "station": "80365/5",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1190",
+      "glasali_biraci": "236",
+      "listici_u_kutiji": "236",
+      "vazeci_glasovi": "229",
+      "nevazeci_listici": "7",
+      "lista_1": "9",
+      "lista_2": "24",
+      "lista_3": "196"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Сента",
+    "mc": "80365",
+    "no": "5",
+    "name": "МЗ \"ЦЕНТАР-ТОПАРТ\""
+   },
+   {
+    "id": "80373/14:changed",
+    "code": "changed",
+    "station": "80373/14",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "910",
+      "glasali_biraci": "437",
+      "listici_u_kutiji": "437",
+      "vazeci_glasovi": "409",
+      "nevazeci_listici": "28",
+      "lista_1": "30",
+      "lista_2": "22",
+      "lista_3": "357"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Сечањ",
+    "mc": "80373",
+    "no": "14",
+    "name": "СШ \"ВУК КАРАЏИЋ\""
+   },
+   {
+    "id": "71102/47:changed",
+    "code": "changed",
+    "station": "71102/47",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "772",
+      "glasali_biraci": "304",
+      "listici_u_kutiji": "304",
+      "vazeci_glasovi": "297",
+      "nevazeci_listici": "7",
+      "lista_1": "9",
+      "lista_2": "21",
+      "lista_3": "267"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Смедеревска Паланка",
+    "mc": "71102",
+    "no": "47",
+    "name": "ОШ \"ОЛГА МИЛОШЕВИЋ\""
+   },
+   {
+    "id": "71129/10:changed",
+    "code": "changed",
+    "station": "71129/10",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "191",
+      "glasali_biraci": "40",
+      "listici_u_kutiji": "40",
+      "vazeci_glasovi": "34",
+      "nevazeci_listici": "6",
+      "lista_1": "4",
+      "lista_2": "5",
+      "lista_3": "25"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Сокобања",
+    "mc": "71129",
+    "no": "10",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "71129/30:changed",
+    "code": "changed",
+    "station": "71129/30",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "227",
+      "glasali_biraci": "40",
+      "listici_u_kutiji": "40",
+      "vazeci_glasovi": "39",
+      "nevazeci_listici": "1",
+      "lista_1": "3",
+      "lista_2": "12",
+      "lista_3": "24"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Сокобања",
+    "mc": "71129",
+    "no": "30",
+    "name": "ОШ \"МИТРОПОЛИТ МИХАИЛО\" - ИЗДВОЈЕНО ОДЕЉЕЊЕ"
+   },
+   {
+    "id": "80390/21:changed",
+    "code": "changed",
+    "station": "80390/21",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "491",
+      "glasali_biraci": "147",
+      "listici_u_kutiji": "147",
+      "vazeci_glasovi": "142",
+      "nevazeci_listici": "5",
+      "lista_1": "4",
+      "lista_2": "22",
+      "lista_3": "116"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Србобран",
+    "mc": "80390",
+    "no": "21",
+    "name": "ВРТИЋ \"ЦРВЕНКАПА\" - \"БЕГЛУК\""
+   },
+   {
+    "id": "80420/37:changed",
+    "code": "changed",
+    "station": "80420/37",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "1587",
+      "glasali_biraci": "390",
+      "listici_u_kutiji": "390",
+      "vazeci_glasovi": "380",
+      "nevazeci_listici": "10",
+      "lista_1": "6",
+      "lista_2": "30",
+      "lista_3": "344"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Стара Пазова",
+    "mc": "80420",
+    "no": "37",
+    "name": "ЕТШ \"ВУК КАРАЏИЋ\""
+   },
+   {
+    "id": "71137/13:changed",
+    "code": "changed",
+    "station": "71137/13",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "408",
+      "glasali_biraci": "170",
+      "listici_u_kutiji": "170",
+      "vazeci_glasovi": "160",
+      "nevazeci_listici": "10",
+      "lista_1": "15",
+      "lista_2": "19",
+      "lista_3": "126"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Сурдулица",
+    "mc": "71137",
+    "no": "13",
+    "name": "ОШ \"ЈОВАН ЈОВАНОВИЋ ЗМАЈ\""
+   },
+   {
+    "id": "71137/2:changed",
+    "code": "changed",
+    "station": "71137/2",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "469",
+      "glasali_biraci": "147",
+      "listici_u_kutiji": "147",
+      "vazeci_glasovi": "140",
+      "nevazeci_listici": "7",
+      "lista_1": "8",
+      "lista_2": "39",
+      "lista_3": "93"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Сурдулица",
+    "mc": "71137",
+    "no": "2",
+    "name": "ОСНОВНИ СУД"
+   },
+   {
+    "id": "71072/11:changed",
+    "code": "changed",
+    "station": "71072/11",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "137",
+      "glasali_biraci": "28",
+      "listici_u_kutiji": "28",
+      "vazeci_glasovi": "28",
+      "lista_1": "3",
+      "lista_2": "9",
+      "lista_3": "16"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Сјеница",
+    "mc": "71072",
+    "no": "11",
+    "name": "АМБУЛАНТА"
+   },
+   {
+    "id": "71072/30:changed",
+    "code": "changed",
+    "station": "71072/30",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "229",
+      "glasali_biraci": "139",
+      "listici_u_kutiji": "139",
+      "vazeci_glasovi": "139",
+      "lista_2": "4",
+      "lista_3": "135"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Сјеница",
+    "mc": "71072",
+    "no": "30",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "80446/4:changed",
+    "code": "changed",
+    "station": "80446/4",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "364",
+      "glasali_biraci": "93",
+      "listici_u_kutiji": "93",
+      "vazeci_glasovi": "87",
+      "nevazeci_listici": "6",
+      "lista_1": "6",
+      "lista_2": "8",
+      "lista_3": "73"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Темерин",
+    "mc": "80446",
+    "no": "4",
+    "name": "КЛУБ ПЕНЗИОНЕРА"
+   },
+   {
+    "id": "71153/29:changed",
+    "code": "changed",
+    "station": "71153/29",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "310",
+      "glasali_biraci": "79",
+      "listici_u_kutiji": "79",
+      "vazeci_glasovi": "75",
+      "nevazeci_listici": "4",
+      "lista_1": "1",
+      "lista_2": "17",
+      "lista_3": "57"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Топола",
+    "mc": "71153",
+    "no": "29",
+    "name": "ОШ \"КАРАЂОРЂЕ\""
+   },
+   {
+    "id": "71170/55:changed",
+    "code": "changed",
+    "station": "71170/55",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "364",
+      "glasali_biraci": "123",
+      "listici_u_kutiji": "123",
+      "vazeci_glasovi": "119",
+      "nevazeci_listici": "4",
+      "lista_1": "4",
+      "lista_2": "11",
+      "lista_3": "104"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Трстеник",
+    "mc": "71170",
+    "no": "55",
+    "name": "ОШ \"ЉУБИВОЈЕ БАЈИЋ\""
+   },
+   {
+    "id": "71188/12:changed",
+    "code": "changed",
+    "station": "71188/12",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "66",
+      "glasali_biraci": "11",
+      "listici_u_kutiji": "11",
+      "vazeci_glasovi": "11",
+      "lista_1": "1",
+      "lista_2": "7",
+      "lista_3": "3"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Тутин",
+    "mc": "71188",
+    "no": "12",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "71188/61:changed",
+    "code": "changed",
+    "station": "71188/61",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "244",
+      "glasali_biraci": "40",
+      "listici_u_kutiji": "40",
+      "vazeci_glasovi": "40",
+      "lista_2": "4",
+      "lista_3": "36"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Тутин",
+    "mc": "71188",
+    "no": "61",
+    "name": "ОСНОВНА ШКОЛА - УЧИОНИЦА БР. 4"
+   },
+   {
+    "id": "71218/2:changed",
+    "code": "changed",
+    "station": "71218/2",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "158",
+      "glasali_biraci": "53",
+      "listici_u_kutiji": "53",
+      "vazeci_glasovi": "50",
+      "nevazeci_listici": "3",
+      "lista_1": "4",
+      "lista_2": "7",
+      "lista_3": "39"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Уб",
+    "mc": "71218",
+    "no": "2",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "71218/34:changed",
+    "code": "changed",
+    "station": "71218/34",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "197",
+      "glasali_biraci": "88",
+      "listici_u_kutiji": "88",
+      "vazeci_glasovi": "78",
+      "nevazeci_listici": "10",
+      "lista_1": "7",
+      "lista_2": "6",
+      "lista_3": "65"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Уб",
+    "mc": "71218",
+    "no": "34",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "71234/4:changed",
+    "code": "changed",
+    "station": "71234/4",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "nevazeci_listici",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "nevazeci_listici": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "115",
+      "glasali_biraci": "46",
+      "listici_u_kutiji": "46",
+      "vazeci_glasovi": "44",
+      "nevazeci_listici": "2",
+      "lista_1": "3",
+      "lista_2": "3",
+      "lista_3": "38"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Чајетина",
+    "mc": "71234",
+    "no": "4",
+    "name": "ОШ \"ДИМИТРИЈЕ ТУЦОВИЋ\""
+   },
+   {
+    "id": "80489/1:changed",
+    "code": "changed",
+    "station": "80489/1",
+    "data": {
+     "fields": [
+      "glasali_biraci",
+      "lista_1",
+      "lista_2",
+      "lista_3",
+      "listici_u_kutiji",
+      "upisani_biraci",
+      "vazeci_glasovi"
+     ],
+     "first": {
+      "upisani_biraci": "0",
+      "glasali_biraci": "0",
+      "listici_u_kutiji": "0",
+      "vazeci_glasovi": "0",
+      "lista_1": "0",
+      "lista_2": "0",
+      "lista_3": "0"
+     },
+     "now": {
+      "upisani_biraci": "155",
+      "glasali_biraci": "35",
+      "listici_u_kutiji": "35",
+      "vazeci_glasovi": "35",
+      "lista_1": "1",
+      "lista_2": "5",
+      "lista_3": "29"
+     },
+     "times": [
+      "2026-12-27T21:08:24+00:00"
+     ]
+    },
+    "m": "Чока",
+    "mc": "80489",
+    "no": "1",
+    "name": "ОМЛАДИНСКИ ДОМ"
+   },
+   {
+    "id": "70351/58:registered_jump",
+    "code": "registered_jump",
+    "station": "70351/58",
+    "data": {
+     "before": 1474,
+     "now": 1814,
+     "growth": 0.23066485753052923,
+     "base": 0.027210884353741527,
+     "round": "42732"
+    },
+    "m": "Бујановац",
+    "mc": "70351",
+    "no": "58",
+    "name": "СШ \"СЕЗАИ СУРОИ\""
+   },
+   {
+    "id": "70360/64:turnout_jump",
+    "code": "turnout_jump",
+    "station": "70360/64",
+    "data": {
+     "before": 0.4087403598971722,
+     "now": 0.2777777777777778,
+     "base": -0.3872429653679653,
+     "round": "42732"
+    },
+    "m": "Град Ваљево",
+    "mc": "70360",
+    "no": "64",
+    "name": "ОШ \"ПРОТА МАТЕЈА НЕНАДОВИЋ\""
+   },
+   {
+    "id": "70360/84:turnout_drop",
+    "code": "turnout_drop",
+    "station": "70360/84",
+    "data": {
+     "before": 0.7733333333333333,
+     "now": 0.1349206349206349,
+     "base": -0.3872429653679653,
+     "round": "42732"
+    },
+    "m": "Град Ваљево",
+    "mc": "70360",
+    "no": "84",
+    "name": "ПРОДАВНИЦА ОЛГЕ РАНИСАВЉЕВИЋ"
+   },
+   {
+    "id": "70653/27:registered_jump",
+    "code": "registered_jump",
+    "station": "70653/27",
+    "data": {
+     "before": 1194,
+     "now": 1453,
+     "growth": 0.21691792294807377,
+     "base": -0.03104212860310418,
+     "round": "42732"
+    },
+    "m": "Град Краљево",
+    "mc": "70653",
+    "no": "27",
+    "name": "ОШ \"СВЕТИ САВА\""
+   },
+   {
+    "id": "70653/90:registered_jump",
+    "code": "registered_jump",
+    "station": "70653/90",
+    "data": {
+     "before": 169,
+     "now": 222,
+     "growth": 0.31360946745562135,
+     "base": -0.03104212860310418,
+     "round": "42732"
+    },
+    "m": "Град Краљево",
+    "mc": "70653",
+    "no": "90",
+    "name": "МЕСНА ЗАЈЕДНИЦА"
+   },
+   {
+    "id": "70670/73:turnout_drop",
+    "code": "turnout_drop",
+    "station": "70670/73",
+    "data": {
+     "before": 0.833984375,
+     "now": 0.17543859649122806,
+     "base": -0.3739422277043114,
+     "round": "42732"
+    },
+    "m": "Град Крушевац",
+    "mc": "70670",
+    "no": "73",
+    "name": "ПОСЛОВНИ ПРОСТОР ЛАТИНКЕ МИЉКОВИЋ"
+   },
+   {
+    "id": "70874/91:registered_jump",
+    "code": "registered_jump",
+    "station": "70874/91",
+    "data": {
+     "before": 1233,
+     "now": 1666,
+     "growth": 0.35117599351176,
+     "base": 0.06308169596690805,
+     "round": "42732"
+    },
+    "m": "Град Нови Пазар",
+    "mc": "70874",
+    "no": "91",
+    "name": "ОШ \"ВУК КАРАЏИЋ\""
+   },
+   {
+    "id": "70157/109:invalid_spike",
+    "code": "invalid_spike",
+    "station": "70157/109",
+    "data": {
+     "invalid": 10,
+     "share": 0.043859649122807015,
+     "median": 0.011627326041674673,
+     "basis": "municipality"
+    },
+    "m": "Градска општина Земун",
+    "mc": "70157",
+    "no": "109",
+    "name": "ОШ \"БРАНКО РАДИЧЕВИЋ\" - ИСТУРЕНО ОДЕЉЕЊЕ БУСИЈЕ"
+   },
+   {
+    "id": "70165/41:registered_jump",
+    "code": "registered_jump",
+    "station": "70165/41",
+    "data": {
+     "before": 170,
+     "now": 191,
+     "growth": 0.12352941176470589,
+     "base": -0.04159999999999997,
+     "round": "42732"
+    },
+    "m": "Градска општина Лазаревац",
+    "mc": "70165",
+    "no": "41",
+    "name": "МЕСНА КАНЦЕЛАРИЈА"
+   },
+   {
+    "id": "70203/7:registered_jump",
+    "code": "registered_jump",
+    "station": "70203/7",
+    "data": {
+     "before": 1395,
+     "now": 1728,
+     "growth": 0.2387096774193549,
+     "base": -0.06912096168294513,
+     "round": "42732"
+    },
+    "m": "Градска општина Палилула (Београд)",
+    "mc": "70203",
+    "no": "7",
+    "name": "ОШ \"СТАРИНА НОВАК\""
+   },
+   {
+    "id": "71307/29:registered_jump",
+    "code": "registered_jump",
+    "station": "71307/29",
+    "data": {
+     "before": 931,
+     "now": 957,
+     "growth": 0.027926960257787403,
+     "base": -0.12479201331114809,
+     "round": "42732"
+    },
+    "m": "Градска општина Пантелеј",
+    "mc": "71307",
+    "no": "29",
+    "name": "ОШ \"КАРАЂОРЂЕ\""
+   },
+   {
+    "id": "71293/23:registered_jump",
+    "code": "registered_jump",
+    "station": "71293/23",
+    "data": {
+     "before": 534,
+     "now": 726,
+     "growth": 0.3595505617977528,
+     "base": -0.015094699081818486,
+     "round": "42732"
+    },
+    "m": "Градска општина Сурчин",
+    "mc": "71293",
+    "no": "23",
+    "name": "\"АУТОКОМЕРЦ\""
+   },
+   {
+    "id": "70530/3:invalid_spike",
+    "code": "invalid_spike",
+    "station": "70530/3",
+    "data": {
+     "invalid": 15,
+     "share": 0.053003533568904596,
+     "median": 0.011764705882352941,
+     "basis": "address"
+    },
+    "m": "Жагубица",
+    "mc": "70530",
+    "no": "3",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "70564/46:registered_jump",
+    "code": "registered_jump",
+    "station": "70564/46",
+    "data": {
+     "before": 539,
+     "now": 651,
+     "growth": 0.20779220779220786,
+     "base": -0.0714285714285714,
+     "round": "42732"
+    },
+    "m": "Ивањица",
+    "mc": "70564",
+    "no": "46",
+    "name": "ОШ \"СРЕТЕН ЛАЗАРЕВИЋ\""
+   },
+   {
+    "id": "80195/22:invalid_spike",
+    "code": "invalid_spike",
+    "station": "80195/22",
+    "data": {
+     "invalid": 13,
+     "share": 0.087248322147651,
+     "basis": "absolute"
+    },
+    "m": "Кањижа",
+    "mc": "80195",
+    "no": "22",
+    "name": "МЕСНА ЗАЈЕДНИЦА МАРТОНОШ"
+   },
+   {
+    "id": "80217/19:turnout_drop",
+    "code": "turnout_drop",
+    "station": "80217/19",
+    "data": {
+     "before": 0.7089810017271158,
+     "now": 0.25066904549509367,
+     "base": -0.19903143578155386,
+     "round": "42732"
+    },
+    "m": "Ковачица",
+    "mc": "80217",
+    "no": "19",
+    "name": "ОШ \"САВА ЖЕБЕЉАН\""
+   },
+   {
+    "id": "90131/2:registered_jump",
+    "code": "registered_jump",
+    "station": "90131/2",
+    "data": {
+     "before": 1788,
+     "now": 2122,
+     "growth": 0.18680089485458606,
+     "base": -0.035753353941457344,
+     "round": "42732"
+    },
+    "m": "Косово Поље",
+    "mc": "90131",
+    "no": "2",
+    "name": "ОСНОВНА ШКОЛА „ДРИНКА ПАВЛОВИЋ“ – ПОМОЋНА ЗГРАДА"
+   },
+   {
+    "id": "70688/2:registered_jump",
+    "code": "registered_jump",
+    "station": "70688/2",
+    "data": {
+     "before": 402,
+     "now": 454,
+     "growth": 0.12935323383084585,
+     "base": -0.05555555555555558,
+     "round": "42732"
+    },
+    "m": "Куршумлија",
+    "mc": "70688",
+    "no": "2",
+    "name": "ГИМНАЗИЈА \"РАДОШ ЈОВАНОВИЋ СЕЉА\""
+   },
+   {
+    "id": "70785/23:invalid_spike",
+    "code": "invalid_spike",
+    "station": "70785/23",
+    "data": {
+     "invalid": 15,
+     "share": 0.1,
+     "basis": "absolute"
+    },
+    "m": "Мајданпек",
+    "mc": "70785",
+    "no": "23",
+    "name": "ДОМ КУЛТУРЕ"
+   },
+   {
+    "id": "80276/11:invalid_spike",
+    "code": "invalid_spike",
+    "station": "80276/11",
+    "data": {
+     "invalid": 10,
+     "share": 0.08130081300813008,
+     "basis": "absolute"
+    },
+    "m": "Нови Кнежевац",
+    "mc": "80276",
+    "no": "11",
+    "name": "ДВД НОВИ КНЕЖЕВАЦ"
+   },
+   {
+    "id": "71013/2:invalid_spike",
+    "code": "invalid_spike",
+    "station": "71013/2",
+    "data": {
+     "invalid": 12,
+     "share": 0.08275862068965517,
+     "basis": "absolute"
+    },
+    "m": "Рача",
+    "mc": "71013",
+    "no": "2",
+    "name": "МЕСНА КАНЦЕЛАРИЈА"
+   },
+   {
+    "id": "71056/12:invalid_spike",
+    "code": "invalid_spike",
+    "station": "71056/12",
+    "data": {
+     "invalid": 31,
+     "share": 0.11524163568773234,
+     "basis": "absolute"
+    },
+    "m": "Свилајнац",
+    "mc": "71056",
+    "no": "12",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "80365/5:registered_jump",
+    "code": "registered_jump",
+    "station": "80365/5",
+    "data": {
+     "before": 869,
+     "now": 1190,
+     "growth": 0.36939010356731883,
+     "base": -0.02656180524677637,
+     "round": "42732"
+    },
+    "m": "Сента",
+    "mc": "80365",
+    "no": "5",
+    "name": "МЗ \"ЦЕНТАР-ТОПАРТ\""
+   },
+   {
+    "id": "71072/11:turnout_drop",
+    "code": "turnout_drop",
+    "station": "71072/11",
+    "data": {
+     "before": 1.0,
+     "now": 0.20437956204379562,
+     "base": -0.23063934189637755,
+     "round": "42732"
+    },
+    "m": "Сјеница",
+    "mc": "71072",
+    "no": "11",
+    "name": "АМБУЛАНТА"
+   },
+   {
+    "id": "71072/30:turnout_jump",
+    "code": "turnout_jump",
+    "station": "71072/30",
+    "data": {
+     "before": 0.44635193133047213,
+     "now": 0.6069868995633187,
+     "base": -0.23063934189637755,
+     "round": "42732"
+    },
+    "m": "Сјеница",
+    "mc": "71072",
+    "no": "30",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "71072/59:registered_jump",
+    "code": "registered_jump",
+    "station": "71072/59",
+    "data": {
+     "before": 528,
+     "now": 613,
+     "growth": 0.1609848484848484,
+     "base": -0.01716738197424894,
+     "round": "42732"
+    },
+    "m": "Сјеница",
+    "mc": "71072",
+    "no": "59",
+    "name": "ОШ \"12 ДЕЦЕМБАР\""
+   },
+   {
+    "id": "71234/4:turnout_drop",
+    "code": "turnout_drop",
+    "station": "71234/4",
+    "data": {
+     "before": 0.9745762711864406,
+     "now": 0.4,
+     "base": -0.2921192309032945,
+     "round": "42732"
+    },
+    "m": "Чајетина",
+    "mc": "71234",
+    "no": "4",
+    "name": "ОШ \"ДИМИТРИЈЕ ТУЦОВИЋ\""
+   }
+  ]
  }
 ]
