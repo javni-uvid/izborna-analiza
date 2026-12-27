@@ -1214,6 +1214,7 @@ class Site:
             if rounds and rounds[0].round.id == "824732":
                 home["tally"] = self.round_view(rounds[0])["rows"]
                 home["voters"] = rounds[0].totals.voted
+                home["facts"] = presidential_facts(rounds[0])
         cards = self.highlights_of(rids[-1]) if rids else {}
 
         def pages_in(loc: str) -> None:
@@ -1587,6 +1588,19 @@ class Site:
             self.write(loc, base + f"m/{code}.html", "municipality.html", canonical=False, city=self.city_link(code),
                        **self.municipality_context(a, loc, m, base + f"m/{code}.html"),
                        **self.history_context(loc, code, rid))
+
+
+def presidential_facts(a: Analysis) -> dict:
+    """Reporting stations only. A tie or no valid votes gives nobody a lead."""
+    leads = [0] * len(a.round.contestants)
+    for s in a.round.stations:
+        if not s.counted:
+            continue
+        votes = [v or 0 for v in s.votes]
+        top = max(votes, default=0)
+        if top and votes.count(top) == 1:
+            leads[votes.index(top)] += 1
+    return {"totals": a.totals, "leads": leads, "other": a.totals.counted - sum(leads)}
 
 
 def _write_pages(site: Site, job, send) -> None:

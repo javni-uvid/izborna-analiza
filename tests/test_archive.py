@@ -164,4 +164,48 @@ def test_presidential_tally(tmp_path):
                    home=dict(tally=site.round_view(report)["rows"], voters=301),
                    latest=dict(counted=1, total=2, counting=True, rik_time=report.round.rik_time))
         text = (site.out / ("cyr" if loc == "cyr" else "") / "test.html").read_text(encoding="utf-8")
-        assert "66,67%" in text and "22:05" in text and text.count('class="pres-row"') == 2
+        assert "1 / 2" in text and "66,67%" in text and "22:05" in text and text.count('class="pres-row"') == 2
+
+
+def test_delayed_csv_is_retried_with_same_summary(tmp_path):
+    from izbori.cli import fetch_round
+    from izbori.rik import Summary
+
+    class Client:
+        calls = 0
+
+        def summary(self, typ, rid):
+            return Summary(typ, rid, 2, 3, "27.12.2026 22:05:00", True)
+
+        def export(self, rid):
+            self.calls += 1
+            waiting = station("3", 0, 0, 0, 0, 0, minutes="")
+            waiting["vreme_unosa_rezultata"] = "-"
+            second = dict(waiting, bm_broj="2") if self.calls == 1 else station("2")
+            return make_csv([station("1"), second, waiting]), None
+
+    a = new_archive(tmp_path)
+    client = Client()
+    downloads = {}
+
+    def fetch():
+        return fetch_round(client, a, "1", {"type": 1}, tmp_path / "notes", False, last_download=downloads)
+
+    assert fetch()[0]
+    assert a.state("1")["signature"] == [1, 3] and a.load("1").rik_time is None
+    assert fetch()[0]
+    assert a.state("1")["signature"] == [2, 3]
+    assert not fetch()[0] and client.calls == 2
+
+
+def test_reporting_station_leads(tmp_path):
+    from izbori.report import analyze
+    from izbori.site import presidential_facts
+    a = new_archive(tmp_path)
+    rows = [station("1"), station("2", l1=20, l2=275), station("3", l1=147, l2=147, invalid=6),
+            station("4", 300, 0, 0, 0, 0), station("5", 0, 0, 0, 0, 0, minutes="")]
+    rows[-1]["vreme_unosa_rezultata"] = "-"
+    a.add_snapshot("1", make_csv(rows))
+    facts = presidential_facts(analyze(a, "1"))
+    assert facts["leads"] == [1, 1] and facts["other"] == 2
+    assert facts["totals"].counted == 4
