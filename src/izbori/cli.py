@@ -11,6 +11,7 @@ import sys
 import time
 import urllib.parse
 from collections import Counter
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -18,6 +19,7 @@ from izbori import feed, mail, schedule
 from izbori.config import RIK_PUBLIC, SITE_URL
 from izbori.history import Archive, now_iso
 from izbori.i18n import BELGRADE, check_name, parse_time
+from izbori.load import parse
 from izbori.notes import write_template
 from izbori.report import analyze, record_new_flags
 from izbori.rik import Client, RikError, Summary, guess_kind
@@ -210,6 +212,16 @@ def fetch_round(client: Client, archive: Archive, rid: str, info: dict, notes_di
     raw, filename = client.export(rid)
     if last_download is not None:
         last_download[rid] = datetime.now(UTC)
+    # The results chart can advance before RIK regenerates the downloadable table.
+    # Acknowledge the file we actually got so the same chart triggers another download.
+    if summ.total and summ.counted is not None and (summ.counting or state.get("counting")):
+        stations, _ = parse(raw)
+        reported = sum(s.counted for s in stations)
+        if reported < summ.counted:
+            log(f"{rid}: CSV {reported}/{summ.total}, RIK summary {summ.counted}/{summ.total}; checking again")
+            signature = [reported, summ.total]
+            summ = replace(summ, counted=reported, rik_time=None)
+            finished = False
     ensure_meta(archive, rid, info, summ)
     when = now_iso()
     result = archive.add_snapshot(rid, raw, fetched=when, rik_time=summ.rik_time, total=summ.total,

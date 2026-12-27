@@ -750,3 +750,7 @@ Use the detailed results table's ranking and denominator on the home page in bot
 timestamp, reporting progress and partial status. Keep candidate bars on a common 0 to 100 percent scale.
 The presidential percentage uses the same ballots-in-box denominator as RIK (406,854 / 495,749 at 22:05).
 The October output fixtures keep their original end date while the live tally has a separate two-script test.
+
+Give progress a navy panel with a gold bar and keep the three shares equally prominent in the adjacent
+column. Stack the panel above the results on phones, before search and downloads. Label the fetch time
+when the summary is ahead of the CSV.

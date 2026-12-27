@@ -197,3 +197,7 @@ On 27 December the live CSV listed all 8,307 stations even when only 2,645 had r
 A dash for entry time and zeros for all five totals mean pending. Normalize those fields and zero votes to
 empty when reading, preserving the original bytes. Do not treat their first report as a correction.
 Poll every minute during an open count at the maintainer's request, retaining the change gate for downloads.
+
+RIK showed 3,024 reporting at 22:09 while the CSV still had 2,840 at 22:11. During a live count keep
+the file's own count in the download gate and retry when it lags. In that case cite the fetch time,
+since the newer chart time cannot be attributed to the file.

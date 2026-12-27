@@ -8,17 +8,14 @@
 {# The home page as the maintainer designed it (7–8 Nov 2026): the question and the search, three doors (one per
    kind of reader), what stands out in the latest election, and why to trust the site. #}
 <section class="hero home-hero">
-  {% if pres %}
+  {% if pres and home.tally %}
+  {% include "_tally.html" %}
+  {% elif pres %}
   <div class="pres-lead">
       <div>
       <p class="pres-date">{{ t('pres_date') }}{% if nx and nx.day == '2026-12-27' %} {{ countdown() }}{% endif %}</p>
       <h1>{{ t('pres_title') }}</h1>
-      {% if home.presidential_results %}
-      {% if home.tally %}{% include "_tally.html" %}{% endif %}
-      <p><a class="button" href="{{ link('r/824732/index.html') }}">{{ t('pres_results') }}</a></p>
-      {% else %}
       <p class="deck">{{ t('pres_intro') }}</p>
-      {% endif %}
       </div>
     <div>{% include "_presidential.html" %}</div>
   </div>
@@ -36,6 +33,9 @@
     <div class="search-out" data-search-results data-none="{{ t('search_none') }}" aria-live="polite"></div>
   </form>
   <p class="search-try">{{ t('search_try') }} {% for ex in home.examples %}<a href="{{ link(ex.href) }}">{{ name(ex.label) }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  {% if pres and home.tally %}
+  <div class="pres-files">{% include "_presidential.html" %}</div>
+  {% endif %}
 </section>
 
 {% if nx %}

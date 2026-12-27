@@ -27,7 +27,7 @@ A Serbian version of this file (`README.sr.md`) will follow.
 
 ---
 
-The home page shows the presidential tally, reporting stations and RIK timestamp above the search.
+The home page shows the presidential tally, reporting stations and RIK timestamp above the search. If the download trails the summary, the next poll retries it.
 Candidate percentages use the ballots in the boxes at reporting stations, as in the detailed table.
 
 ## Who it's for

@@ -246,6 +246,8 @@ S: dict[str, tuple[str, str]] = {
     "pres_date": ("Недеља, 27. децембар 2026.", "Sunday, 27 December 2026"),
     "pres_deadlines": ("Рокови за изборе", "Election deadlines"),
     "pres_intro": ("Према подацима Републичке изборне комисије, 11. децембра било је уписано 6.448.062 бирача. Резултате по бирачким местима приказаћемо чим их РИК објави.", "RIK recorded 6,448,062 registered voters on 11 December. We will show results by polling station as RIK publishes them."),
+    "pres_reporting": ("Обрађена бирачка места", "Polling stations reporting"),
+    "pres_asof": ("Пресек РИК-а", "RIK update"),
     "pres_partial": ("Делимични резултати", "Partial results"),
     "pres_tally": ("Резултати према РИК-у", "RIK results"),
     "pres_base": ("Изашло на обрађеним местима: {n}. Удео је од свих листића у кутијама.", "Voters at reporting stations: {n}. Shares use all ballots in the boxes."),
