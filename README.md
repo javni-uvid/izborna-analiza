@@ -27,6 +27,9 @@ A Serbian version of this file (`README.sr.md`) will follow.
 
 ---
 
+The home page shows the presidential tally, reporting stations and RIK timestamp above the search.
+Candidate percentages use the ballots in the boxes at reporting stations, as in the detailed table.
+
 ## Who it's for
 
 - **Readers checking a polling station:** open the minutes of the latest archived election directly under its date when available. Other documents remain with the address.
@@ -373,7 +376,7 @@ The archive starts with the three files from 1 November 2026 at 22:19, 23:26 and
 
   Election days come from the archived results and from `data/elections.csv`, where a maintainer enters an election once it is called (`date`, `round` if RIK lists it yet, `kind`, `note`; the home page shows the next one, with its kind and note). Each look downloads a file only when the number of counted stations changed, and re-downloads every recent round once a day to catch silent corrections; rounds more than 30 days past their election day are looked at once a week. The time of the last look is kept in `data/looks.json`, so a run GitHub skipped (its schedule drops many hourly runs) doesn't delay the next look. A run started by hand always asks.
 - **While a count is open.** The same run turns into a watch loop:
-  - it checks RIK every 3 minutes;
+  - it checks RIK every minute;
   - it downloads when progress changes, and at least every 15 minutes in any case;
   - it commits, publishes and emails whenever there is something new;
   - it runs for up to 5¾ hours.

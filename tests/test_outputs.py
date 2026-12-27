@@ -17,6 +17,21 @@ CYRILLIC = re.compile(r"[Ѐ-ӿ]")
 
 
 @pytest.fixture(scope="module")
+def archive():
+    # These golden pages describe the archive through the October parliamentary election.
+    # The live presidential tally is exercised separately in test_archive.
+    from izbori.history import Archive
+    from pathlib import Path
+
+    class OctoberArchive(Archive):
+        def round_ids(self):
+            ids = super().round_ids()
+            return ids[:ids.index("680072") + 1]
+
+    return OctoberArchive(Path(__file__).resolve().parents[1] / "data")
+
+
+@pytest.fixture(scope="module")
 def site(tmp_path_factory, archive):
     """The site built once from the archive, shared by the tests that only read it."""
     return build(archive, tmp_path_factory.mktemp("site") / "site", None, "https://example.org/x/")

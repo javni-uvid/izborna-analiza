@@ -1,0 +1,12 @@
+<section class="pres-tally">
+  <h2>{{ t('pres_partial' if latest.counting else 'pres_tally') }}</h2>
+  <p class="muted">{{ t('counted_of', counted=i(latest.counted), total=i(latest.total)) }} · {{ pct(latest.counted / latest.total, 1) }}</p>
+  <p class="muted">{{ t('rik_time') }}: {{ time(latest.rik_time or latest.fetched) }}</p>
+  {% for r in home.tally %}
+  <div class="pres-row">
+    <strong>{{ name(r.name) }}</strong><span>{{ i(r.votes) }}</span><strong>{{ pct(r.of_voted, 2) }}</strong>
+    <div class="meter" aria-hidden="true"><span style="width: {{ '%.2f'|format(100 * (r.of_voted or 0)) }}%"></span></div>
+  </div>
+  {% endfor %}
+  <p class="small muted">{{ t('pres_base', n=i(home.voters)) }}</p>
+</section>

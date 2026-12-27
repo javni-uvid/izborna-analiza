@@ -1055,3 +1055,15 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
   .listing > label.filter { position: static; box-shadow: none; }  /* at 2x text it would be a third of the screen */
   :root:has(.listing) { scroll-padding-top: 0; }
 }
+
+.pres-tally { margin: 16px 0; font-variant-numeric: tabular-nums; }
+.pres-tally h2 { margin: 0 0 6px; font-size: var(--t-5); }
+.pres-tally p { margin: 4px 0; font-size: var(--t-2); }
+.pres-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px 14px; align-items: baseline; margin: 16px 0; }
+.pres-row .meter { grid-column: 1 / -1; margin: 0; max-width: none; }
+.pres-row strong { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .pres-row { gap: 3px 10px; margin: 12px 0; }
+  .pres-row strong:first-child { grid-column: 1 / -1; }
+  .pres-row span { grid-column: 1 / 3; }
+}

@@ -167,6 +167,9 @@ class Archive:
             key = _key(r)
             has_results = bool((r.get("glasali_biraci") or "").strip())
             old = old_by_key.pop(key, None)
+            if old and old["vreme_unosa_rezultata"] == "-" and not old["glasali_biraci"]:
+                # Older importers marked all placeholder rows seen on the first fetch.
+                seen.pop(key, None)
             if has_results and key not in seen:
                 seen[key] = fetched
                 result.new_stations.append(key)

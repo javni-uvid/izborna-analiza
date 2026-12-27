@@ -14,6 +14,7 @@
       <p class="pres-date">{{ t('pres_date') }}{% if nx and nx.day == '2026-12-27' %} {{ countdown() }}{% endif %}</p>
       <h1>{{ t('pres_title') }}</h1>
       {% if home.presidential_results %}
+      {% if home.tally %}{% include "_tally.html" %}{% endif %}
       <p><a class="button" href="{{ link('r/824732/index.html') }}">{{ t('pres_results') }}</a></p>
       {% else %}
       <p class="deck">{{ t('pres_intro') }}</p>

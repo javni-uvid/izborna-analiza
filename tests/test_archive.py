@@ -135,3 +135,33 @@ def test_election_date_ignores_a_stray_early_upload():
     assert election_date(make_csv(rows)) == "2023-12-17"
     # uploads after midnight still belong to election day
     assert election_date(make_csv([station(str(n), minutes=minutes(18, 1)) for n in range(1, 4)])) == "2023-12-17"
+
+
+def test_pending_zero_rows_are_not_results(tmp_path):
+    a = new_archive(tmp_path)
+    pending = station("1", 0, 0, 0, 0, 0, minutes="")
+    pending["vreme_unosa_rezultata"] = "-"
+    zero = station("2", 100, 0, 0, 0, 0)
+    a.add_snapshot("1", make_csv([pending, zero]))
+    assert [s.counted for s in a.load("1").stations] == [False, True]
+    assert a.snapshots("1")[0]["counted"] == 1
+    assert set(a.first_seen("1")) == {"70000/2"}
+    change = a.add_snapshot("1", make_csv([station("1"), zero]))
+    assert change.new_stations == ["70000/1"] and not change.changes
+
+
+def test_presidential_tally(tmp_path):
+    from izbori.report import analyze
+    from izbori.site import Site
+    a = new_archive(tmp_path)
+    row = station("1", 500, 301, 200, 95, 5)
+    row["listici_u_kutiji"] = 300
+    a.add_snapshot("1", make_csv([row]), rik_time="27.12.2026 22:05:00")
+    report = analyze(a, "1")
+    site = Site(a, tmp_path / "site", None)
+    for loc in ("lat", "cyr"):
+        site.write(loc, "test.html", "_tally.html",
+                   home=dict(tally=site.round_view(report)["rows"], voters=301),
+                   latest=dict(counted=1, total=2, counting=True, rik_time=report.round.rik_time))
+        text = (site.out / ("cyr" if loc == "cyr" else "") / "test.html").read_text(encoding="utf-8")
+        assert "66,67%" in text and "22:05" in text and text.count('class="pres-row"') == 2

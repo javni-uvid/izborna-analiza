@@ -192,3 +192,8 @@ Labels can contain private names, so neither CSV includes them. A different labe
 On 27 December 2026 the results endpoint returned two adjacent objects. Accept the second only after the
 observed empty statistics and empty table, with a named election, positive station total and a nonempty table.
 Keep rejecting ambiguous or truncated pairs. The download flag still gates archiving and publication.
+
+On 27 December the live CSV listed all 8,307 stations even when only 2,645 had reported.
+A dash for entry time and zeros for all five totals mean pending. Normalize those fields and zero votes to
+empty when reading, preserving the original bytes. Do not treat their first report as a correction.
+Poll every minute during an open count at the maintainer's request, retaining the change gate for downloads.

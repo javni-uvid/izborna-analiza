@@ -1,7 +1,7 @@
 # Every hour: check RIK, archive what changed, publish. How often RIK is actually asked follows the election
 # calendar (src/izbori/schedule.py, data/elections.csv): once a day with no election under way, every hour on
-# election night and every 3 hours for two weeks after. While a count is open the same run keeps watching (every 3
-# minutes, up to 5¾ hours) and then starts the next run itself. Only one runs at a time. GitHub skips many
+# election night and every 3 hours for two weeks after. While a count is open the same run keeps watching (every
+# minute, up to 5¾ hours) and then starts the next run itself. Only one runs at a time. GitHub skips many
 # scheduled runs, so election evenings (Sundays) get extra ones; they ask RIK only on an election day.
 name: update
 

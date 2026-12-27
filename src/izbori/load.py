@@ -31,7 +31,14 @@ def read_rows(raw: bytes) -> tuple[list[str], list[dict[str, str]]]:
     missing = [c for c in HEAD + TAIL if c not in columns]
     if missing:
         raise FormatError(f"RIK file is missing columns {missing}; found {columns}")
-    return columns, list(reader)
+    rows = list(reader)
+    # The live export fills unreported stations with zeros. Keep a genuine zero turnout.
+    for row in rows:
+        if row["vreme_unosa_rezultata"].strip() == "-" and all(row[k].strip() == "0" for k in NUMBERS):
+            for k in NUMBERS + contestant_columns(columns):
+                if row[k].strip() == "0":
+                    row[k] = ""
+    return columns, rows
 
 
 def contestant_columns(columns: list[str]) -> list[str]:

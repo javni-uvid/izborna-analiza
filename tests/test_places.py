@@ -132,7 +132,7 @@ def test_real_archive(archive):
         assert all(places.of(rid, s.key).stations[rid].key == s.key for s in stations)
     zemun = next(p for p in places.places if p.id == "70157-14")
     # Zemun's local election of 2024 (from its commission's report) is the fifth, on the same day as Belgrade's
-    assert [zemun.stations[r].number for r in zemun.rounds] == ["14", "14", "14", "10", "10"]
+    assert [zemun.stations[r].number for r in zemun.rounds if r != "824732"] == ["14", "14", "14", "10", "10"]
 
 
 def test_same_before_only_where_known_to_be_the_same_station():

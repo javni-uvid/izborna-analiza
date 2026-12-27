@@ -743,3 +743,10 @@ The narrow header has room for the Cyrillic name at 320 px. Checked both scripts
 Station pages lead search clicks and documents lead measured actions. Repeat the newest election's minutes
 directly under its dated heading with a 44 px tap target. Keep the complete document list and repeat labels.
 When missing, never substitute an older election's minutes.
+
+## 27 December 2026, presidential results first
+
+Use the detailed results table's ranking and denominator on the home page in both scripts, with the RIK
+timestamp, reporting progress and partial status. Keep candidate bars on a common 0 to 100 percent scale.
+The presidential percentage uses the same ballots-in-box denominator as RIK (406,854 / 495,749 at 22:05).
+The October output fixtures keep their original end date while the live tally has a separate two-script test.
