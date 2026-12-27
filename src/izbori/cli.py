@@ -1184,7 +1184,7 @@ def main(argv: list[str] | None = None) -> int:
     lo.set_defaults(fn=cmd_local)
     u = sub.add_parser("update", help="check RIK, archive what changed; with --watch, keep going while counting")
     u.add_argument("--watch", action="store_true")
-    u.add_argument("--every", type=int, default=180, help="seconds between checks while watching")
+    u.add_argument("--every", type=int, default=60, help="seconds between checks while watching")
     u.add_argument("--max-minutes", type=float, default=345)
     u.add_argument("--commit", action="store_true", help="commit archive changes to git")
     u.add_argument("--push", action="store_true")

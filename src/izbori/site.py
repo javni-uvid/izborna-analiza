@@ -1008,7 +1008,10 @@ class Site:
             order.sort(key=lambda i: -a.contest.lists[i].seats)  # most seats first, then most votes
             winners = [i for i in order if a.contest.lists[i].seats]
             seat_slots = {idx: (k + 1 if k < SERIES else 0) for k, idx in enumerate(winners)}
-        top_share = max((totals.share_of_voted(i) or 0) for i in range(len(rnd.contestants))) if rnd.contestants else 0
+        # The presidential table uses ballots in the box, as does the RIK majority calculation.
+        base = (totals.ballots or totals.voted) if isinstance(a.contest, Presidential) else totals.voted
+        shares = [v / base if base else None for v in totals.votes]
+        top_share = max((v or 0 for v in shares), default=0)
         marker = None
         if isinstance(a.contest, Presidential):
             marker = 0.5
@@ -1018,8 +1021,8 @@ class Site:
         for i in order:
             c = rnd.contestants[i]
             row = {"index": i, "number": c.number, "name": c.name, "label": c.label, "votes": totals.votes[i],
-                   "of_voted": totals.share_of_voted(i), "of_valid": totals.share_of_valid(i),
-                   "bar": (totals.share_of_voted(i) or 0) / scale, "slot": seat_slots.get(i)}
+                   "of_voted": shares[i], "of_valid": totals.share_of_valid(i),
+                   "bar": (shares[i] or 0) / scale, "slot": seat_slots.get(i)}
             if isinstance(a.contest, Proportional):
                 lr = a.contest.lists[i]
                 row.update({"seats": lr.seats, "status": "over_threshold" if lr.over else
@@ -1208,6 +1211,9 @@ class Site:
                 self.produced.add(rel)
             home["presidential"] = snapshot
             home["presidential_results"] = "824732" in rids
+            if rounds and rounds[0].round.id == "824732":
+                home["tally"] = self.round_view(rounds[0])["rows"]
+                home["voters"] = rounds[0].totals.voted
         cards = self.highlights_of(rids[-1]) if rids else {}
 
         def pages_in(loc: str) -> None:
