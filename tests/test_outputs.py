@@ -582,6 +582,13 @@ def test_municipality_page_for_coordinators(site, archive):
 
 
 def test_place_across_elections(site):
+    for prefix in ("", "cyr/"):
+        station = (site / prefix / "obrenovac/29/index.html").read_text(encoding="utf-8")
+        head, body = station.split('class="el-body"', 1)
+        minutes = r'class="doc doc-minutes" href="([^"]+)"'
+        assert re.findall(minutes, head)
+        assert re.findall(minutes, head) == re.findall(minutes, body.split('class="across"')[0])
+
     # Zemun's gymnasium was station 10 until 2023 and is 14 since 2024: one place, found by its name
     page = (site / "zemun/14/index.html").read_text(encoding="utf-8")
     rows = re.findall(r'<a href="\.\./\.\./r/(\d+)/m/70157\.html#bm-(\d+)">', page)

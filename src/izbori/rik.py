@@ -87,6 +87,25 @@ def parse_summary(rik_type: int, rid: str, data: dict) -> Summary:
     )
 
 
+def _empty_chart(data) -> bool:
+    if not isinstance(data, dict) or data.get("table_data") != []:
+        return False
+    stats = data.get("stat_sum_numbers")
+    return isinstance(stats, dict) and stats == {
+        "available": 0, "number_of_stations": 0, "table_have_image": 0,
+        "datetime": "-", "election_title": "", "allowed_download": False,
+    }
+
+
+def _results_table(data) -> bool:
+    if not isinstance(data, dict) or not isinstance(data.get("stat_sum_numbers"), dict):
+        return False
+    stats = data["stat_sum_numbers"]
+    rows = data.get("table_data")
+    return (bool(stats.get("election_title")) and (_int(stats.get("number_of_stations")) or 0) > 0
+            and isinstance(rows, list) and bool(rows) and all(isinstance(row, dict) for row in rows))
+
+
 class Client:
     def __init__(self, base: str = RIK_BASE, timeout: float = 90, retries: int = 3, opener=None, sleep=time.sleep):
         self.base = base.rstrip("/")
@@ -125,6 +144,16 @@ class Client:
         try:
             return json.loads(text)
         except json.JSONDecodeError as e:
+            # Before polls closed on 27 Dec 2026 RIK prefixed the summary with an empty chart response.
+            # Never choose between two live counts or accept a partial second object.
+            if path == "/get_results/" and e.msg == "Extra data":
+                first = json.loads(text[:e.pos])
+                try:
+                    second = json.loads(text[e.pos:])
+                except json.JSONDecodeError:
+                    second = None
+                if _empty_chart(first) and _results_table(second):
+                    return second
             raise RikError(f"{path}: not JSON ({text[:120]!r})") from e
 
     def elections(self, rik_type: int) -> dict[str, str]:

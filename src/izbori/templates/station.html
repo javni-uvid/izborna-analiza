@@ -79,6 +79,8 @@
 {% set latest = rows[0] %}
 <section class="el el-latest" id="e-{{ latest.rid }}">
   <div class="sec-head"><h2><a href="{{ link('r/' ~ latest.rid ~ '/m/' ~ latest.s.municipality_code ~ '.html') }}#bm-{{ latest.s.number }}">{{ latest.short }}</a></h2><span class="muted">{{ latest.date }} · {{ t('st_latest_note') }}</span>{% if latest.flags %}<span class="el-flags">{% if latest.flags|length == 1 %}{{ t('st_flags_one') }}{% else %}{{ t('st_flags_n', n=latest.flags|length) }}{% endif %}</span>{% endif %}</div>
+  {% set minutes = latest.docs|selectattr('kind', 'equalto', 'minutes')|list %}
+  {% if minutes %}<div class="station-minutes">{{ mx.doc_links(minutes) }}</div>{% endif %}
   {{ election_block(latest, true) }}
   <p class="tools small"><a href="{{ link('r/' ~ rows[0].rid ~ '/m/' ~ s.municipality_code ~ '.html') }}">{{ t('st_mun_link', mun=name(mname(s.municipality))) }}</a> · <button type="button" class="link-button" data-print hidden>{{ t('print') }}</button></p>
 </section>

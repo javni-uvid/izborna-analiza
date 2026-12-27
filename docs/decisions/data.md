@@ -188,3 +188,7 @@ municipality name to 680072 for the code and compare by municipality and number.
 Of 8,392 October keys, 85 are absent, 635 have a different label after stripping outer whitespace and one
 is ambiguous. The comparison contains only differences and both ambiguous rows. No December-only keys.
 Labels can contain private names, so neither CSV includes them. A different label need not mean a move.
+
+On 27 December 2026 the results endpoint returned two adjacent objects. Accept the second only after the
+observed empty statistics and empty table, with a named election, positive station total and a nonempty table.
+Keep rejecting ambiguous or truncated pairs. The download flag still gates archiving and publication.
