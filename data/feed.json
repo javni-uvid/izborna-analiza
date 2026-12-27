@@ -32621,5 +32621,330 @@
     "name": "ОСНОВНА ШКОЛА „ДРИНКА ПАВЛОВИЋ“ – ФИСКУЛТУРНА САЛА"
    }
   ]
+ },
+ {
+  "t": "2026-12-27T21:39:46+00:00",
+  "round": "824732",
+  "title": "Председнички 2026",
+  "kind": "presidential",
+  "counted": 3999,
+  "total": 8307,
+  "flags": [
+   {
+    "id": "70955/44:signed_over_ballots",
+    "code": "signed_over_ballots",
+    "station": "70955/44",
+    "data": {
+     "voted": 120,
+     "ballots": 55,
+     "diff": 65
+    },
+    "m": "Пожега",
+    "mc": "70955",
+    "no": "44",
+    "name": "ДОМ"
+   },
+   {
+    "id": "70955/44:full_turnout_typo",
+    "code": "full_turnout_typo",
+    "station": "70955/44",
+    "data": {
+     "registered": 120,
+     "voted": 120,
+     "median": 0.4115489068419371
+    },
+    "m": "Пожега",
+    "mc": "70955",
+    "no": "44",
+    "name": "ДОМ"
+   },
+   {
+    "id": "70777/3:registered_jump",
+    "code": "registered_jump",
+    "station": "70777/3",
+    "data": {
+     "before": 877,
+     "now": 985,
+     "growth": 0.12314709236031929,
+     "base": -0.03735632183908044,
+     "round": "42732"
+    },
+    "m": "Љубовија",
+    "mc": "70777",
+    "no": "3",
+    "name": "СШ \"ВУК КАРАЏИЋ\" - ФИСКУЛТУРНА САЛА"
+   },
+   {
+    "id": "80012/20:invalid_spike",
+    "code": "invalid_spike",
+    "station": "80012/20",
+    "data": {
+     "invalid": 15,
+     "share": 0.12396694214876033,
+     "basis": "absolute"
+    },
+    "m": "Ада",
+    "mc": "80012",
+    "no": "20",
+    "name": "ОШ \"ЧЕХ КАРОЉ\""
+   },
+   {
+    "id": "80047/26:invalid_spike",
+    "code": "invalid_spike",
+    "station": "80047/26",
+    "data": {
+     "invalid": 14,
+     "share": 0.06896551724137931,
+     "median": 0.011695906432748537,
+     "basis": "address"
+    },
+    "m": "Апатин",
+    "mc": "80047",
+    "no": "26",
+    "name": "ДЕЧИЈИ ВРТИЋ \"ПЧЕЛИЦА\""
+   },
+   {
+    "id": "70351/24:turnout_drop",
+    "code": "turnout_drop",
+    "station": "70351/24",
+    "data": {
+     "before": 0.725925925925926,
+     "now": 0.2717391304347826,
+     "base": -0.17777777777777778,
+     "round": "42732"
+    },
+    "m": "Бујановац",
+    "mc": "70351",
+    "no": "24",
+    "name": "ОШ \"БРАНКО РАДИЧЕВИЋ\""
+   },
+   {
+    "id": "70378/14:identical_results",
+    "code": "identical_results",
+    "station": "70378/14",
+    "data": {
+     "twins": [
+      "2"
+     ],
+     "votes": 119
+    },
+    "m": "Варварин",
+    "mc": "70378",
+    "no": "14",
+    "name": "ОШ \"ЈОВАН КУРСУЛА\""
+   },
+   {
+    "id": "70378/2:identical_results",
+    "code": "identical_results",
+    "station": "70378/2",
+    "data": {
+     "twins": [
+      "14"
+     ],
+     "votes": 119
+    },
+    "m": "Варварин",
+    "mc": "70378",
+    "no": "2",
+    "name": "ОШ \"СВЕТИ САВА\""
+   },
+   {
+    "id": "70432/77:invalid_spike",
+    "code": "invalid_spike",
+    "station": "70432/77",
+    "data": {
+     "invalid": 10,
+     "share": 0.11494252873563218,
+     "median": 0.029556650246305417,
+     "basis": "municipality"
+    },
+    "m": "Град Врање",
+    "mc": "70432",
+    "no": "77",
+    "name": "ЛОКАЛ СИМОНОВИЋ РАТКЕ"
+   },
+   {
+    "id": "89010/71:registered_jump",
+    "code": "registered_jump",
+    "station": "89010/71",
+    "data": {
+     "before": 1479,
+     "now": 1881,
+     "growth": 0.27180527383367137,
+     "base": -0.045960230716991124,
+     "round": "42732"
+    },
+    "m": "Град Нови Сад",
+    "mc": "89010",
+    "no": "71",
+    "name": "ОШ \"СВЕТИ САВА\""
+   },
+   {
+    "id": "70106/87:registered_jump",
+    "code": "registered_jump",
+    "station": "70106/87",
+    "data": {
+     "before": 1597,
+     "now": 1738,
+     "growth": 0.08829054477144638,
+     "base": -0.0632295719844358,
+     "round": "42732"
+    },
+    "m": "Градска општина Вождовац",
+    "mc": "70106",
+    "no": "87",
+    "name": "ОШ \"ВОЈВОДА СТЕПА\""
+   },
+   {
+    "id": "70254/2:registered_jump",
+    "code": "registered_jump",
+    "station": "70254/2",
+    "data": {
+     "before": 1178,
+     "now": 1532,
+     "growth": 0.30050933786078105,
+     "base": -0.015220857284228118,
+     "round": "42732"
+    },
+    "m": "Градска општина Чукарица",
+    "mc": "70254",
+    "no": "2",
+    "name": "ДВ \"СВЕТИ САВА\""
+   },
+   {
+    "id": "70718/29:registered_jump",
+    "code": "registered_jump",
+    "station": "70718/29",
+    "data": {
+     "before": 526,
+     "now": 663,
+     "growth": 0.2604562737642586,
+     "base": -0.10858739837398373,
+     "round": "42732"
+    },
+    "m": "Лебане",
+    "mc": "70718",
+    "no": "29",
+    "name": "ОСНОВНА ШКОЛА"
+   },
+   {
+    "id": "70831/20:turnout_drop",
+    "code": "turnout_drop",
+    "station": "70831/20",
+    "data": {
+     "before": 0.847926267281106,
+     "now": 0.2932692307692308,
+     "base": -0.2628253438514925,
+     "round": "42732"
+    },
+    "m": "Мионица",
+    "mc": "70831",
+    "no": "20",
+    "name": "ЗАДРУЖНИ ДОМ"
+   },
+   {
+    "id": "80250/20:invalid_spike",
+    "code": "invalid_spike",
+    "station": "80250/20",
+    "data": {
+     "invalid": 9,
+     "share": 0.0891089108910891,
+     "basis": "absolute"
+    },
+    "m": "Нова Црња",
+    "mc": "80250",
+    "no": "20",
+    "name": "ДОБРОВОЉАЧКИ ВАТРОГАСНИ ДОМ"
+   },
+   {
+    "id": "80349/4:invalid_spike",
+    "code": "invalid_spike",
+    "station": "80349/4",
+    "data": {
+     "invalid": 13,
+     "share": 0.08074534161490683,
+     "basis": "absolute"
+    },
+    "m": "Пландиште",
+    "mc": "80349",
+    "no": "4",
+    "name": "ЧИТАОНИЦА"
+   },
+   {
+    "id": "70955/44:turnout_jump",
+    "code": "turnout_jump",
+    "station": "70955/44",
+    "data": {
+     "before": 0.6901408450704225,
+     "now": 1.0,
+     "base": -0.21926596279537452,
+     "round": "42732"
+    },
+    "m": "Пожега",
+    "mc": "70955",
+    "no": "44",
+    "name": "ДОМ"
+   },
+   {
+    "id": "71013/20:registered_jump",
+    "code": "registered_jump",
+    "station": "71013/20",
+    "data": {
+     "before": 333,
+     "now": 454,
+     "growth": 0.3633633633633633,
+     "base": -0.08144229134795172,
+     "round": "42732"
+    },
+    "m": "Рача",
+    "mc": "71013",
+    "no": "20",
+    "name": "ДОМ КУЛТУРЕ (ФОАЈЕ)"
+   },
+   {
+    "id": "80357/35:invalid_spike",
+    "code": "invalid_spike",
+    "station": "80357/35",
+    "data": {
+     "invalid": 17,
+     "share": 0.08717948717948718,
+     "basis": "absolute"
+    },
+    "m": "Рума",
+    "mc": "80357",
+    "no": "35",
+    "name": "ЦЕНТАР МЕСНЕ ЗАЈЕДНИЦЕ"
+   },
+   {
+    "id": "71170/38:turnout_drop",
+    "code": "turnout_drop",
+    "station": "71170/38",
+    "data": {
+     "before": 1.0,
+     "now": 0.308,
+     "base": -0.29562720029646095,
+     "round": "42732"
+    },
+    "m": "Трстеник",
+    "mc": "71170",
+    "no": "38",
+    "name": "ОШ \"СВЕТИ САВА\""
+   },
+   {
+    "id": "71188/20:turnout_jump",
+    "code": "turnout_jump",
+    "station": "71188/20",
+    "data": {
+     "before": 0.32867132867132864,
+     "now": 0.4264705882352941,
+     "base": -0.2150809133047925,
+     "round": "42732"
+    },
+    "m": "Тутин",
+    "mc": "71188",
+    "no": "20",
+    "name": "ОСНОВНА ШКОЛА"
+   }
+  ]
  }
 ]
