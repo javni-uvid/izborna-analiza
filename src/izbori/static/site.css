@@ -1070,11 +1070,11 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
 .pres-summary .meter { background: #486585; }
 .pres-summary .meter span { background: var(--sun); }
 .pres-candidates { padding: 24px 32px; min-width: 0; }
-.pres-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; }
+.pres-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; }
 .pres-row + .pres-row { margin-top: 18px; }
 .pres-row strong:first-child { font-size: var(--t-4); overflow-wrap: anywhere; }
-.pres-share { grid-column: 2; grid-row: 1 / 3; letter-spacing: -.025em; }
-.pres-votes { color: var(--ink-2); font-size: var(--t-2); }
+.pres-share { grid-column: 2; white-space: nowrap; }
+.pres-votes { margin-top: 3px; color: var(--ink-2); font-size: var(--t-2); }
 .pres-row .meter { grid-column: 1 / -1; }
 .pres-candidates .button { width: 100%; justify-content: space-between; }
 .pres-facts { width: 100%; text-align: left; font-variant-numeric: tabular-nums; }
@@ -1099,7 +1099,7 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
   .pres-summary h1 { margin: 6px 0; font-size: var(--t-6); }
   .pres-clock, .pres-progress { font-size: var(--t-2); }
   .pres-progress { padding-top: 14px; }
-  .pres-row + .pres-row { margin-top: 13px; }
+  .pres-row + .pres-row { margin-top: 18px; }
   .pres-row strong:first-child { font-size: var(--t-3); }
   .pres-tally .meter { height: 8px; margin-top: 5px; }
 }

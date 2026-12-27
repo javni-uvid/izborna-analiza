@@ -74,6 +74,7 @@ def test_site(site, archive):
     from izbori.i18n import BELGRADE
 
     home = (out / "index.html").read_text(encoding="utf-8")
+    assert re.search(r'static/site[.]css[?]v=[0-9a-f]{12}"', home)
     ahead = schedule.upcoming(archive.root, datetime.now(BELGRADE).date())
     assert ("data-next" in home) == bool(ahead)
     if ahead and ahead[0]["day"].isoformat() == "2026-12-27":

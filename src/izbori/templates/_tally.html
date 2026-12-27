@@ -4,14 +4,16 @@
     <h1>{{ t('pres_title') }}</h1>
     <p class="pres-clock">{{ t('pres_asof' if latest.rik_time else 'fetched') }} · {{ time(latest.rik_time or latest.fetched) }}</p>
     {% set fraction = latest.counted / latest.total if latest.total else 0 %}
-    <div class="pres-progress"><span>{{ t('pres_reporting') }}<br><b>{{ i(latest.counted) }} / {{ i(latest.total) }}</b></span><strong>{{ pct(fraction, 2) }}</strong></div>
+    <div class="pres-progress"><span>{{ t('pres_reporting') }}<br><b>{{ i(latest.counted) }} / {{ i(latest.total) }}</b></span> <strong>{{ pct(fraction, 2) }}</strong></div>
     <div class="meter" aria-hidden="true"><span style="width: {{ '%.2f'|format(100 * fraction) }}%"></span></div>
   </div>
   <div class="pres-candidates">
     {% for r in home.tally %}
     <div class="pres-row">
-      <strong>{{ name(r.name) }}</strong>
-      <span class="pres-votes">{{ t('votes') }}: {{ i(r.votes) }}</span>
+      <div class="pres-person">
+        <strong>{{ name(r.name) }}</strong>
+        <div class="pres-votes">{{ t('votes') }}: {{ i(r.votes) }}</div>
+      </div>
       <strong class="pres-share">{{ pct(r.of_voted, 2) }}</strong>
       <div class="meter" aria-hidden="true"><span style="width: {{ '%.2f'|format(100 * (r.of_voted or 0)) }}%"></span></div>
     </div>

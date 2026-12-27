@@ -164,6 +164,7 @@ def test_presidential_tally(tmp_path):
                    home=dict(tally=site.round_view(report)["rows"], voters=301),
                    latest=dict(counted=1, total=2, counting=True, rik_time=report.round.rik_time))
         text = (site.out / ("cyr" if loc == "cyr" else "") / "test.html").read_text(encoding="utf-8")
+        assert text.count('<div class="pres-votes">') == 2  # separate even with stale CSS
         assert "1 / 2" in text and "66,67%" in text and "22:05" in text and text.count('class="pres-row"') == 2
 
 

@@ -757,3 +757,7 @@ when the summary is ahead of the CSV.
 
 Replace the home downloads with reporting-station facts. The vote gap and outright station leads answer
 different questions. Ties and stations without votes belong to no candidate. Keep files on Elections.
+
+On election night a returning phone showed the name, count and share joined together. The stylesheet
+can be cached for four hours. Version its URL by CSS content so live data refreshes reuse it and CSS
+changes fetch it again. Put vote counts in their own block even without CSS, leaving space for the share.
