@@ -61,6 +61,7 @@ class Site:
         self.incremental = incremental
         self.state_path = self.out.parent / (self.out.name + ".state.json")
         self.version = code_version()
+        self.css_version = file_digest(HERE / "static" / "site.css")[:12]
         self.previous: dict[str, str] = {}
         self.state: dict[str, str] = {}
         self.produced: set[str] = set()
@@ -109,7 +110,7 @@ class Site:
             "time": lambda v: fmt_time(v, loc), "date": lambda v: fmt_date(v, loc), "name": name,
             "kind_name": lambda k: kind_name(k, loc),
             "check_name": lambda c: check_name(c, loc), "check_rule": lambda c: check_rule(c, loc, RULES),
-            "analytics": config.ANALYTICS_TOKEN,
+            "css_version": self.css_version, "analytics": config.ANALYTICS_TOKEN,
             "counter": config.COUNTER if config.ANALYTICS_TOKEN else "",  # uses counted (site.js)
             # Javni uvid's bar, footer block and theme switch (family.py)
             "family_bar": family.bar, "family_foot": family.foot, "family_theme": family.theme,

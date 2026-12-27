@@ -22,7 +22,7 @@
       <h3>{{ t('pres_leads') }}</h3>
       {% for row in home.tally %}
       {% set n = facts.leads[row.index] %}
-      <div><span>{{ name(row.name) }}</span><b>{{ i(n) }}</b></div>
+      <div><span>{{ name(row.name) }}</span> <b>{{ i(n) }}</b></div>
       {{ bar(n / totals.counted if totals.counted else 0) }}
       {% endfor %}
       <p>{{ t('pres_lead_note', n=i(facts.other)) }}</p>
