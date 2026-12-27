@@ -1077,7 +1077,22 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
 .pres-votes { color: var(--ink-2); font-size: var(--t-2); }
 .pres-row .meter { grid-column: 1 / -1; }
 .pres-candidates .button { width: 100%; justify-content: space-between; }
-.pres-files { width: 100%; max-width: 760px; text-align: left; margin: 16px auto 0; }
+.pres-facts { width: 100%; text-align: left; font-variant-numeric: tabular-nums; }
+.pres-facts h2 { border-top: 2px solid var(--accent); padding-top: 18px; margin-top: 24px; }
+.pres-charts { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 24px; }
+.pres-charts h3 { font-size: var(--t-4); margin: 0 0 12px; }
+.pres-charts strong { font-size: var(--t-h1); line-height: 1.2; }
+.pres-charts p { color: var(--ink-2); font-size: var(--t-2); margin: 8px 0; }
+.pres-charts .meter { max-width: none; height: 10px; }
+.pres-leads div:not(.meter) { display: flex; justify-content: space-between; gap: 10px; }
+.pres-leads .meter { margin: 4px 0 10px; height: 6px; }
+.pres-gap { margin-top: 16px; padding: 12px 16px; background: var(--surface); border-left: 4px solid var(--gold); font-weight: 600; }
+@media (max-width: 800px) {
+  .pres-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .pres-charts strong { font-size: var(--t-6); }
+  .pres-charts h3 { font-size: var(--t-3); }
+  .pres-leads { grid-column: 1 / -1; }
+}
 @media (max-width: 800px) {
   .pres-tally { grid-template-columns: minmax(0, 1fr); }
   .pres-summary, .pres-candidates { padding: 16px; }

@@ -196,3 +196,16 @@ def test_delayed_csv_is_retried_with_same_summary(tmp_path):
     assert fetch()[0]
     assert a.state("1")["signature"] == [2, 3]
     assert not fetch()[0] and client.calls == 2
+
+
+def test_reporting_station_leads(tmp_path):
+    from izbori.report import analyze
+    from izbori.site import presidential_facts
+    a = new_archive(tmp_path)
+    rows = [station("1"), station("2", l1=20, l2=275), station("3", l1=147, l2=147, invalid=6),
+            station("4", 300, 0, 0, 0, 0), station("5", 0, 0, 0, 0, 0, minutes="")]
+    rows[-1]["vreme_unosa_rezultata"] = "-"
+    a.add_snapshot("1", make_csv(rows))
+    facts = presidential_facts(analyze(a, "1"))
+    assert facts["leads"] == [1, 1] and facts["other"] == 2
+    assert facts["totals"].counted == 4

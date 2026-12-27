@@ -754,3 +754,6 @@ The October output fixtures keep their original end date while the live tally ha
 Give progress a navy panel with a gold bar and keep the three shares equally prominent in the adjacent
 column. Stack the panel above the results on phones, before search and downloads. Label the fetch time
 when the summary is ahead of the CSV.
+
+Replace the home downloads with reporting-station facts. The vote gap and outright station leads answer
+different questions. Ties and stations without votes belong to no candidate. Keep files on Elections.

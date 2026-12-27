@@ -17,7 +17,7 @@
       <h1>{{ t('pres_title') }}</h1>
       <p class="deck">{{ t('pres_intro') }}</p>
       </div>
-    <div>{% include "_presidential.html" %}</div>
+
   </div>
   {% else %}
   <h1>{{ t('home_title') }}</h1>
@@ -34,7 +34,7 @@
   </form>
   <p class="search-try">{{ t('search_try') }} {% for ex in home.examples %}<a href="{{ link(ex.href) }}">{{ name(ex.label) }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
   {% if pres and home.tally %}
-  <div class="pres-files">{% include "_presidential.html" %}</div>
+  {% include "_pres_facts.html" %}
   {% endif %}
 </section>
 
