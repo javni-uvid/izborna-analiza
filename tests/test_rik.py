@@ -101,3 +101,23 @@ def test_register_page_and_counts():
     got = documents.counts(client, "680072", 2, types=(29, 12, 9))
     assert got == {"29": 208, "12": 3, "9": 0}
     assert len(opener.calls) == 4  # two requests for a kind with several pages, one otherwise
+
+
+def test_empty_chart_before_presidential_summary():
+    empty = json.dumps({"stat_sum_numbers": {"available": 0, "number_of_stations": 0, "table_have_image": 0,
+                        "datetime": "-", "election_title": "", "allowed_download": False}, "table_data": []})
+    result = json.dumps({"stat_sum_numbers": {"number_of_stations": "8.308", "processed_stations": "0",
+                         "election_title": "Election", "allowed_download": False},
+                         "table_data": [{"count_number": 1, "list_name": "Candidate"}]})
+
+    def client(body):
+        return Client(opener=make_opener({"/": lambda form: FakeResponse(body.encode())}))
+
+    summary = client(empty + result).summary(1, "824732")
+    assert (summary.counted, summary.total, summary.allowed) == (0, 8308, False)
+    assert summary.contestants == [(1, "Candidate")]
+    for body in (result + result, empty + result[:-1], empty + "{}", empty + result + empty, empty + empty):
+        with pytest.raises(RikError):
+            client(body).summary(1, "824732")
+    with pytest.raises(RikError):
+        client(empty + result).elections(1)

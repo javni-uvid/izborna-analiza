@@ -29,6 +29,7 @@ A Serbian version of this file (`README.sr.md`) will follow.
 
 ## Who it's for
 
+- **Readers checking a polling station:** open the minutes of the latest archived election directly under its date when available. Other documents remain with the address.
 - **Journalists:** what stood out, at which station, with the numbers and a link to RIK's own minutes.
 - **Observer groups:** the same checks during the count, plus a private list of stations to watch next time.
 - **Controllers** (members of a polling board's extended composition) **and observers:** a guide to the rules at the polling station, with each article, and every station's documents and history before they go.

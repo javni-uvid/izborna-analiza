@@ -737,3 +737,9 @@ arrive, search is explicitly for past elections. The deadlines keep their own he
 below the search use rules instead of heavy outlines and the four findings share one quiet surface.
 The narrow header has room for the Cyrillic name at 320 px. Checked both scripts and themes at 320, 390,
 430, 768 and 1280 px in Edge with the default and doubled root font size.
+
+## 27 December 2026, minutes at the result
+
+Station pages lead search clicks and documents lead measured actions. Repeat the newest election's minutes
+directly under its dated heading with a 44 px tap target. Keep the complete document list and repeat labels.
+When missing, never substitute an older election's minutes.

@@ -459,6 +459,7 @@ th[aria-sort="ascending"] button.sort::after { content: " ↑"; color: inherit; 
 .sec-head h2 a { text-decoration: none; }
 @media (hover: hover) { .sec-head h2 a:hover { text-decoration: underline; } }
 .el-latest .sec-head { margin-top: 26px; }
+.station-minutes .doc { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .el-flags { color: var(--critical); font-weight: 600; white-space: nowrap; }
 .el-flags.ok { color: var(--ink-2); font-weight: 400; }
 .el-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px 40px; align-items: start; }
