@@ -5,12 +5,8 @@
 {% block main %}
 {% set nx = home.next %}
 {% macro countdown() %}<span class="next-in" data-days-until="{{ nx.day }}" data-in="{{ t('next_in', n='{n}', unit='{unit}') }}" data-one="{{ t('next_day_one') }}" data-many="{{ t('next_day_many') }}" data-today="{{ t('next_today') }}" data-tomorrow="{{ t('next_tomorrow') }}"></span>{% endmacro %}
-{# The home page as the maintainer designed it (7–8 Nov 2026): the question and the search, three doors (one per
-   kind of reader), what stands out in the latest election, and why to trust the site. #}
 <section class="hero home-hero">
-  {% if pres and home.tally %}
-  {% include "_tally.html" %}
-  {% elif pres %}
+  {% if pres and not home.tally %}
   <div class="pres-lead">
       <div>
       <p class="pres-date">{{ t('pres_date') }}{% if nx and nx.day == '2026-12-27' %} {{ countdown() }}{% endif %}</p>
@@ -19,21 +15,21 @@
       </div>
 
   </div>
-  {% else %}
+  {% elif not pres %}
   <h1>{{ t('home_title') }}</h1>
   <p class="deck">{{ t('home_lede') }}</p>
   {% endif %}
   <form class="search" role="search" data-search data-index="{{ link('search.json') }}" data-base="{{ link('') }}" action="{{ link('elections.html') }}" data-bm="{{ t('station_no') }}" data-mun-sub="{{ t('search_mun_sub', n='{n}') }}" data-city-sub="{{ t('search_city_sub', n='{n}') }}" data-part-sub="{{ t('search_part_sub', m='{m}') }}" data-flagged="{{ t('search_flagged', k='{k}', n='{n}') }}" data-clean="{{ t('search_clean', n='{n}') }}" data-former="{{ t('search_former', n='{n}') }}">
-    {# the field's name above it (A2, 30 Nov 2026, the maintainer's pick of the phone analysis) #}
     <label for="pretraga" class="search-label">{{ t('pres_search' if pres and not home.presidential_results else 'home_find') }}</label>
     <div class="search-row">
       <input id="pretraga" type="search" autocomplete="off" placeholder="{{ t('search_placeholder') }}">
-      <button type="submit" class="button">{{ t('search_button') }}</button>
+      <button type="submit" class="button" aria-label="{{ t('search_button') }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>{{ t('search_button') }}</span></button>
     </div>
-    <div class="search-out" data-search-results data-none="{{ t('search_none') }}" aria-live="polite"></div>
+    <div class="search-out" data-search-results data-error="{{ t('search_failed') }}" data-none="{{ t('search_none') }}" aria-live="polite"></div>
   </form>
-  <p class="search-try">{{ t('search_try') }} {% for ex in home.examples %}<a href="{{ link(ex.href) }}">{{ name(ex.label) }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  <ul class="door-recent" data-recent="places" data-heading="{{ t('door1_recent') }}" hidden></ul>
   {% if pres and home.tally %}
+  {% include "_tally.html" %}
   {% include "_pres_facts.html" %}
   {% endif %}
 </section>
@@ -62,54 +58,54 @@
 
 <section class="doors" aria-label="{{ t('doors_label') }}">
   <article class="door door-first">
-    <p class="kicker">{{ t('door1_kicker') }}</p>
-    <h2>{{ t('door1_title') }}</h2>
-    <p class="door-story">{{ t('door1_story') }}</p>
-    <p class="door-note">{{ t('door1_note', n=i(home.stations)) }}</p>
-    <ul class="door-recent" data-recent="places" data-heading="{{ t('door1_recent') }}" hidden></ul>
-    <p class="door-cta">{{ t('door1_cta_pre') }} <a href="{{ link('explore.html') }}#v=table&r={{ latest.id }}&lv=m&x=turnout">{{ t('door1_cta_high') }}</a> {{ t('door1_cta_mid') }} <a href="{{ link('explore.html') }}#v=table&r={{ latest.id }}&lv=m&x=turnout&o=a">{{ t('door1_cta_low') }}</a>{{ t('door1_cta_post') }}</p>
-  </article>
-
-  <article class="door">
-    <p class="kicker">{{ t('door2_kicker') }}</p>
-    <h2>{{ t('door2_title') }}</h2>
-    <p class="door-story">{{ t('door2_story') }}</p>
-    <form class="door-pick" data-pick-municipality action="{{ link('municipalities.html') }}">
-      <label for="opstina">{{ t('municipality') }}</label>
-      <div class="pick-row">
-        <select id="opstina" name="m" data-base="{{ link('') }}">
-          <option value="">{{ t('door2_pick') }}</option>
-          {% for m in home.municipalities %}<option value="{{ m.href }}">{{ name(m.name) }}</option>{% endfor %}
-        </select>
-        <button type="submit" class="button secondary">{{ t('door2_go') }}</button>
+    <details class="fold">
+      <summary>{{ t('home_examples') }}</summary>
+      <div class="door-body">
+        <p class="search-try">{{ t('search_try') }} {% for ex in home.examples %}<a href="{{ link(ex.href) }}">{{ name(ex.label) }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+        <p class="door-note">{{ t('door1_note', n=i(home.stations)) }}</p>
+        <p class="door-cta">{{ t('door1_cta_pre') }} <a href="{{ link('explore.html') }}#v=table&r={{ latest.id }}&lv=m&x=turnout">{{ t('door1_cta_high') }}</a> {{ t('door1_cta_mid') }} <a href="{{ link('explore.html') }}#v=table&r={{ latest.id }}&lv=m&x=turnout&o=a">{{ t('door1_cta_low') }}</a>{{ t('door1_cta_post') }}</p>
       </div>
-    </form>
-    <ul class="door-list">
-      <li>{{ t('door2_li1') }}</li>
-      <li>{{ t('door2_li2') }}</li>
-      <li>{{ t('door2_li3') }}</li>
-      <li>{{ t('door2_li4') }}</li>
-    </ul>
-    <p class="door-recent" data-recent="municipality" data-heading="{{ t('door2_recent') }}" hidden></p>
-    <p class="door-cta"><a href="{{ link('municipalities.html') }}">{{ t('door2_cta') }}</a></p>
+    </details>
   </article>
 
   <article class="door">
-    <p class="kicker">{{ t('door3_kicker') }}</p>
-    <h2>{{ t('door3_title') }}</h2>
-    <p class="door-story">{{ t('door3_story') }}</p>
-    <ul class="door-questions">
-      <li><a href="{{ link('explore.html') }}#v=map&r={{ latest.id }}&x=turnout">{{ t('preset_q_turnout_map') }}</a></li>
-      {% if home.ctrl %}<li><a href="{{ link('explore.html') }}#v=density&r={{ latest.id }}&lv=m&x=ctrl&y=share">{{ t('preset_q_ctrl_share') }}</a></li>{% endif %}
-      {% if home.census %}<li><a href="{{ link('explore.html') }}#v=map&r={{ latest.id }}&x=growth">{{ t('preset_q_growth_map') }}</a></li>{% endif %}
-    </ul>
-    <p class="door-cta"><a href="{{ link('explore.html') }}">{{ t('door3_cta_all') }}</a> · <a href="{{ link('about.html') }}#podaci">{{ t('door3_cta_data') }}</a></p>
+    <details class="fold">
+      <summary>{{ t('door2_title') }}</summary>
+      <div class="door-body">
+        <form class="door-pick" data-pick-municipality action="{{ link('municipalities.html') }}">
+          <label for="opstina">{{ t('municipality') }}</label>
+          <div class="pick-row">
+            <select id="opstina" name="m" data-base="{{ link('') }}">
+              <option value="">{{ t('door2_pick') }}</option>
+              {% for m in home.municipalities %}<option value="{{ m.href }}">{{ name(m.name) }}</option>{% endfor %}
+            </select>
+            <button type="submit" class="button secondary">{{ t('door2_go') }}</button>
+          </div>
+        </form>
+        <p class="door-recent" data-recent="municipality" data-heading="{{ t('door2_recent') }}" hidden></p>
+        <p class="door-cta"><a href="{{ link('municipalities.html') }}">{{ t('door2_cta') }}</a></p>
+      </div>
+    </details>
+  </article>
+
+  <article class="door">
+    <details class="fold">
+      <summary>{{ t('door3_title') }}</summary>
+      <div class="door-body">
+        <ul class="door-questions">
+          <li><a href="{{ link('explore.html') }}#v=map&r={{ latest.id }}&x=turnout">{{ t('preset_q_turnout_map') }}</a></li>
+          {% if home.ctrl %}<li><a href="{{ link('explore.html') }}#v=density&r={{ latest.id }}&lv=m&x=ctrl&y=share">{{ t('preset_q_ctrl_share') }}</a></li>{% endif %}
+          {% if home.census %}<li><a href="{{ link('explore.html') }}#v=map&r={{ latest.id }}&x=growth">{{ t('preset_q_growth_map') }}</a></li>{% endif %}
+        </ul>
+        <p class="door-cta"><a href="{{ link('explore.html') }}">{{ t('door3_cta_all') }}</a> · <a href="{{ link('about.html') }}#podaci">{{ t('door3_cta_data') }}</a></p>
+      </div>
+    </details>
   </article>
 </section>
 
 {% if cards and (cards.gap or cards.flagged or cards.repeated or cards.top) %}
-<section class="stands-out" aria-labelledby="stands-out-h">
-  <h2 id="stands-out-h">{{ t('so_heading', title=latest.short) }}</h2>
+<details class="fold stands-out">
+  <summary>{{ t('so_heading', title=latest.short) }}</summary>
   <div class="so-grid">
     {% if cards.gap %}{% set g = cards.gap %}
     <a class="so-card so-ink" href="{{ link('r/' ~ latest.id ~ '/settlements.html') }}">
@@ -160,12 +156,15 @@
     {% endif %}
   </div>
   <p class="so-note">{{ t('so_note') }}</p>
-</section>
+</details>
 {% endif %}
 
+<details class="fold">
+<summary>{{ t('trust_label') }}</summary>
 <section class="trust-strip" aria-label="{{ t('trust_label') }}">
   <div><strong>{{ t('trust1_h') }}</strong><span>{{ t('trust1_b') }}</span></div>
   <div><strong>{{ t('trust2_h') }}</strong><span>{{ t('trust2_b') }}</span></div>
   <div><strong>{{ t('trust3_h') }}</strong><span>{{ t('trust3_b_counted' if analytics else 'trust3_b') }} <button type="button" class="link-button" data-forget hidden>{{ t('forget_all') }}</button></span></div>
 </section>
+</details>
 {% endblock %}

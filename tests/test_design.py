@@ -75,7 +75,7 @@ def test_text_and_controls_have_contrast_in_both_themes():
     assert (light["page"], light["ink"], light["brand"], dark["page"]) == ("#ffffff", "#0f1f33", "#1e3a5f", "#0b1526")
     text = [("ink", "page"), ("ink", "surface"), ("ink-2", "page"), ("ink-2", "surface"), ("link", "page"),
             ("critical", "page"), ("critical", "surface"), ("ink", "warn-track"), ("on-button", "button"),
-            ("on-brand", "brand"), ("brick-accent", "brick"), ("sun", "ink-card"), ("accent", "page")]
+            ("on-brand", "brand"), ("brick-accent", "brick"), ("sun", "ink-card"), ("reporting", "brand"), ("accent", "page")]
     for name, t in (("light", light), ("dark", dark)):
         for fg, bg in text:
             assert _contrast(t[fg], t[bg]) >= 4.5, (name, fg, bg, round(_contrast(t[fg], t[bg]), 2))

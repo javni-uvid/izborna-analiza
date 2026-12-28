@@ -3,7 +3,6 @@
 {% block title %}{{ rtitle }}{% endblock %}
 {% block main %}
 {{ mx.round_nav('index') }}
-<p class="kicker">{{ kind_name(rnd.kind) }}</p>
 <h1>{{ rtitle }}</h1>
 
 <div class="progress">
@@ -15,29 +14,8 @@
 {% if rebuilt %}<p class="callout">{{ t('rebuilt_note') }}</p>{% endif %}
 
 <nav class="toc" aria-label="{{ t('on_this_page') }}">
-  <a href="#check">{{ t('check_heading') }}</a> · <a href="#results">{{ t('results_heading') }}</a>{% if ctrl_known %} · <a href="#controllers">{{ t('ctrl_heading') }}</a>{% endif %} · <a href="#municipalities">{{ t('municipalities_heading') }}</a> · <a href="#stats">{{ t('context_heading') }}</a>
+  <a href="#results">{{ t('results_heading') }}</a> · <a href="#check">{{ t('check_heading') }}</a>{% if ctrl_known %} · <a href="#controllers">{{ t('ctrl_heading') }}</a>{% endif %} · <a href="#municipalities">{{ t('municipalities_heading') }}</a> · <a href="#stats">{{ t('context_heading') }}</a>
 </nav>
-
-<section id="check" class="spotlight">
-  <h2>{{ t('check_heading') }}</h2>
-  {{ mx.check_spotlight(a.by_station|length, totals.stations, counts, link(base + 'check.html')) }}
-  <p class="principle">{{ t('principle') }}</p>
-  <details class="groups-more"><summary>{{ t('groups_explained') }}</summary>
-  <div class="groups">
-  {% for g in groups %}
-    <div class="group g-{{ g }}">
-      <h3><span class="dot" aria-hidden="true"></span>{{ t('group_' ~ g) }}</h3>
-      <p class="muted">{{ t('group_' ~ g ~ '_note') }}</p>
-      <ul class="plain">
-      {% for c in checks if c.group == g %}
-        <li>{% if counts[c.code] %}<a href="{{ link(base + 'check.html') }}#{{ c.code }}">{{ check_name(c.code) }}</a>{% else %}<span class="muted">{{ check_name(c.code) }}</span>{% endif %} <span class="count">{{ i(counts[c.code]) }}</span></li>
-      {% endfor %}
-      </ul>
-    </div>
-  {% endfor %}
-  </div>
-  </details>
-</section>
 
 <section class="tiles" aria-label="{{ t('results_heading') }}">
   <div class="tile"><p class="tile-label">{{ t('registered') }}</p><p class="tile-value">{{ i(totals.registered) }}</p></div>
@@ -119,6 +97,27 @@
   </table>
   </div>
   {% endif %}
+</section>
+
+<section id="check" class="spotlight">
+  <h2>{{ t('check_heading') }}</h2>
+  {{ mx.check_spotlight(a.by_station|length, totals.stations, counts, link(base + 'check.html')) }}
+  <p class="principle">{{ t('principle') }}</p>
+  <details class="groups-more"><summary>{{ t('groups_explained') }}</summary>
+  <div class="groups">
+  {% for g in groups %}
+    <div class="group g-{{ g }}">
+      <h3><span class="dot" aria-hidden="true"></span>{{ t('group_' ~ g) }}</h3>
+      <p class="muted">{{ t('group_' ~ g ~ '_note') }}</p>
+      <ul class="plain">
+      {% for c in checks if c.group == g %}
+        <li>{% if counts[c.code] %}<a href="{{ link(base + 'check.html') }}#{{ c.code }}">{{ check_name(c.code) }}</a>{% else %}<span class="muted">{{ check_name(c.code) }}</span>{% endif %} <span class="count">{{ i(counts[c.code]) }}</span></li>
+      {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+  </div>
+  </details>
 </section>
 
 {% if ctrl_known %}

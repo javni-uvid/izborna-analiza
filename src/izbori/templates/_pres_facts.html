@@ -3,8 +3,8 @@
 {% macro bar(share) %}
 <div class="meter" aria-hidden="true"><span style="width: {{ '%.2f'|format(100 * share) }}%"></span></div>
 {% endmacro %}
-<section class="pres-facts" aria-labelledby="pres-facts-title">
-  <h2 id="pres-facts-title">{{ t('pres_facts') }}</h2>
+<details class="pres-facts fold">
+  <summary>{{ t('pres_facts') }}</summary>
   <div class="pres-charts">
     <div>
       <h3>{{ t('turnout') }}</h3>
@@ -31,4 +31,4 @@
   {% if totals.valid and home.tally|length > 1 %}
   <p class="pres-gap">{{ t('pres_lead_gap', n=i(home.tally[0].votes - home.tally[1].votes)) }}</p>
   {% endif %}
-</section>
+</details>
