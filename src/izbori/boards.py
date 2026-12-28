@@ -596,10 +596,24 @@ def decision_text(pdf: bytes) -> str:
 # 4: that only inside a decision with proper slots; version 3 took a bad text layer's garbage for slots. Also:
 #    a slot whose number OCR garbled ("xx, члан"), "подносиоца" as a proposal's mark, and a second reading
 #    (line by line, or OCR instead of a text layer) when a decision names more members than slots were found.
-PARSER = 4
+PARSER = 5
+
+# Presidential appointment proposals name the candidate in the genitive.
+# Require both words together, and identify the ballot by its actual name.
+GENITIVES = {
+    "BOGOLJUB KARIC": "BOGOLJUBA KARICA",
+    "IVICA DACIC": "IVICE DACICA",
+    "RADOMIR SAICIC": "RADOMIRA SAICICA",
+}
 
 
 def slot_list(slot: Slot, contestants: list[dict]) -> int | None:
+    names = [" ".join(_words(c.get("name", ""))) for c in contestants]
+    if names and all(name in GENITIVES for name in names):
+        words = " " + " ".join(_words(slot.list_text)) + " "
+        matches = [n for n, name in enumerate(names, 1)
+                   if any(f" {form} " in words for form in (name, GENITIVES[name]))]
+        return matches[0] if len(matches) == 1 else None
     return named_most(slot.list_text, contestants, slot.number) if slot.counted else match_list(slot.list_text,
                                                                                                 contestants)
 
@@ -650,32 +664,28 @@ def coverage(store: dict) -> dict[str, dict]:
 
     Appointments and supplements add up. If the station voted again and got new boards, only those count."""
     by_station: dict[str, list[dict]] = {}
-    unread: dict[str, int] = {}
     for d in store.get("docs", {}).values():
-        if not d.get("s") or d.get("k") != "extended" or d.get("slots") is None:
-            continue
-        if d.get("unparsed") or not d["slots"]:
-            unread[d["s"]] = unread.get(d["s"], 0) + 1
-            continue
-        by_station.setdefault(d["s"], []).append(d)
+        if d.get("s") and d.get("k") == "extended":
+            by_station.setdefault(d["s"], []).append(d)
     out = {}
     for key, docs in by_station.items():
         if any(d.get("r") for d in docs):
             docs = [d for d in docs if d.get("r")]
+        read = [d for d in docs if d.get("slots") and not d.get("unparsed") and d.get("station_ok", True)]
+        unread = len(docs) - len(read)
+        unmatched = sum(max(d.get("unmatched", 0), sum(n is None for n, _, _ in d["slots"])) for d in read)
         lists: dict[str, dict] = {}
-        for d in sorted(docs, key=lambda d: d.get("t") or ""):
+        for d in read:
             for number, member, deputy in d["slots"]:
                 if number is None:
                     continue
                 cur = lists.setdefault(str(number), {"member": False, "deputy": False})
                 cur["member"] = cur["member"] or bool(member)
                 cur["deputy"] = cur["deputy"] or bool(deputy)
-        address = next((d["addr"] for d in reversed(docs) if d.get("addr")), "")
-        unmatched = sum(d.get("unmatched", 0) for d in docs)
-        out[key] = {"lists": lists, "address": address, "unmatched": unmatched, "docs": len(docs),
-                    "unread": unread.get(key, 0)}
-    for key, n in unread.items():
-        out.setdefault(key, {"lists": None, "address": "", "unmatched": 0, "docs": 0, "unread": n})
+        address = next((d["addr"] for d in reversed(read) if d.get("addr")), "")
+        # A partial roster cannot support a negative finding for any missing candidate.
+        out[key] = {"lists": None if unmatched or unread else lists, "address": address,
+                    "unmatched": unmatched, "docs": len(read), "unread": unread}
     return out
 
 

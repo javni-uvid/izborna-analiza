@@ -113,19 +113,25 @@
 {% set lr = local_report(rnd.id) %}{% if lr %}<p class="data-note">{{ t('local_source_minutes' if local_from_minutes(rnd.id) else 'local_source') }} <a href="{{ lr }}">{{ t('local_source_link') }}</a></p>{% else %}<p class="data-note">{{ t('rik_time') }}: {{ time(rnd.rik_time) }} · {{ t('fetched') }}: {{ time(rnd.fetched) }}</p>{% endif %}
 {% endmacro %}
 
-{% macro controllers(c, n_lists) %}
+{% macro controllers(c, n_lists, presidential=false) %}
 {% if c is none %}<p class="ctrl small muted">{{ t('ctrl_unknown') }}</p>
 {% elif c.lists is none %}<p class="ctrl small muted">{{ t('ctrl_unreadable') }}</p>
 {% else %}
 {% set members = c.lists.items()|selectattr('1.member')|map(attribute='0')|map('int')|sort|list %}
+{% if presidential %}
+{% set deputies = c.lists.items()|selectattr('1.deputy')|map(attribute='0')|map('int')|sort|list %}
+<p class="ctrl small">{{ t('pres_appointed', members=members|join(', ') or '—', deputies=deputies|join(', ') or '—') }}{% if c.address %} · {{ t('address') }}: {{ name(c.address) }}{% endif %}</p>
+{% else %}
 {% set deputies = c.lists.items()|rejectattr('1.member')|selectattr('1.deputy')|map(attribute='0')|map('int')|sort|list %}
 <p class="ctrl small">{% if members or deputies %}{{ t('ctrl_lists', lists=members|join(', ') or '—') }}{% if deputies %} · {{ t('ctrl_deputy_only', lists=deputies|join(', ')) }}{% endif %}{% else %}{{ t('ctrl_none_named') }}{% endif %}{% if c.address %} · {{ t('address') }}: {{ name(c.address) }}{% endif %}</p>
+{% endif %}
 {% endif %}
 {% endmacro %}
 
 {% macro ctrl_summary(rows, readable, total) %}
-<p class="rule">{{ t('ctrl_note_local' if local_report(rnd.id) else 'ctrl_note') }}</p>
+<p class="rule">{{ t('pres_ctrl_note' if rnd.kind == 'presidential' else 'ctrl_note_local' if local_report(rnd.id) else 'ctrl_note') }}</p>
 <p>{{ t('ctrl_read', n=i(readable), total=i(total)) }}</p>
+{% if readable %}
 <div class="table-wrap">
 <table class="compact">
   <thead><tr><th class="num">{{ t('no') }}</th><th>{{ t('candidate') if rnd.kind == 'presidential' else t('list') }}</th><th class="num">{{ t('ctrl_members') }}</th><th class="num">{{ t('ctrl_deputies') }}</th><th class="num">{{ t('ctrl_total') }}</th><th class="bar-col"><span class="visually-hidden">{{ t('ctrl_total') }}</span></th></tr></thead>
@@ -136,6 +142,7 @@
   </tbody>
 </table>
 </div>
+{% endif %}
 {% endmacro %}
 
 {% macro check_spotlight(n, total, counts, href, rest='check_big_rest', sub=none) %}

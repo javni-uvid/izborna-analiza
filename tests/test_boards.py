@@ -500,3 +500,32 @@ def test_garbled_numbers_and_proposals_still_read(contestants):
     assert lists_of(parse_decision(text), contestants) == {1: (True, True), 2: (True, True), 3: (True, True)}
     # the garbage of a bad text layer has numbers and colons but no "члан": not slots
     assert parse_decision("БИРАЧКО МЕСТО БРОЈ 1\n6. xxxx: yyy\n7. zzzz: www на предлог ...").slots == []
+
+
+def test_presidential_proposals_use_both_names_in_the_genitive():
+    from izbori.boards import Slot
+    names = [{"name": n} for n in ("Богољуб Карић", "Ивица Дачић", "Радомир Саичић")]
+
+    def match(text):
+        return slot_list(Slot(True, False, text, number=1), names)
+
+    assert match("предлагача кандидата Богољуба Карића") == 1
+    assert match("на предлог предлагача кандидата Ивице Дачића") == 2
+    assert match("Radomira Saičića") == 3
+    assert match("Ивица Дачић") == 2
+    assert match("Дачића") is None
+    assert match("Ivice Dačića i Bogoljuba Karića") is None
+
+
+def test_incomplete_appointments_cannot_establish_absence():
+    from izbori.coordinator import controller_of
+    from izbori.site import missing_controllers
+    first = dict(s="1/1", k="extended", slots=[[2, True, False]])
+    for partial in (dict(slots=[[None, True, False]]), dict(slots=[]), dict(slots=None),
+                    dict(station_ok=False), dict(r=True, slots=[])):
+        c = coverage({"docs": {"a": first, "b": {**first, **partial}}})["1/1"]
+        assert c["lists"] is None
+        assert missing_controllers(c, 3) is None
+        assert controller_of(c, 1) is None
+    repeated = coverage({"docs": {"a": dict(first, slots=[]), "b": dict(first, r=True)}})["1/1"]
+    assert controller_of(repeated, 2) == "member"
