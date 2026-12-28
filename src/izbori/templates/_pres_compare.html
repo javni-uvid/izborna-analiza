@@ -1,0 +1,29 @@
+{% set old = rows|selectattr('rid', 'equalto', '42732')|first|default(none) %}
+{% set new = rows|selectattr('rid', 'equalto', '824732')|first|default(none) %}
+{% if old or new %}
+<details class="pc">
+  <summary>{{ t('pres_compare') }} <span>2022 / 2026</span></summary>
+  {% if old and new %}<p class="small muted">{{ t('pres_link') }}</p>{% endif %}
+  <table>
+    <thead><tr><th scope="col">{{ t('station_no') }}</th>
+    {% for e in (old, new) %}<th scope="col">{{ 2022 if loop.first else 2026 }}<br>{% if e %}<a href="#e-{{ e.rid }}">{{ t('station_no') }} {{ e.s.number }}</a>{% else %}{{ t('pres_missing') }}{% endif %}</th>{% endfor %}
+    </tr></thead>
+    {% for key in ('registered', 'voted', 'turnout', 'invalid', 'flags', 'doc_minutes') %}
+    <tr><th scope="row">{{ t(key) }}</th>
+    {% for e in (old, new) %}
+    <td>{% if not e %}—
+    {% elif key == 'registered' %}{{ i(e.s.registered) }}
+    {% elif key == 'doc_minutes' %}
+      {% set docs = e.docs|selectattr('kind', 'equalto', 'minutes')|list %}
+      {{ mx.doc_links(docs) if docs else t('no_minutes_link') }}
+    {% elif not e.s.counted %}{{ t('not_counted') if key == 'voted' else '—' }}
+    {% elif key == 'voted' %}<strong>{{ i(e.s.voted) }}</strong>
+    {% elif key == 'turnout' %}<strong>{{ pct(e.s.turnout, 1) }}</strong>
+    {% elif key == 'invalid' %}{{ i(e.s.invalid) }} <small>({{ pct(e.s.invalid_share, 1) }})</small>
+    {% elif e.flags %}<a href="#e-{{ e.rid }}">{{ e.flags|length }}</a>
+    {% else %}0{% endif %}</td>
+    {% endfor %}</tr>
+    {% endfor %}
+  </table>
+</details>
+{% endif %}

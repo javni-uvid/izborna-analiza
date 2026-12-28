@@ -761,3 +761,14 @@ different questions. Ties and stations without votes belong to no candidate. Kee
 On election night a returning phone showed the name, count and share joined together. The stylesheet
 can be cached for four hours. Version its URL by CSS content so live data refreshes reuse it and CSS
 changes fetch it again. Put vote counts in their own block even without CSS, leaving space for the share.
+
+## 28 December 2026 · Presidential elections at a polling place
+
+Readers open many individual station histories and minutes. Put the two presidential elections in one
+expandable table above the newest result, keeping its direct minutes shortcut. The 2022 records are linked
+by number. Show each original number and warn about boundary changes. Do not calculate changes from a
+number-only match. Missing matches, pending counts and missing document links are separate states.
+
+The visits report groups paths before applying the publication threshold so that rarely opened stations
+count towards their category. Keep the top pages list separate. Use half-open UTC intervals to split capped
+queries without double counting, and warn when the grouped sum differs from the host sum or a cap remains.

@@ -41,6 +41,7 @@ def kind(path: str) -> str:
     path = path.lstrip("/")
     if path.startswith("cyr/"):
         script, path = "cyr", path[4:]
+    path = path.removesuffix("/index.html")
     if path in ("", "index.html"):
         what = "home"
     elif path in PAGES:

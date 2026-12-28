@@ -1103,3 +1103,16 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
   .pres-row strong:first-child { font-size: var(--t-3); }
   .pres-tally .meter { height: 8px; margin-top: 5px; }
 }
+
+/* Station history, two presidential elections. */
+.pc { margin: 12px 0; border: 1px solid var(--border); background: var(--surface); }
+.pc summary { padding: 12px; min-height: 44px; color: var(--accent); font-weight: 600; cursor: pointer; }
+.pc summary span { white-space: nowrap; }
+.pc p { margin: 0 12px 10px; }
+.pc table { table-layout: fixed; font-variant-numeric: tabular-nums; }
+.pc th, .pc td { padding: 8px 4px; vertical-align: middle; text-align: center; overflow-wrap: anywhere; }
+.pc th { white-space: normal; text-transform: none; letter-spacing: normal; font-size: inherit; }
+.pc th:first-child { width: 38%; text-align: left; padding-left: 10px; }
+.pc a { display: inline-block; padding: 10px 0; min-width: 40px; }
+.pc .doc { margin: 0; white-space: normal; }
+.pc small { display: inline-block; color: var(--ink-2); }
