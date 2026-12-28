@@ -11,6 +11,8 @@ import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+from vitals import kind
+
 API = "https://api.cloudflare.com/client/v4/graphql"
 HOSTS = ["izbornipodaci.rs", "www.izbornipodaci.rs"]
 LEAST = 3
@@ -33,7 +35,7 @@ def groups(dimension: str, variables: dict, limit: int = 40, order: str = "count
     query = """query($acc: String!, $since: Time!, $until: Time!, $hosts: [String!]) { viewer {
       accounts(filter: {accountTag: $acc}) {
         rows: rumPageloadEventsAdaptiveGroups(limit: %d, orderBy: [%s],
-          filter: {datetime_geq: $since, datetime_leq: $until, bot: 0, requestHost_in: $hosts}) {
+          filter: {datetime_geq: $since, datetime_lt: $until, bot: 0, requestHost_in: $hosts}) {
           count sum { visits } dimensions { %s } } } } }""" % (limit, order, dimension)
     return ask(query, variables).get("rows", [])
 
@@ -77,15 +79,52 @@ def inside(variables: dict) -> None:
     print(f"  ({total} page views from one of our pages to another; {few} of them in pairs seen fewer than {LEAST} times)")
 
 
+def by_kind(variables: dict, expected: int, limit: int = 5000) -> None:
+    """Count even rarely opened pages. Split capped queries into disjoint UTC intervals."""
+    totals = {}
+    pending = [variables]
+    for _ in range(63):
+        if not pending:
+            break
+        window = pending.pop()
+        rows = groups("requestPath", window, limit)
+        if len(rows) >= limit:
+            start, end = (datetime.fromisoformat(window[k].replace("Z", "+00:00")) for k in ("since", "until"))
+            seconds = int((end - start).total_seconds())
+            if seconds < 2:
+                pending.append(window)
+                break
+            mid = (start + timedelta(seconds=seconds // 2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            pending.extend([dict(window, until=mid), dict(window, since=mid)])
+            continue
+        for row in rows:
+            path = row["dimensions"]["requestPath"]
+            label = kind(path).rsplit(" (", 1)[0] if path else "unknown"
+            counts = totals.setdefault(label, [0, 0])
+            counts[0] += row["count"]
+            counts[1] += row["sum"]["visits"]
+    covered = sum(v[0] for v in totals.values())
+    print("\nPage types, both scripts (page views / visits starting here)")
+    if pending or covered != expected:
+        print("  Warning: incomplete or sampled totals")
+    if min(covered, expected) >= LEAST:
+        print(f"  Coverage: {covered} grouped views / {expected} host views")
+    for label, (views, visits) in sorted(totals.items(), key=lambda pair: -pair[1][0]):
+        if views >= LEAST:
+            print(f"  {views:>6} {visits:>6}  {label}")
+
+
 def main(hours: int) -> None:
     until = datetime.now(timezone.utc)
     since = until - timedelta(hours=hours)
     variables = {"acc": os.environ["CLOUDFLARE_ACCOUNT_ID"], "hosts": HOSTS,
                  "since": since.strftime("%Y-%m-%dT%H:%M:%SZ"), "until": until.strftime("%Y-%m-%dT%H:%M:%SZ")}
     print(f"Web Analytics, last {hours} h, to {variables['until']} (browsers only; rows under {LEAST} left out)")
-    for r in groups("requestHost", variables):
+    hosts = groups("requestHost", variables)
+    for r in hosts:
         if r["count"] >= LEAST:
             print(f"  {r['dimensions']['requestHost']}: {r['count']} page views, {r['sum']['visits']} visits")
+    by_kind(variables, sum(r["count"] for r in hosts))
     for title, dim, limit in (("Pages", "requestPath", 60), ("Came from", "refererHost", 25),
                               ("Device", "deviceType", 5), ("Country", "countryName", 12),
                               ("Browser", "userAgentBrowser", 8)):

@@ -402,6 +402,7 @@ class Site:
                 story.append(e)
             hints = sorted(codes, key=strength)
             self.write(loc, path + "index.html", "station.html", p=p, s=p.newest, rows=rows, address=p.address,
+                       compare_pres="824732" in self.rids,
                        hints=hints, group_of=group_of, where=self.place_where(p), around=self.neighbours(p),
                        analysis=narrative.place(story, [cols[r]["short"] for r in self.mun_rounds[p.code]
                                                         if r not in p.stations], loc),
