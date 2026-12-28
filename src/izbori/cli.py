@@ -510,7 +510,7 @@ def show_boards(archive: Archive, rid: str, contestants: list, n: int) -> None:
         members = sorted(int(x) for x, v in c["lists"].items() if v["member"])
         log(f"{key}: lists with a member {members} of {len(contestants)}; unmatched {c['unmatched']}; "
             f"address: {latin(c['address'])}")
-    log(f"stations with a decision read: {len(cov)}")
+    log(f"stations with a decision read: {sum(c['lists'] is not None for c in cov.values())}")
     # where the reading may lose slots: stations lacking a list almost every other station of the municipality has
     odd = boards.odd_stations(cov)
     worst = sorted(odd.items(), key=lambda kv: -len(kv[1]))[:12]

@@ -197,6 +197,11 @@ the plan logs what was placed how and what wasn't, naming municipalities only.
 
 The workflow splits the reading so that four jobs read at once, about four times faster (a whole election's 8,700 decisions in about an hour and a half instead of five and a half): `--plan plan.json` indexes the register and lists what to read; four jobs each run `--read plan.json --shard I/4 --out part-I.json`; `--merge plan.json part-*.json` keeps the index and every part in the round's store and commits once. Run without these, `izbori boards` does all three in one process.
 
+For the 2026 presidential election, candidate names in appointment proposals can be in the genitive.
+The reader accepts a unique full name in either case. An unresolved proposal, an unread appointment
+or a conflicting station number excludes that station from appointment counts and missing-controller
+filters for the relevant vote. Candidate totals count members and deputies separately.
+
 The site then shows, for each list, at how many stations it has a member, and on each station's row which
 lists do. The private target list gets the lists with and without a member.
 

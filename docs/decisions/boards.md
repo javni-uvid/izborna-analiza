@@ -85,3 +85,12 @@ of work are in AGENTS.md.
   the one you loosen. Version 4 also reads again (line by line, or OCR instead of the text layer) whenever a
   decision names more members than slots were found, takes "подносиоца" as a proposal's mark, a slot whose number
   OCR turned into letters, and a deputy's role without its colon.
+
+## 28 December 2026 · Presidential nominations
+
+The Mali Iđoš 22 proposal names a candidate in the genitive. Zemun 14 does the same for all three.
+Version 4 left these slots unmatched, then an empty mapping was interpreted as no appointments.
+Version 5 requires a unique full name in either case for this ballot, independently of the slot number.
+Read the originals again since archived slots omit names. Choose the repeat vote before checking readability.
+Treat incomplete appointment sets as unknown throughout the site and exports so a missing match cannot
+become evidence of absence. Distinguish appointed members and deputies from attendance in the minutes.

@@ -46,7 +46,7 @@
   <dl class="kv"{% if first %} id="mesto"{% endif %}>
     <dt>{{ t('station') }}</dt><dd>{{ t('station_no') }} {{ e.s.number }}{% if e.s.name %} · {{ name(e.s.name) }}{% endif %}{% if e.how %} <span class="joined small muted">({{ t('joined_' ~ e.how) }})</span>{% endif %}{% if where_at and (first or where_at != address) %} · <span class="muted">{{ t('address') }}: {{ name(where_at) }}</span>{% endif %}</dd>
     {% if e.ctrl_known %}
-    <dt>{{ t('st_ctrl') }}</dt><dd>{{ mx.controllers(e.ctrl, e.n_lists) }}{% if e.no_ctrl is not none %}<p class="small muted">{% if e.no_ctrl %}{{ t('st_no_ctrl', lists=e.no_ctrl|join(', ')) }}{% else %}{{ t('st_all_ctrl') }}{% endif %}</p>{% endif %}</dd>
+    <dt>{{ t('st_ctrl') }}</dt><dd>{{ mx.controllers(e.ctrl, e.n_lists, e.kind == 'presidential') }}{% if e.no_ctrl is not none %}<p class="small muted">{% if e.no_ctrl %}{{ t('st_no_ctrl', lists=e.no_ctrl|join(', ')) }}{% else %}{{ t('st_all_ctrl') }}{% endif %}</p>{% endif %}</dd>
     {% endif %}
     <dt>{{ t('st_docs') }}</dt><dd>{% if e.docs %}<div class="docs">{{ mx.doc_links(e.docs) }}</div>{% else %}<span class="muted small">{{ t('st_no_docs') }}</span>{% endif %}{% if e.board_docs %}<div class="docs"><span class="muted">{{ t('board_docs') }}:</span> {{ mx.doc_links(e.board_docs) }}</div>{% endif %}</dd>
     {% if e.review and not e.review.remarks %}
