@@ -78,8 +78,10 @@
 <section class="analysis" aria-labelledby="analysis-heading">
   <h2 id="analysis-heading">{{ t('an_heading') }}</h2>
   <p class="an-context">{{ an.context }}</p>
+  {% set extra = [t('ar_place_label'), t('ar_stations_label'), t('ar_records_label')] %}
+  {% macro group(rows) %}
   <dl class="an-rows">
-  {% for r in an.rows %}
+  {% for r in rows %}
     {% set metric = r.label in [t('ar_turnout_label'), t('ar_leader_label')] %}
     <div class="an-row{% if metric %} an-metric{% elif r.label == t('ar_flags_label') %} an-flags{% if flagged %} has-flags{% endif %}{% endif %}"><dt>{{ r.label }}</dt><dd>
       {%- for line in r.lines %}<span class="an-line">
@@ -90,7 +92,13 @@
       </span>{% endfor -%}
     </dd></div>
   {% endfor %}</dl>
+  {% endmacro %}
+  {{ group(an.rows|rejectattr('label', 'in', extra)) }}
+  <details class="an-more"><summary>{{ t('an_more') }}</summary>
+    {% set rest = an.rows|selectattr('label', 'in', extra)|list %}
+    {% if rest %}{{ group(rest) }}{% endif %}
   <p class="an-note">{{ t('an_note') }}</p>
+  </details>
 </section>
 {% endif %}
 {% endmacro %}

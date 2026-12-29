@@ -3,24 +3,38 @@
   <button type="button" aria-controls="bm-compare"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg>Упореди</button>
   <button type="button" aria-controls="bm-share"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 11 8-5M8 13l8 5"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/></svg>Подели</button>
 </div>
-<div id="bm-find" class="bm-panel" hidden>{% include "_search.html" %}</div>
+<div id="bm-find" class="bm-panel" hidden>{% include "_search.html" %}
+  <ul class="door-recent" data-recent="places" data-heading="{{ t('door1_recent') }}" hidden></ul>
+  <button class="link-button" type="button" data-forget hidden>{{ t('forget_all') }}</button>
+</div>
 <div id="bm-compare" class="bm-panel" hidden data-root="{{ root }}" data-bm="{{ t('station_no') }}" data-none="Нема другог места у овој општини." data-error="Подаци нису доступни. Затвори и поново отвори поређење.">
   <h2>Поређење у општини</h2>
+  <label class="bm-round">Избори<select></select></label>
   <p class="small muted" data-caption></p>
   <div class="bm-pick" hidden>
     <label>Друго место<select></select></label>
     <label>Треће место<select></select></label>
   </div>
-  <p role="status">Учитавање…</p>
+  <p role="status" data-loading="Учитавање…">Учитавање…</p>
+  <div class="bm-scroll">
   <table hidden>
     <thead><tr><th scope="col">Место</th></tr></thead>
     <tbody>{% for label in ['Уписани','Гласали','Излазност','Неважећи','Упозорења'] %}<tr><th scope="row">{{ label }}</th></tr>{% endfor %}</tbody>
   </table>
+  </div>
+  <section class="bm-history" hidden>
+    <h3>Исто место кроз изборе</h3>
+    <table>
+      <thead><tr><th>Избори</th><th>Излазност</th><th>Неважећи</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="small muted">Испод сваког процента је просек општине за те изборе.</p>
+  </section>
   <nav class="bm-next" hidden>
     <a data-analysis="invalid">Неважећи листићи по местима</a>
     <a data-analysis="turnout">Места са упозорењима</a>
   </nav>
-  <p class="small muted" data-note hidden>Удели листа и кандидата су од важећих гласова. Цртица означава да податак није доступан.</p>
+  <p class="small muted" data-note hidden>Колона „Општина“ обухвата сва обрађена места. Удели листа и кандидата су од важећих гласова. Цртица означава да податак није доступан.</p>
 </div>
 <div id="bm-share" class="bm-panel" hidden>
   <h2>Подели резултате</h2>

@@ -527,6 +527,7 @@ def test_search_leads_to_pages_across_elections(site):
     for script in ("lat", "cyr"):
         toolbar = (site / f"static/tools-{script}.js").read_text(encoding="utf-8")
         assert toolbar.count("<svg aria-hidden=") == 3
+        assert all(key in toolbar for key in ("bm-history", "bm-round", "data-recent", "data-forget"))
         assert "data-search" in toolbar and "bm-compare" in toolbar and "bm-reader" in toolbar
     assert begec.index('class="st-line"') < begec.index('class="res-row"') < begec.index('id="mesto"')
     assert re.search(r'id="mesto">\s*<dt>[^<]+</dt><dd>[^<]*<span class="muted">Adresa: [^<]*BEGEČ', begec)
@@ -660,6 +661,8 @@ def test_place_across_elections(site):
                                          "<dt>Izlaznost</dt>", "<strong>70,4%</strong>", "<strong>Studentska lista 71,8%</strong>",
                                          "Ranije BM 10 (Parlamentarni 2023, Predsednički 2022)")]
     assert order == sorted(order)
+    assert order[5] < analysis.index('<details class="an-more">') < order[6]
+    assert page.count('data-values="') == 5
     assert "Pokrajinski 2023" not in analysis  # not held in Belgrade, so not a gap in this station's history
     assert "Ranije BM 10 (Parlamentarni 2023, Predsednički 2022)" in page
     # a school that held stations 134 and 140 in 2023 kept only 140 in 2026; station 134 of 2026 is another place

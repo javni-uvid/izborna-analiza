@@ -479,6 +479,9 @@
     document.addEventListener('accountcopied', () => use('podrzi-kopiraj'));
   }
   const TAPS = [
+    ['#bm-tools [aria-controls=bm-find][aria-expanded=false]', 'bm-pretrazi'],
+    ['#bm-tools [aria-controls=bm-compare][aria-expanded=false]', 'bm-uporedi'],
+    ['#bm-tools [aria-controls=bm-share][aria-expanded=false]', 'bm-podeli'],
     ['.giving a[download]', 'podrzi-slika'],
     ['form[data-search] [data-search-results] a', 'pretraga-klik'], ['.main-nav a[href$="index.html"], .dno a[href$="index.html"]', 'meni-pocetna'],
     [':is(.main-nav, .dno) a[href$="elections.html"]', 'meni-izbori'], [':is(.main-nav, .menu-more) a[href$="municipalities.html"]', 'meni-koordinatori'],
@@ -563,11 +566,14 @@
   };
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const h1 = document.querySelector('main h1');
+  const recent = memory.read();
   if (h1 && (document.querySelector('.el-latest') || /\/s\/[^/]+\.html$/.test(location.pathname))) {  // a place's page
-    const v = memory.read();
-    const places = (v.places || []).filter((p) => p.href !== location.pathname);
-    places.unshift({ href: location.pathname, title: h1.textContent.trim() });
-    memory.write({ ...v, places: places.slice(0, 3) });
+    const key = href => href.replace(/^\/cyr\//, '/');
+    const places = (recent.places || []).filter(p => key(p.href) !== key(location.pathname));
+    const area = document.querySelectorAll('.crumbs a')[1]?.textContent.trim();
+    const title = [area, h1.textContent.trim()].filter(Boolean).join(' · ');
+    memory.write({ ...recent, places: [{href: location.pathname, title}, ...places].slice(0, 3) });
+    recent.places = places;
   } else if (h1 && (document.getElementById('compare') || /\/m\/[^/]+\.html$/.test(location.pathname))) {  // a municipality's or a city's page
     memory.write({ ...memory.read(), municipality: { href: location.pathname, title: h1.textContent.trim() } });
   }
@@ -580,7 +586,7 @@
     select.addEventListener('change', go);
     form.addEventListener('submit', (e) => { if (select.value) { e.preventDefault(); go(); } });
   });
-  const recent = memory.read();
+  const inSearch = document.getElementById('bm-find');
   document.querySelectorAll('[data-recent]').forEach((el) => {
     const head = `<span class="recent-h">${el.dataset.heading}</span>`;
     if (el.dataset.recent === 'places' && recent.places && recent.places.length) {
@@ -593,7 +599,13 @@
     }
   });
   document.querySelectorAll('[data-forget]').forEach((b) => {
-    if (recent.places || recent.municipality) b.hidden = false;
-    b.addEventListener('click', () => { memory.clear(); location.reload(); });
+    if (recent.places?.length || (!inSearch && recent.municipality)) b.hidden = false;
+    b.addEventListener('click', () => { memory.clear();
+      if (!inSearch) location.reload();
+      else {
+        inSearch.querySelector('[data-recent]').replaceChildren();
+        inSearch.querySelector('[data-recent]').hidden = b.hidden = true;
+        inSearch.querySelector('input').focus();
+      } });
   });
 })();
