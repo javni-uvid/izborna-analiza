@@ -135,14 +135,14 @@
 <div class="standing-roles">
   <strong>{{ t('standing_title') }}</strong>
   {% for group, roles in review.groups.items() %}<p><b>{{ t('standing_' ~ group) }}</b> · {% for role in roles %}{{ t('standing_' ~ role) }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endfor %}
-  {% if review.changed %}<p><strong>{{ t('standing_changed') }}</strong></p>{% endif %}
+  {% if review.changed %}<p><strong>{{ t('board_same' if review.confirmed else 'standing_changed') }}</strong></p>{% endif %}
   <p class="muted">{{ t('standing_scope') }}</p>
 </div>
 {% endmacro %}
 
 {% macro controllers(c, n_lists, presidential=false) %}
 {% if c is none %}<p class="ctrl small muted">{{ t('ctrl_unknown') }}</p>
-{% elif c.lists is none %}<p class="ctrl small muted">{{ t('ctrl_unreadable') }}</p>
+{% elif c.lists is none %}<p class="ctrl small muted">{{ t('ctrl_unmatched' if c.unmatched else 'ctrl_unreadable') }}</p>
 {% else %}
 {% set members = c.lists.items()|selectattr('1.member')|map(attribute='0')|map('int')|sort|list %}
 {% if presidential %}
@@ -153,6 +153,23 @@
 <p class="ctrl small">{% if members or deputies %}{{ t('ctrl_lists', lists=members|join(', ') or '—') }}{% if deputies %} · {{ t('ctrl_deputy_only', lists=deputies|join(', ')) }}{% endif %}{% else %}{{ t('ctrl_none_named') }}{% endif %}{% if c.address %} · {{ t('address') }}: {{ name(c.address) }}{% endif %}</p>
 {% endif %}
 {% endif %}
+{% endmacro %}
+
+{% macro board_summary(stats, total) %}
+<h3>{{ t('board_base') }}</h3>
+<p>{{ t('board_rule', n=i(stats.read), total=i(total)) }}</p>
+<table class="compact board-counts">
+<thead><tr><th>{{ t('board_proposer') }}</th><th class="num">{{ t('board_places') }}</th><th class="num">{{ t('board_roles') }}</th></tr></thead>
+<tbody>{% for row in stats.rows %}<tr><th scope="row">{{ t('standing_' ~ row.group) }}</th><td class="num">{{ i(row.places) }}</td><td class="num"><strong>{{ i(row.total) }}</strong></td></tr>{% endfor %}</tbody>
+</table>
+<details class="board-breakdown">
+  <summary>{{ t('board_by_role') }}</summary>
+  {% for row in stats.rows %}
+  <h4>{{ t('standing_' ~ row.group) }}</h4>
+  <dl>{% for role in ['chair', 'vice', 'member', 'deputy'] %}<dt>{{ t('board_' ~ role) }}</dt><dd>{{ i(row[role]) }}</dd>{% endfor %}</dl>
+  {% endfor %}
+</details>
+{% if stats.changes %}<p class="small muted">{{ t('board_verified', changes=i(stats.changes), places=i(stats.changed)) }}</p>{% endif %}
 {% endmacro %}
 
 {% macro ctrl_summary(rows, readable, total) %}
