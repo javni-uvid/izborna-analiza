@@ -27,9 +27,9 @@ def test_place_in_the_asked_order():
     summary = place(rows(), ["Pokrajinski 2023"], "lat")
     assert latin(summary.context) == "Najnoviji izbori: Parlamentarni 2026 · poređenje sa opštinom"
     assert lat(summary) == [
-        ("Upozorenja", ["Na 2 od 3 izbora: Parlamentarni 2026 (pad izlaznosti); Parlamentarni 2023 (mnogo nevažećih "
-                    "listića, pad izlaznosti)",
-                    "Isto upozorenje više puta: pad izlaznosti (na 2 izbora)",
+        ("Upozorenja", ["Na 2 od 3 izbora: Parlamentarni 2026 (promena izlaznosti ispod trenda); Parlamentarni 2023 (mnogo nevažećih "
+                    "listića, promena izlaznosti ispod trenda)",
+                    "Isto upozorenje više puta: promena izlaznosti ispod trenda (na 2 izbora)",
                     "Nevažeći 0,5% (opština 0,9%) · veći nego u opštini na 1 od 3 izbora"]),
         ("Izlaznost", ["70,4% · 0,9 poena više nego u opštini", "Ranije 47,6–59,7%"]),
         ("Najviše glasova", ["Lista A 71,8% (opština 60,7%)", "Na 2 od 3 izbora prvi i u opštini"]),
@@ -40,7 +40,7 @@ def test_place_in_the_asked_order():
 
 def test_place_in_english():
     rows_en = {r.label: r.lines for r in place(rows(), [], "en").rows}
-    assert rows_en["Flags"][0].startswith("In 2 of 3 elections: Parlamentarni 2026 (turnout drop);")
+    assert rows_en["Flags"][0].startswith("In 2 of 3 elections: Parlamentarni 2026 (turnout change below trend);")
     assert rows_en["Flags"][2] == "Invalid ballots 0.5% (municipality 0.9%) · higher than in the municipality in 1 of 3 elections"
     assert rows_en["Turnout"] == ["70.4% · 0.9 points higher than in the municipality", "Earlier 47.6–59.7%"]
     assert rows_en["Most votes"] == ["Lista A 71.8% (municipality 60.7%)", "Also first in the municipality in 2 of 3 elections"]
