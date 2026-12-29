@@ -106,14 +106,18 @@ def test_site(site, archive):
     assert "Uvek ista mesta" in home and 'href="repeat.html"' in home
     assert "Gde su tri najjače liste najjače, a gde najslabije" in home
     assert 'href="explore.html#v=map&amp;r=680072&amp;x=share&amp;lx=' in home or 'href="explore.html#v=map&r=680072&x=share&lx=' in home
+    flags = (out / "repeat.html").read_text(encoding="utf-8")
+    assert '<h1 class="page-title">Upozorenja</h1>' in flags
+    assert flags.index('data-f="q"') < flags.index('id="rep-groups"') < flags.index('id="rep-mun"')
+    assert 'data-extra-filters' in flags and '<details class="kgroup" data-group open' not in flags
     # the guide's link reads its whole name; phones show the short one from the attribute, not a second text
     assert '<a href="guide.html" title="Vodič za kontrolore i posmatrače">Vodič</a>' in home
     nav = re.search(r'<nav class="main-nav".*?</nav>', home, re.S).group(0)
-    assert [a for a in re.findall(r">([^<]+)</a>", nav)] == ["Početna", "Izbori", "Za kontrolore i koordinatore", "Mesta za praćenje",
+    assert [a for a in re.findall(r">([^<]+)</a>", nav)] == ["Početna", "Izbori", "Za kontrolore i koordinatore", "Upozorenja",
                                                                "Analize i podaci", "Vodič"]
     # on a phone, four doors at the bottom; Coordinators and Analyses in the header's menu (B3, 30 Nov 2026)
     bar = re.search(r'<nav class="dno".*?</nav>', home, re.S).group(0)
-    assert re.findall(r"</svg>([^<]+)</a>", bar) == ["Moje mesto", "Izbori", "Praćenje", "Vodič"]
+    assert re.findall(r"</svg>([^<]+)</a>", bar) == ["Moje mesto", "Izbori", "Upozorenja", "Vodič"]
     assert bar.count('aria-current="page"') == 1 and 'href="index.html#pretraga" aria-current="page"' in bar
     more = re.search(r'<nav class="menu-more".*?</nav>', home, re.S).group(0)
     assert re.findall(r">([^<]+)</a>", more) == ["Za kontrolore i koordinatore", "Analize i podaci"]
