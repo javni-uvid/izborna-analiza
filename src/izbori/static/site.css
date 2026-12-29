@@ -1405,3 +1405,6 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
 }
 @media (hover: hover) { .bm-buttons :is(button,a):hover, .bm-next a:hover { text-decoration: underline; } }
 @media print { #bm-tools, .bm-reader, .bm-next { display: none; } }
+
+.standing-roles { font-size: var(--t-2); border-left: 3px solid var(--accent); padding-left: 12px; margin: 8px 0 14px; }
+.standing-roles p { margin: 6px 0; }

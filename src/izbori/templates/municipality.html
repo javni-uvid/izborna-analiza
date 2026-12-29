@@ -210,7 +210,7 @@
     {% set s = r.s %}
     <tr id="bm-{{ s.number }}"{% if r.flags %} class="flagged"{% endif %} data-bm="{{ s.number }}">
       <td class="num">{{ s.number }}</td>
-      <td>{% if r.settlement %}<b>{{ name(r.settlement) }}</b> · {% endif %}<a href="{{ link(st_path(rnd.id, s.key)) }}">{{ name(s.name) or t('station_details') }}</a>{% if ctrl_known %}{{ mx.controllers(ctrl.get(s.key), rnd.contestants|length, rnd.kind == 'presidential') }}{% endif %}<div class="docs small">{{ mx.doc_links(r.docs) }}</div></td>
+      <td>{% if r.settlement %}<b>{{ name(r.settlement) }}</b> · {% endif %}<a href="{{ link(st_path(rnd.id, s.key)) }}">{{ name(s.name) or t('station_details') }}</a>{% if standing.get(s.key) %}<details class="small"><summary>{{ t('doc_board_standing') }}</summary>{{ mx.standing_roles(standing[s.key]) }}<a href="{{ link(st_path(rnd.id, s.key)) }}#e-{{ rnd.id }}">{{ t('board_docs') }}</a></details>{% endif %}{% if ctrl_known %}{{ mx.controllers(ctrl.get(s.key), rnd.contestants|length, rnd.kind == 'presidential') }}{% endif %}<div class="docs small">{{ mx.doc_links(r.docs) }}</div></td>
       {% if s.counted %}
       <td class="num">{{ i(s.registered) }}</td><td class="num">{{ pct(s.turnout, 1) }}</td><td class="num">{{ pct(s.invalid_share, 1) }}</td>
       {% if index is not none %}<td class="num" data-cell="share">{{ pct((s.votes[index] or 0) / s.valid, 1) if s.valid else '' }}</td>{% endif %}

@@ -50,8 +50,10 @@
   {% set where_at = e.address or (address if first else '') %}
   <dl class="kv"{% if first %} id="mesto"{% endif %}>
     <dt>{{ t('station') }}</dt><dd>{{ t('station_no') }} {{ e.s.number }}{% if e.s.name %} · {{ name(e.s.name) }}{% endif %}{% if e.how %} <span class="joined small muted">({{ t('joined_' ~ e.how) }})</span>{% endif %}{% if where_at and (first or where_at != address) %} · <span class="muted">{{ t('address') }}: {{ name(where_at) }}</span>{% endif %}</dd>
-    {% if e.ctrl_known %}
-    <dt{% if first %} id="kontrolori"{% endif %}>{{ t('st_ctrl') }}</dt><dd>{{ mx.controllers(e.ctrl, e.n_lists, e.kind == 'presidential') }}{% if e.no_ctrl is not none %}<p class="small muted">{% if e.no_ctrl %}{{ t('st_no_ctrl', lists=e.no_ctrl|join(', ')) }}{% else %}{{ t('st_all_ctrl') }}{% endif %}</p>{% endif %}</dd>
+    {% if e.ctrl_known or e.standing %}
+    <dt{% if first %} id="kontrolori"{% endif %}>{{ t('st_ctrl') }}</dt><dd>
+    {% if e.standing %}{{ mx.standing_roles(e.standing) }}{% elif e.board_docs|selectattr('kind', 'equalto', 'board_standing')|list %}<p class="small muted">{{ t('standing_source') }}</p>{% endif %}
+    {{ mx.controllers(e.ctrl, e.n_lists, e.kind == 'presidential') }}{% if e.no_ctrl is not none %}<p class="small muted">{% if e.no_ctrl %}{{ t('st_no_ctrl', lists=e.no_ctrl|join(', ')) }}{% else %}{{ t('st_all_ctrl') }}{% endif %}</p>{% endif %}</dd>
     {% endif %}
     <dt>{{ t('st_docs') }}</dt><dd>{% if e.docs %}<div class="docs">{{ mx.doc_links(e.docs) }}</div>{% else %}<span class="muted small">{{ t('st_no_docs') }}</span>{% endif %}{% if e.board_docs %}<div class="docs"><span class="muted">{{ t('board_docs') }}:</span> {{ mx.doc_links(e.board_docs) }}</div>{% endif %}</dd>
     {% if e.review and not e.review.remarks %}
@@ -92,7 +94,7 @@ data-values="{{ r.s.municipality_code }}|{{ r.s.number }}|{{ pct(r.s.turnout, 1)
   <div class="station-actions">
     {% if minutes %}<div class="station-minutes">{{ mx.doc_links(minutes) }}</div>{% endif %}
     {% if latest.flags and latest.s.counted %}<a class="el-flags" href="#upozorenja">{% if latest.flags|length == 1 %}{{ t('st_flags_one') }}{% else %}{{ t('st_flags_n', n=latest.flags|length) }}{% endif %}</a>{% endif %}
-    {% if latest.ctrl_known %}<a href="#kontrolori">{{ t('st_ctrl') }}</a>{% endif %}
+    {% if latest.ctrl_known or latest.standing %}<a href="#kontrolori">{{ t('st_ctrl') }}</a>{% endif %}
   </div>
   {{ election_block(latest, true) }}
   <p class="tools small"><a href="{{ link('r/' ~ rows[0].rid ~ '/m/' ~ s.municipality_code ~ '.html') }}">{{ t('st_mun_link', mun=name(mname(s.municipality))) }}</a> · <button type="button" class="link-button" data-print hidden>{{ t('print') }}</button></p>

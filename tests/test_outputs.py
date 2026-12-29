@@ -445,7 +445,7 @@ def test_site_shows_controllers(tmp_path, archive):
     round_page = (out / "r/680072/index.html").read_text(encoding="utf-8")
     assert "Kontrolori u biračkim odborima" in round_page
     mun = (out / f"r/680072/m/{s.municipality_code}.html").read_text(encoding="utf-8")
-    assert "Kontrolori: liste 1, 3" in mun and "liste 1, 3 od 18" not in mun and "OŠ PRIMER, GLAVNA 1" in mun
+    assert "Prošireni sastav · liste 1, 3" in mun and "liste 1, 3 od 18" not in mun and "OŠ PRIMER, GLAVNA 1" in mun
     assert "Kontrolora ukupno" in mun and "Kontrolora ukupno" in round_page
     # the observers' record and the remark are linked by name, and the remark is a flag
     row = mun[mun.index('id="bm-23"'):]
@@ -457,6 +457,7 @@ def test_site_shows_controllers(tmp_path, archive):
     page = (out / place / "index.html").read_text(encoding="utf-8")
     assert "0; url=../" + place in (out / "s/70513-23.html").read_text(encoding="utf-8")  # the old address leads there
     assert re.search(r"Zapisnik o posmatračima objavljen|O posmatračima za \d od \d izbora", page)
+    assert "Stalni sastav je u zasebnom rešenju ispod." in page
     # the decisions on its polling board are linked on its page, apart from the documents of the vote
     board = page[page.index("Rešenja o biračkom odboru:"):]
     board = board[:board.index("</div>")]
@@ -604,7 +605,7 @@ def test_municipality_page_for_coordinators(site, archive):
     assert re.search(r'<p class="vi-summary">Od \d+ naselja, .* je prva u ', page)
     assert '<table class="villages blocks" id="village-list" data-first="12"' in page
     cards = re.findall(r'<div class="wk[^"]*">\s*<h3>([^<]+)</h3>', page)
-    assert cards == ["Upozorenja na više izbora", "Jednoglasnost uz visoku izlaznost", "Bez kontrolora moje liste",
+    assert cards == ["Upozorenja na više izbora", "Jednoglasnost uz visoku izlaznost", "Bez imenovanja u proširenom sastavu",
                      "Promena broja upisanih iznad trenda", "Izlaznost daleko od okoline", "Nema primedbi, a brojke odskaču"]
     assert 'class="wk-rule"' in page and "Isto mesto sa bar jednim upozorenjem" in page
 

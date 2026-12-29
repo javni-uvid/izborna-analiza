@@ -131,6 +131,15 @@
 {% set lr = local_report(rnd.id) %}{% if lr %}<p class="data-note">{{ t('local_source_minutes' if local_from_minutes(rnd.id) else 'local_source') }} <a href="{{ lr }}">{{ t('local_source_link') }}</a></p>{% else %}<p class="data-note">{{ t('rik_time') }}: {{ time(rnd.rik_time) }} · {{ t('fetched') }}: {{ time(rnd.fetched) }}</p>{% endif %}
 {% endmacro %}
 
+{% macro standing_roles(review) %}
+<div class="standing-roles">
+  <strong>{{ t('standing_title') }}</strong>
+  {% for group, roles in review.groups.items() %}<p><b>{{ t('standing_' ~ group) }}</b> · {% for role in roles %}{{ t('standing_' ~ role) }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endfor %}
+  {% if review.changed %}<p><strong>{{ t('standing_changed') }}</strong></p>{% endif %}
+  <p class="muted">{{ t('standing_scope') }}</p>
+</div>
+{% endmacro %}
+
 {% macro controllers(c, n_lists, presidential=false) %}
 {% if c is none %}<p class="ctrl small muted">{{ t('ctrl_unknown') }}</p>
 {% elif c.lists is none %}<p class="ctrl small muted">{{ t('ctrl_unreadable') }}</p>
