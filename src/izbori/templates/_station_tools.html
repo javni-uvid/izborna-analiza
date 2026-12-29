@@ -1,0 +1,46 @@
+<div class="bm-buttons">
+  <button type="button" aria-controls="bm-find">Претражи</button>
+  <button type="button" aria-controls="bm-compare">Упореди</button>
+  <button type="button" aria-controls="bm-share">Подели</button>
+</div>
+<div id="bm-find" class="bm-panel" hidden>{% include "_search.html" %}</div>
+<div id="bm-compare" class="bm-panel" hidden data-root="{{ root }}" data-bm="{{ t('station_no') }}" data-none="Нема другог места у овој општини." data-error="Подаци нису доступни. Затвори и поново отвори поређење.">
+  <h2>Поређење у општини</h2>
+  <p class="small muted" data-caption></p>
+  <div class="bm-pick" hidden>
+    <label>Друго место<select></select></label>
+    <label>Треће место<select></select></label>
+  </div>
+  <p role="status">Учитавање…</p>
+  <table hidden>
+    <thead><tr><th scope="col">Место</th></tr></thead>
+    <tbody>{% for label in ['Уписани','Гласали','Излазност','Неважећи','Упозорења'] %}<tr><th scope="row">{{ label }}</th></tr>{% endfor %}</tbody>
+  </table>
+  <nav class="bm-next" hidden>
+    <a data-analysis="invalid">Неважећи листићи по местима</a>
+    <a data-analysis="turnout">Места са упозорењима</a>
+  </nav>
+  <p class="small muted" data-note hidden>Удели листа и кандидата су од важећих гласова. Цртица означава да податак није доступан.</p>
+</div>
+<div id="bm-share" class="bm-panel" hidden>
+  <h2>Подели резултате</h2>
+  <canvas hidden></canvas>
+  <p data-pending hidden>{{ t('not_counted') }}</p>
+  <div class="bm-buttons">
+    <button type="button" data-send hidden>Подели слику</button>
+    <a download="rezultati.png" hidden>Сачувај слику</a>
+    <button type="button" data-copy>Копирај линк</button>
+  </div>
+  <p role="status" data-ok="Линк је копиран." data-error="Сачувај слику или копирај адресу странице."></p>
+</div>
+<details class="bm-reader" hidden>
+  <summary>Упореди са записником</summary>
+  <p>Сачувај оригинал преко везе „Записник“, па овде изабери PDF или фотографију. Фајл остаје на твом уређају.</p>
+  <label>Изабери записник <input type="file" accept="application/pdf,image/png,image/jpeg,image/webp"></label>
+  <p role="status" data-error="Изабери PDF, JPG, PNG или WebP."></p>
+  <div hidden data-preview>
+    <div class="bm-buttons"><button type="button" aria-label="Умањи">−</button><button type="button" aria-label="Увећај">+</button><button type="button">Уклони</button></div>
+    <div class="bm-file" data-title="Записник"></div>
+    <p class="small muted">Ако прегледач не приказује PDF, отвори оригинал у посебној картици или изабери слику странице.</p>
+  </div>
+</details>

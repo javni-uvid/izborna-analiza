@@ -474,8 +474,13 @@
     } catch (e) { /* an old browser: nothing counted */ }
   };
   // what a tap on these is counted as (the six tabs by their page)
+  if (document.querySelector('.giving')) {
+    use('podrzi-otvori');
+    document.addEventListener('accountcopied', () => use('podrzi-kopiraj'));
+  }
   const TAPS = [
-    ['form[data-search] [data-search-results] a', 'pretraga-klik'], ['.main-nav a[href$="index.html"], .dno a[href$="#pretraga"]', 'meni-pocetna'],
+    ['.giving a[download]', 'podrzi-slika'],
+    ['form[data-search] [data-search-results] a', 'pretraga-klik'], ['.main-nav a[href$="index.html"], .dno a[href$="index.html"]', 'meni-pocetna'],
     [':is(.main-nav, .dno) a[href$="elections.html"]', 'meni-izbori'], [':is(.main-nav, .menu-more) a[href$="municipalities.html"]', 'meni-koordinatori'],
     [':is(.main-nav, .dno) a[href$="repeat.html"]', 'meni-pracenje'], [':is(.main-nav, .menu-more) a[href$="explore.html"]', 'meni-analize'],
     [':is(.main-nav, .dno) a[href$="guide.html"]', 'meni-vodic'], ['.el-strip a', 'traka'], ['.toc a', 'sadrzaj'], ['.crumbs a', 'mrvice'],

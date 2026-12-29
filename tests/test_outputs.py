@@ -297,7 +297,7 @@ def test_explore_names_every_choice(site):
         assert not missing, (prefix, missing)
 
 
-@pytest.mark.parametrize("name", ["explore.js", "site.js"])
+@pytest.mark.parametrize("name", ["explore.js", "site.js", "station.js"])
 def test_scripts_parse(name):
     import shutil
     import subprocess
@@ -521,6 +521,12 @@ def test_search_leads_to_pages_across_elections(site):
     # and its page says where it is under the title, its result next (D3, 30 Nov 2026), its address below
     begec = (site / "novi-sad/1/index.html").read_text(encoding="utf-8")
     assert '<p class="st-line">Begeč, opština Novi Sad · <a href="#raniji-izbori">izbora u arhivi: 4</a> · <a href="#mesto">' in begec
+    assert '<title>Biračko mesto 1 – Opština Novi Sad | Rezultati i zapisnici' in begec
+    assert 'id="bm-tools"' in begec and 'data-no="1"' in begec
+    assert 'href="../../podrzi.html">♥' in begec and 'href="../../explore.html#v=table' in begec
+    for script in ("lat", "cyr"):
+        toolbar = (site / f"static/tools-{script}.js").read_text(encoding="utf-8")
+        assert "data-search" in toolbar and "bm-compare" in toolbar and "bm-reader" in toolbar
     assert begec.index('class="st-line"') < begec.index('class="res-row"') < begec.index('id="mesto"')
     assert re.search(r'id="mesto">\s*<dt>[^<]+</dt><dd>[^<]*<span class="muted">Adresa: [^<]*BEGEČ', begec)
     # ‹ › to the stations before and after it in the municipality's newest election (question 11, 30 Nov 2026)

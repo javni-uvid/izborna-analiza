@@ -1241,6 +1241,13 @@ class Site:
             self.write(loc, "elections.html", "elections.html", rounds=summaries, home=home)
             self.write_search(loc)
             self.city_pages(loc)
+            # Place pages all live at <municipality>/<number>/. Share the localized controls
+            # and search form once per script instead of repeating them on every page.
+            tools = self.env.get_template("_station_tools.html").render(**self.context(
+                loc, "place/number/index.html", pres=False))
+            tools = latin_page(tools) if loc == "lat" else strip_keep(tools)
+            self.put(f"static/tools-{loc}.js", "document.getElementById('bm-tools').innerHTML = "
+                     + json.dumps(compact(tools), ensure_ascii=False) + ";")
             self.write(loc, "podrzi.html", "support.html", pay=support)
             self.write(loc, "guide.html", f"guide.{'en' if loc == 'en' else 'sr'}.html",
                        latest=summaries[0] if summaries else None)

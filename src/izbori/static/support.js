@@ -32,6 +32,7 @@
       try {
         await navigator.clipboard.writeText(document.querySelector('.acct').textContent.trim());
         result.textContent = result.dataset.ok;
+        document.dispatchEvent(new Event('accountcopied'));
       } catch {
         result.textContent = result.dataset.fail;
       }

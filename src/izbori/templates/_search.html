@@ -1,0 +1,8 @@
+  <form class="search" role="search" data-search data-index="{{ link('search.json') }}" data-base="{{ link('') }}" action="{{ link('elections.html') }}" data-bm="{{ t('station_no') }}" data-mun-sub="{{ t('search_mun_sub', n='{n}') }}" data-city-sub="{{ t('search_city_sub', n='{n}') }}" data-part-sub="{{ t('search_part_sub', m='{m}') }}" data-flagged="{{ t('search_flagged', k='{k}', n='{n}') }}" data-clean="{{ t('search_clean', n='{n}') }}" data-former="{{ t('search_former', n='{n}') }}">
+    <label for="pretraga" class="search-label">{{ t('pres_search' if pres and not home.presidential_results else 'home_find') }}</label>
+    <div class="search-row">
+      <input id="pretraga" type="search" autocomplete="off" placeholder="{{ t('search_placeholder') }}">
+      <button type="submit" class="button" aria-label="{{ t('search_button') }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>{{ t('search_button') }}</span></button>
+    </div>
+    <div class="search-out" data-search-results data-error="{{ t('search_failed') }}" data-none="{{ t('search_none') }}" aria-live="polite"></div>
+  </form>

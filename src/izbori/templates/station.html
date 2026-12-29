@@ -1,6 +1,10 @@
 {% extends "base.html" %}
 {% import "_macros.html" as mx with context %}
-{% block title %}{{ name(mname(s.municipality)) }} · {{ t('station_no') }} {{ s.number }}{% endblock %}
+{% block title %}Бирачко место {{ s.number }} – {{ name(mname(s.municipality)) }} | Резултати и записници{% endblock %}
+
+{% block description %}{{ name(where) }} · БМ {{ s.number }}{% if s.name %} · {{ name(s.name) }}{% endif %}. {{ rows[0].short }} и изборна архива. Погледај резултате, излазност, упозорења и доступне записнике.{% endblock %}
+{% block head %}<script src="{{ root }}static/tools-{{ loc }}.js?v={{ css_version }}" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ root }}static/station.js?v={{ css_version }}" defer></script>{% endblock %}
 
 {# One election at this place: the result with bars, three tiles against the municipality, every flag as a
    sentence with what to check, then who sat on the board and what RIK published. The newest election is open
@@ -14,20 +18,20 @@
       <p class="small muted vote-base">{{ t('jump_valid') }}</p>
       {% for r in rows %}
       <div class="res-row">
-        <span class="res-name"{% if r.full != r.label %} title="{{ name(r.full) }}"{% endif %}>{{ r.number }}. {{ name(r.label) }}</span>
-        <span class="res-bar" aria-hidden="true"><i style="width: {{ (100 * r.share)|round(1) }}%"></i></span>
-        <span class="res-votes">{{ i(r.votes) }}</span>
-        <span class="res-pct">{{ pct(r.share, 1) }}</span>
-        <span class="res-ref">{% if r.mun is not none %}{{ t('st_in_mun', p=pct(r.mun, 1)) }}{% endif %}{% if r.country is not none %} · {{ t('st_in_country' if e.kind in ('presidential', 'parliamentary') else 'st_in_election', p=pct(r.country, 1)) }}{% endif %}</span>
+        <span{% if r.full != r.label %} title="{{ name(r.full) }}"{% endif %}>{{ r.number }}. {{ name(r.label) }}</span>
+        <i><i style="width:{{ (100 * r.share)|round(1) }}%"></i></i>
+        <span>{{ i(r.votes) }}</span>
+        <b>{{ pct(r.share, 1) }}</b>
+        <small>{% if r.mun is not none %}{{ t('st_in_mun', p=pct(r.mun, 1)) }}{% endif %}{% if r.country is not none %} · {{ t('st_in_country' if e.kind in ('presidential', 'parliamentary') else 'st_in_election', p=pct(r.country, 1)) }}{% endif %}</small>
       </div>
       {% endfor %}
       {% if rest_n %}<p class="res-rest small muted">{% if rest_votes %}{{ t('st_others', n=i(rest_n), votes=i(rest_votes)) }}{% else %}{{ t('st_others_none', n=i(rest_n)) }}{% endif %}</p>{% endif %}
     </div>
     <div class="el-side">
       <div class="tiles el-tiles">
-        <div class="tile"><p class="tile-label">{{ t('turnout') }}</p><p class="tile-value">{{ pct(e.s.turnout, 1) }}</p><p class="tile-sub">{% if e.e.ref_turnout is not none %}{{ t('st_in_mun', p=pct(e.e.ref_turnout, 1)) }}{% endif %}{% if e.e.rank_turnout %} · {{ t('st_rank', r=e.e.rank_turnout[0], n=i(e.e.rank_turnout[1])) }}{% endif %}{% if e.before and e.before.turnout is not none and e.s.turnout is not none %} · {{ since(e.s.turnout, e.before.turnout, e.before.year, e.before.kind) }}{% endif %}</p></div>
-        <div class="tile"><p class="tile-label">{{ t('invalid') }}</p><p class="tile-value">{{ pct(e.s.invalid_share, 1) }}</p><p class="tile-sub">{{ i(e.s.invalid) }}{% if e.e.ref_invalid is not none %} · {{ t('st_in_mun', p=pct(e.e.ref_invalid, 1)) }}{% endif %}{% if e.before and e.before.invalid is not none and e.s.invalid_share is not none %} · {{ since(e.s.invalid_share, e.before.invalid, e.before.year, e.before.kind) }}{% endif %}</p></div>
-        <div class="tile"><p class="tile-label">{{ t('registered') }}</p><p class="tile-value">{{ i(e.s.registered) }}</p><p class="tile-sub">{% for short, n in e.prev_reg %}{{ t('st_prev_reg', short=short, n=i(n)) }}{% if not loop.last %} · {% endif %}{% endfor %}</p></div>
+        <div class="tile"><p>{{ t('turnout') }}</p><p>{{ pct(e.s.turnout, 1) }}</p><p>{% if e.e.ref_turnout is not none %}{{ t('st_in_mun', p=pct(e.e.ref_turnout, 1)) }}{% endif %}{% if e.e.rank_turnout %} · {{ t('st_rank', r=e.e.rank_turnout[0], n=i(e.e.rank_turnout[1])) }}{% endif %}{% if e.before and e.before.turnout is not none and e.s.turnout is not none %} · {{ since(e.s.turnout, e.before.turnout, e.before.year, e.before.kind) }}{% endif %}</p></div>
+        <div class="tile"><p>{{ t('invalid') }}</p><p>{{ pct(e.s.invalid_share, 1) }}</p><p>{{ i(e.s.invalid) }}{% if e.e.ref_invalid is not none %} · {{ t('st_in_mun', p=pct(e.e.ref_invalid, 1)) }}{% endif %}{% if e.before and e.before.invalid is not none and e.s.invalid_share is not none %} · {{ since(e.s.invalid_share, e.before.invalid, e.before.year, e.before.kind) }}{% endif %}</p></div>
+        <div class="tile"><p>{{ t('registered') }}</p><p>{{ i(e.s.registered) }}</p><p>{% for short, n in e.prev_reg %}{{ t('st_prev_reg', short=short, n=i(n)) }}{% if not loop.last %} · {% endif %}{% endfor %}</p></div>
       </div>
       {% for f in e.flags %}
       <div class="warn-box g-{{ f.group }}"{% if first and loop.first %} id="upozorenja"{% endif %}>
@@ -68,6 +72,7 @@
    place is, how many elections the archive has here, and that its address and documents are below, in the newest
    election's block, with the link to the municipality's stations and the print button after it. #}
 <p class="st-line">{{ name(where) }} · {% if rows|length > 1 %}<a href="#raniji-izbori">{{ t('st_line_n', n=i(rows|length)) }}</a>{% else %}{{ t('st_line_n', n=i(rows|length)) }}{% endif %} · <a href="#mesto">{{ t('st_line_below') }}</a></p>
+<div id="bm-tools" data-round="{{ rows[0].rid }}" data-mun="{{ s.municipality_code }}" data-no="{{ s.number }}"></div>
 {# the stations before and after this one in the municipality's newest election (30 Nov 2026, question 11) #}
 {% if around[0] or around[1] %}<nav class="st-around" aria-label="{{ t('stations_heading') }}">{% if around[0] %}<a href="{{ link(around[0].path) }}" rel="prev">‹ {{ t('station_no') }} {{ around[0].number }}</a>{% endif %}{% if around[1] %}<a href="{{ link(around[1].path) }}" rel="next">{{ t('station_no') }} {{ around[1].number }} ›</a>{% endif %}</nav>{% endif %}
 {% if rows|length > 1 %}
@@ -90,6 +95,11 @@
   <p class="tools small"><a href="{{ link('r/' ~ rows[0].rid ~ '/m/' ~ s.municipality_code ~ '.html') }}">{{ t('st_mun_link', mun=name(mname(s.municipality))) }}</a> · <button type="button" class="link-button" data-print hidden>{{ t('print') }}</button></p>
 </section>
 
+<div class="bm-next">
+  <a href="{{ link('explore.html') }}#v=table&amp;r={{ latest.rid }}&amp;lv=s&amp;x=turnout&amp;mun={{ s.municipality_code }}&amp;k=all">Излазност по местима у општини</a>
+  <a href="#kroz-izbore">Како се место мењало?</a>
+  <a href="{{ link('podrzi.html') }}">♥ Подржи сајт</a>
+</div>
 {% if compare_pres %}{% include "_pres_compare.html" %}{% endif %}
 <section class="across" id="kroz-izbore">
   {{ mx.analysis(analysis) }}
