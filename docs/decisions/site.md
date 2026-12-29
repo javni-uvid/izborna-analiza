@@ -789,3 +789,10 @@ Keep the minutes shortcut by the latest result.
 Show three large links on Elections. Use the archived kind for membership and the existing newest-first
 order for each list. Keep provincial elections separately reachable. The fragment selects the list in CSS,
 so links are shareable and Back restores the group without scripts. Print all groups.
+
+## 29 December 2026 · Upozorenja
+
+Use the maintainer’s label in both navigation bars and on the page. Lead with the search and collapsed
+groups by election count so a reader can see how many places each contains before opening long tables.
+Keep the distinction between a flag and proof visible. Put filters, recurring checks, methodology and
+municipal comparisons in disclosures. A municipality link opens the filters to show the selected place.

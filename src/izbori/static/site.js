@@ -305,13 +305,17 @@
     const f = (n) => form.querySelector(`[data-f="${n}"]`);
     const out = form.querySelector('output');
     const mun = f('mun');  // places to watch: the municipality, also chosen by #m-<code> from the municipality's page
+    const extra = form.querySelector('[data-extra-filters]');
     const back = document.querySelector('[data-mun-back]');
     const apply = () => {
       const ty = f('type').value;
       const same = f('same').checked;
       const q = fold(f('q').value.trim());
       const mc = mun ? mun.value : '';
-      if ((ty || same || q || mc) && !read && lazy.length) { readAll().then(apply); return; }
+      const filtered = Boolean(ty || same || q || mc);
+      if (out) out.hidden = !filtered;
+      if ((ty || same || mc) && extra) extra.open = true;
+      if (filtered && !read && lazy.length) { readAll().then(apply); return; }
       if (back) {
         back.hidden = !mc;
         if (mc) {
@@ -321,7 +325,7 @@
           a.textContent = back.dataset.text.replace('{mun}', mun.options[mun.selectedIndex].textContent);
         }
       }
-      box.querySelectorAll('table[data-first]').forEach((t) => filtering(t, Boolean(ty || same || q || mc)));
+      box.querySelectorAll('table[data-first]').forEach((t) => filtering(t, filtered));
       let shown = 0;
       rows.forEach((r, i) => {
         const codes = ((same ? r.dataset.same : r.dataset.types) || '').split(' ').filter(Boolean);
@@ -336,15 +340,22 @@
         g.hidden = visible === 0;
         const c = g.querySelector('[data-count]');
         if (c) c.textContent = c.textContent.replace(/[\d.,]+/, fmt.format(visible));
-        if (ty || same || q || mc) g.open = visible > 0 && visible <= 400;
+        g.open = filtered && visible > 0 && visible <= 400;
       });
       // a group not read yet is shown whole (no filter is in use then): its rows count as the page says
       lazy.forEach((g) => { if (g.dataset.src) shown += Number(g.dataset.n) || 0; });
       if (out) out.textContent = out.dataset.shown.replace('{n}', fmt.format(shown));
     };
-    const wanted = decodeURIComponent(location.hash.slice(1));
-    if (wanted && [...f('type').options].some((o) => o.value === wanted)) f('type').value = wanted;
-    if (mun && wanted.startsWith('m-') && [...mun.options].some((o) => o.value === wanted.slice(2))) mun.value = wanted.slice(2);
+    const fromHash = () => {
+      const wanted = location.hash.slice(1);
+      if (wanted && [...f('type').options].some((o) => o.value === wanted)) {
+        f('type').value = wanted;
+      } else if (mun && wanted.startsWith('m-') && [...mun.options].some((o) => o.value === wanted.slice(2))) {
+        mun.value = wanted.slice(2);
+      } else return;
+      apply();
+    };
+    window.addEventListener('hashchange', fromHash);
     if (mun) mun.addEventListener('change', apply);
     document.querySelectorAll('[data-set-same]').forEach((a) => a.addEventListener('click', () => {
       f('type').value = a.dataset.setSame;
@@ -353,7 +364,8 @@
     }));
     ['type', 'same'].forEach((n) => f(n).addEventListener('change', apply));
     f('q').addEventListener('input', apply);
-    apply();
+    if (location.hash && location.hash !== '#mesta') fromHash();
+    else apply();
   });
 
 

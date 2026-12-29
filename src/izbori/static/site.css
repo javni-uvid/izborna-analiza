@@ -929,12 +929,37 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
 
 /* Station history: groups by the number of elections flagged */
 .strip-key { margin-top: -4px; }
-.kgroup { border-top: 1px solid var(--border); }
-.kgroup > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 14px 0; cursor: pointer; }
+.flag-intro { margin: 0 0 18px; font-size: var(--t-3); color: var(--ink-2); max-width: 65ch; }
+.station-filters { display: grid; gap: 4px; margin-top: 12px; }
+.station-search { display: flex; align-items: center; position: relative; }
+.station-search svg { position: absolute; left: 14px; color: var(--ink-2); pointer-events: none; }
+.station-search input { width: 100%; min-height: 52px; border-radius: 8px; padding-left: 42px; }
+.station-options { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
+.station-options label { flex: 1 1 230px; min-width: 0; font-size: var(--t-2); }
+.station-options select { width: 100%; min-width: 0; margin-top: 4px; }
+.station-options .inline { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.station-options input { width: 20px; height: 20px; }
+.station-filters output, .station-filters [data-mun-back] { font-size: var(--t-2); margin: 4px 0; }
+.group-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 10px; }
+.group-head h2 { margin: 0; font-size: var(--t-4); }
+.group-head span { font-size: var(--t-2); color: var(--ink-2); flex: none; }
+#rep-groups { margin-bottom: 16px; }
+.kgroup { margin-bottom: 8px; }
+.kgroup > summary { list-style: none; display: flex; gap: 12px; padding: 12px 14px; align-items: center;
+  border: 1px solid var(--border); background: var(--surface); border-radius: 8px; cursor: pointer; }
 .kgroup > summary::-webkit-details-marker { display: none; }
-.kgroup > summary::before { content: "▸"; color: var(--ink-2); }
-.kgroup[open] > summary::before { content: "▾"; }
-.kgroup > summary h3 { display: inline; margin: 0; font-family: var(--serif); font-size: var(--t-5); }
+.kgroup > summary::before { content: ""; flex: none; width: 8px; height: 8px; border: solid var(--ink-2);
+  border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.kgroup[open] > summary::before { transform: rotate(45deg); }
+.kgroup > summary h3 { margin: 0; font-size: var(--t-3); }
+.kgroup [data-count] { margin-left: auto; padding: 2px 10px; border-radius: 16px; background: var(--page);
+  font-weight: 700; font-size: var(--t-3); font-variant-numeric: tabular-nums; }
+.kgroup[open] > summary { border-color: var(--accent); }
+.station-filters + .group-head, .station-filters, .station-filters ~ .fold { overflow-wrap: anywhere; }
+@media (max-width: 360px) {
+  .station-search input { padding-inline: 10px; }
+  .station-search svg { display: none; }
+}
 .st-list { list-style: none; margin: 0 0 18px; padding: 0; }
 .st-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 18px; padding: 10px 0; border-top: 1px solid var(--grid); }
 .st-main { flex: 1 1 320px; min-width: 0; }
@@ -1053,7 +1078,7 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
   .menu-more a { display: flex; align-items: center; min-height: 48px; padding: 0 8px; text-decoration: none; color: var(--ink); }
   .menu-more a[aria-current] { font-weight: 600; }
   .menu-panel { min-width: 260px; }
-  .dno { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  .dno { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .85fr) minmax(0, 1.2fr) minmax(0, .85fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
          background: var(--brand); border-top: 3px solid var(--gold); padding: 0 max(4px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(4px, env(safe-area-inset-left, 0px)); }
   .dno a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; padding: 4px 2px;
            color: var(--brand-2); text-decoration: none; font-size: var(--t-1); line-height: 1.15; text-align: center; }

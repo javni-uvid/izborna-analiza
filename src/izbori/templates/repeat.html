@@ -2,66 +2,46 @@
 {% import "_macros.html" as mx with context %}
 {% block title %}{{ t('repeat_title') }}{% endblock %}
 {% block main %}
-{{ mx.crumbs([(t('crumbs_home'), link('index.html')), (t('repeat_title'), none)]) }}
 <h1 class="page-title">{{ t('repeat_title') }}</h1>
-<p class="lede">{{ t('repeat_lede2', n=rounds|length) }}</p>
-<dl class="defs">
-  <div><dt>{{ t('repeat_def_flag') }}</dt><dd>{{ t('repeat_def_flag_d') }} <a href="{{ link('about.html') }}#checks">{{ t('rules_link') }}</a></dd></div>
-  <div><dt>{{ t('repeat_def_k') }}</dt><dd>{{ t('repeat_def_k_d') }}</dd></div>
-  <div><dt>{{ t('repeat_def_same') }}</dt><dd>{{ t('repeat_def_same_d') }}</dd></div>
-  <div><dt>{{ t('repeat_def_cells') }}</dt><dd>{{ t('repeat_def_cells_d') }}</dd></div>
-</dl>
-
-<details class="data-notes">
-  <summary>{{ t('repeat_notes_summary') }}</summary>
-  <ul class="small muted">
-    <li>{{ t('repeat_caveat_scope') }}</li>
-    <li>{{ t('repeat_caveat_areas') }}</li>
-    <li>{{ t('repeat_caveat_score') }} <a href="{{ link('about.html') }}#checks">{{ t('rules_link') }}</a></li>
-  </ul>
-</details>
-
-<section class="spotlight">
-  <p class="big-number"><strong>{{ i(n2) }}</strong> {{ t('repeat_big', once=i(once)) }}</p>
-  {% if same %}
-  <h2>{{ t('repeat_same_heading') }}</h2>
-  <p class="small">{{ t('repeat_same_note') }}</p>
-  <div class="chips">
-  {% for code, n in same %}
-    <a class="chip g-{{ group_of[code] }}" href="#mesta" data-set-same="{{ code }}">{{ mx.sym(code, group_of[code]) }}<span>{{ check_name(code) }}</span><strong>{{ i(n) }}</strong></a>
-  {% endfor %}
-  </div>
-  {% endif %}
-</section>
-
-<h2 id="mesta">{{ t('repeat_stations_heading') }}</h2>
-<p>{{ t('repeat_groups_note') }} <span data-mun-back data-text="{{ t('repeat_mun_back', mun='{mun}') }}" hidden><a href=""></a></span></p>
-<form class="filters" data-filter-rows="#rep-groups" data-mun-base="{{ link('') }}" onsubmit="return false">
-  <label>{{ t('filter_municipality') }}
-    <select data-f="mun">
-      <option value="">{{ t('filter_all') }}</option>
-      {% for code, mname in mun_options %}<option value="{{ code }}" data-slug="{{ slugs[code] }}/">{{ name(mname) }}</option>{% endfor %}
-    </select>
+<p class="flag-intro">{{ t('repeat_lede2') }}</p>
+<form class="station-filters" id="mesta" data-filter-rows="#rep-groups" data-mun-base="{{ link('') }}" onsubmit="return false">
+  <label class="station-search">
+    <span class="visually-hidden">{{ t('repeat_search') }}</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input type="search" data-f="q" autocomplete="off" placeholder="{{ t('repeat_search') }}">
   </label>
-  <label>{{ t('filter_type') }}
-    <select data-f="type">
-      <option value="">{{ t('filter_all') }}</option>
-      {% for c in checks %}<option value="{{ c.code }}">{{ check_name(c.code) }}</option>{% endfor %}
-    </select>
-  </label>
-  <label class="inline"><input type="checkbox" data-f="same"> {{ t('repeat_same_only') }}</label>
-  <label>{{ t('filter_search') }} <input type="search" data-f="q" autocomplete="off"></label>
-  <output data-shown="{{ t('filter_shown', n='{n}') }}">{{ t('filter_shown', n=i(rows|length)) }}</output>
+  <details class="fold" data-extra-filters>
+    <summary>{{ t('repeat_more') }}</summary>
+    <div class="station-options">
+      <label>{{ t('filter_municipality') }}
+        <select data-f="mun">
+          <option value="">{{ t('filter_all') }}</option>
+          {% for code, mname in mun_options %}<option value="{{ code }}" data-slug="{{ slugs[code] }}/">{{ name(mname) }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>{{ t('filter_type') }}
+        <select data-f="type">
+          <option value="">{{ t('filter_all') }}</option>
+          {% for c in checks %}<option value="{{ c.code }}">{{ check_name(c.code) }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="inline"><input type="checkbox" data-f="same"> {{ t('repeat_same_only') }}</label>
+    </div>
+  </details>
+  <span data-mun-back data-text="{{ t('repeat_mun_back', mun='{mun}') }}" hidden><a href=""></a></span>
+  <output data-shown="{{ t('filter_shown', n='{n}') }}" hidden></output>
 </form>
 
+<div class="group-head"><h2>{{ t('repeat_stations_heading') }}</h2><span>{{ t('repeat_count') }}</span></div>
 <div id="rep-groups">
 {% for k, group in groups %}
   {# the long group with one flag, folded, is a page of its own, read into the fold when it is opened or the filter
      is used (30 Nov 2026, the phone analysis: 1.37 MB of this page; site.js) #}
   {% set lazy = k == 1 and group|length > 200 %}
-  <details class="kgroup" data-group{% if k >= 2 %} open{% endif %}{% if lazy %} data-src="{{ link('repeat-1.html') }}" data-n="{{ group|length }}"{% endif %}>
-    {% set n = group|length %}{% set one = (n == 1) if loc == 'en' else (n % 10 == 1 and n % 100 != 11) %}
-    <summary><h3>{{ t('repeat_group_title_one') if k == 1 else t('repeat_group_title', k=k) }}</h3> <span class="muted" data-count>{{ t('repeat_group_count_one' if one else 'repeat_group_count', n=i(n)) }}</span></summary>
+  <details class="kgroup" data-group{% if lazy %} data-src="{{ link('repeat-1.html') }}" data-n="{{ group|length }}"{% endif %}>
+    <summary><h3>{{ t('repeat_group_title_one') if k == 1 else t('repeat_group_title', k=k) }}</h3>
+      <span data-count>{{ i(group|length) }}</span>
+    </summary>
     <div class="table-wrap">
     <table class="compact repeat blocks phone-first" data-first="12" data-more="{{ t('ex_show_all') }} ({n})" data-less="{{ t('stations_less') }}">
       <thead><tr><th>{{ t('station') }}</th>{% for r in rounds %}<th title="{{ r.title }}">{{ r.short }}</th>{% endfor %}</tr></thead>
@@ -76,9 +56,25 @@
 </div>
 {% set cells = [(':first-child', none, 'name')] %}{% for r in rounds %}{% set _ = cells.append((':nth-child(' ~ (loop.index + 1) ~ ')', r.short, 'line')) %}{% endfor %}
 {{ mx.blocks_style('table.repeat', cells) }}
-<p class="small muted">{{ t('repeat_table_legend') }}</p>
-
-<h2>{{ t('repeat_mun_heading') }}</h2>
+{% if same %}
+<details class="fold">
+  <summary>{{ t('repeat_same_heading') }}</summary>
+  <p class="small">{{ t('repeat_same_note') }}</p>
+  <div class="chips">
+  {% for code, n in same %}
+    <a class="chip g-{{ group_of[code] }}" href="#mesta" data-set-same="{{ code }}">{{ mx.sym(code, group_of[code]) }}<span>{{ check_name(code) }}</span><strong>{{ i(n) }}</strong></a>
+  {% endfor %}
+  </div>
+</details>
+{% endif %}
+<details class="fold">
+  <summary>{{ t('repeat_notes_summary') }}</summary>
+  <p>{{ t('repeat_table_legend') }}</p>
+  <p>{{ t('repeat_caveat_areas') }}</p>
+  <p>{{ t('repeat_caveat_score') }} <a href="{{ link('about.html') }}#checks">{{ t('rules_link') }}</a></p>
+</details>
+<details class="fold">
+<summary>{{ t('repeat_mun_heading') }}</summary>
 <p>{{ t('repeat_mun_note') }}</p>
 {% if not muns %}<p class="muted">{{ t('repeat_mun_none') }}</p>{% else %}
 <div class="table-wrap">
@@ -103,4 +99,5 @@
 {% set cells = [(':first-child', none, 'name'), (':nth-child(2)', t('repeat_above'), 'pair')] %}{% for r in rounds %}{% set _ = cells.append((':nth-child(' ~ (loop.index + 2) ~ ')', r.short ~ ' · ' ~ t('repeat_national', share=pct(r.national, 1)), 'line')) %}{% endfor %}
 {{ mx.blocks_style('#rep-mun', cells) }}
 {% endif %}
+</details>
 {% endblock %}
