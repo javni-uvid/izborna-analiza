@@ -81,14 +81,15 @@ def test_site(site, archive):
         assert "Predsednički izbori 2026" in home and "27. decembar" in home
     for prefix in ("", "cyr/"):
         elections = (out / prefix / "elections.html").read_text(encoding="utf-8")
+        base = "../cyr/" if prefix else ""
         assert elections.count('class="election-card"') == 3
         for kind, slug in (("presidential", "predsednicki"), ("parliamentary", "parlamentarni"), ("local", "lokalni")):
             assert f'href="#{slug}"' in elections
             panel = elections.split(f'<section class="election-group" id="{slug}"')[1].split("</section>")[0]
             assert 'class="ledger blocks"' in panel
-            ids = re.findall(r'href="r/([^/]+)/index.html"', panel)
+            ids = re.findall(rf'href="{re.escape(base)}r/([^/]+)/index.html"', panel)
             assert ids == [rid for rid in reversed(archive.round_ids()) if archive.meta(rid)["kind"] == kind]
-        assert 'class="other-election" href="r/341143/index.html"' in elections
+        assert f'class="other-election" href="{base}r/341143/index.html"' in elections
         assert '<details class="fold">' in elections
         for file in ("mesta.csv", "poredjenje.csv"):
             rel = "predsednicki-2026-12-21/" + file
