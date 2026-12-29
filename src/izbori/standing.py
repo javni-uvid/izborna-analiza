@@ -1,7 +1,9 @@
 """Privacy-preserving evidence for board decisions. Only fixed tokens may leave the OCR process."""
+import json
 import re
 import unicodedata
 
+from izbori import jsonfile
 from izbori.boards import pdf_text
 from izbori.translit import latin
 
@@ -33,7 +35,7 @@ def evidence(text, station):
     match = "different" if any(n.lstrip("0") != station.lstrip("0") for n in found) else "ok" if found else "unknown"
     text = re.split(r"\b(?:ovo\s+resenje|obrazlozenje)\b", text, 1)[0]
     for n, names in enumerate((("bogoljub", "karic"), ("ivica", "dacic"), ("radomir", "saicic")), 1):
-        text = re.sub(rf"\b{names[0][:-1]}[abmuio]*\s+{names[1]}[au]?\b", f" candidate{n} ", text)
+        text = re.sub(rf"\b{names[0].removesuffix('a')}[aeu]?\s+{names[1]}[au]?\b", f" candidate{n} ", text)
     text = re.sub(r"\b(?:presednik|predsednik)([au]?)\b", r"predsednik\1", text)
     words = re.findall(r"[a-z0-9]+|[:|\n]", text)
     seq = []
@@ -45,4 +47,6 @@ def evidence(text, station):
 
 
 def scan(pdf, station):
-    return evidence(pdf_text(pdf, ocr=True, dpi=185, psm=6), station)
+    return evidence(pdf_text(pdf, ocr=True, dpi=210, psm=6), station)
+
+

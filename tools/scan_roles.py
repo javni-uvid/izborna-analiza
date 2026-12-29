@@ -18,9 +18,9 @@ def read(item):
 
 docs = json.loads(Path("data/rounds/824732/boards.json").read_text(encoding="utf8"))["docs"]
 items = [(key, d) for key,d in sorted(docs.items()) if d["k"] in
-         ("standing", "standing_change", "extended_change", "extended_end") and d.get("s") and d.get("u")]
+         ("extended_change",) and d.get("s") and d.get("u")]
 idx = int(sys.argv[1])
-part = items[idx::12]
+part = items[idx::6]
 print(len(part), flush=True)
 out = {}
 with ThreadPoolExecutor(max_workers=2) as pool:
