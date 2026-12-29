@@ -543,7 +543,8 @@
     activeList.innerHTML = on.map(([k, label]) => `<li><button type="button" class="chip" data-clear="${k}" `
       + `aria-label="${esc(t('ex_remove', { f: label }))}">${esc(label)} <span aria-hidden="true">×</span></button></li>`).join('');
     activeEl.hidden = !on.length;
-    fcountEl.textContent = on.length ? `(${num(on.length)})` : '';
+    const extra = on.filter(([key]) => key !== 'mun').length;
+    fcountEl.textContent = extra ? `(${num(extra)})` : '';
   };
 
   // the filters in use, as [key, label]
@@ -1293,7 +1294,10 @@
     munItems = [...codes].sort((a, b) => coll.compare(a[1], b[1]));
     const had = st.mun;
     st.mun = fill('mun', [['', t('ex_all')], ...munItems], st.mun);
-    if (had !== st.mun) history.replaceState(null, '', toHash(st));
+    if (had !== st.mun) {
+      syncForm();
+      history.replaceState(null, '', toHash(st));
+    }
   };
   // a question is still the one asked once the reader has chosen its lists or the order of a table
   const core = (s) => toHash({ ...s, lx: '', ly: '', o: '' });
@@ -1331,6 +1335,8 @@
   let drawnWidth = 0;
   let jump = false;
   const render = async () => {
+    const area = box.querySelector('[data-area]');
+    if (area) area.hidden = true;
     const my = ++token;
     colors();
     SEL = new Map();
@@ -1358,6 +1364,16 @@
     if (my !== token) return;
     say('');
     fillMun(ds);
+    // Multi-election views can contain municipalities absent from the primary round.
+    const primary = ds.find(d => d.id === st.r);
+    if (area && v !== 'matrix' && primary && (!st.mun || Object.hasOwn(primary.municipalities, st.mun))) {
+      const base = `${SITE}r/${encodeURIComponent(primary.id)}/`;
+      const code = encodeURIComponent(st.mun);
+      area.querySelector('[data-results]').href = base + (code ? `m/${code}.html` : 'index.html');
+      area.querySelector('[data-alerts]').href = base + 'check.html' + (code ? '#m-' + code : '');
+      area.querySelector('[data-documents]').href = base + 'commissions.html' + (code ? '#c-' + code : '');
+      area.hidden = false;
+    }
     out.textContent = '';
     sum.textContent = '';
     listEl.textContent = '';
@@ -1394,6 +1410,10 @@
   };
 
   // --- what the reader does ---------------------------------------------------------------------------------------
+  box.querySelector('.ex-jump')?.addEventListener('click', () => {
+    titleEl.scrollIntoView({ block: 'start' });
+    titleEl.focus({ preventScroll: true });
+  });
   themesEl.addEventListener('click', (e) => {
     const b = e.target.closest('[data-theme]');
     if (b) { theme = b.dataset.theme; drawThemes(); }

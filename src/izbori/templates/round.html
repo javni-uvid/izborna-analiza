@@ -13,9 +13,18 @@
 
 {% if rebuilt %}<p class="callout">{{ t('rebuilt_note') }}</p>{% endif %}
 
-<nav class="toc" aria-label="{{ t('on_this_page') }}">
-  <a href="#results">{{ t('results_heading') }}</a> · <a href="#check">{{ t('check_heading') }}</a>{% if ctrl_known %} · <a href="#controllers">{{ t('ctrl_heading') }}</a>{% endif %} · <a href="#municipalities">{{ t('municipalities_heading') }}</a> · <a href="#stats">{{ t('context_heading') }}</a>
-</nav>
+<details class="jump"><summary>{{ t('jump_more') }}</summary>
+<nav class="toc" aria-label="{{ t('nav_round') }}">
+  <a href="#results">{{ t('results_heading') }}</a>
+  <a href="#municipalities">{{ t('nav_municipalities') }}</a>
+  <a href="#check">{{ t('jump_summary') }}</a>
+  <a href="{{ link(base + 'check.html') }}">{{ t('see_all_flags') }}</a>
+  {% if ctrl_known %}<a href="#controllers">{{ t('ctrl_heading') }}</a>{% endif %}
+  <a href="#stats">{{ t('context_heading') }}</a>
+  {% for path, label in [('commissions','nav_commissions'), ('settlements','nav_settlements'), ('changes','nav_changes')] %}
+  <a href="{{ link(base + path + '.html') }}">{{ t(label) }}</a>
+  {% endfor %}
+</nav></details>
 
 <section class="tiles" aria-label="{{ t('results_heading') }}">
   <div class="tile"><p class="tile-label">{{ t('registered') }}</p><p class="tile-value">{{ i(totals.registered) }}</p></div>
@@ -100,7 +109,7 @@
 </section>
 
 <section id="check" class="spotlight">
-  <h2>{{ t('check_heading') }}</h2>
+  <h2>{{ t('jump_summary') }}</h2>
   {{ mx.check_spotlight(a.by_station|length, totals.stations, counts, link(base + 'check.html')) }}
   <p class="principle">{{ t('principle') }}</p>
   <details class="groups-more"><summary>{{ t('groups_explained') }}</summary>

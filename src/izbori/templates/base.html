@@ -25,7 +25,6 @@
 {% set is_coord = page == 'municipalities.html' or page.startswith('m/') or '/m/' in page or (page.endswith('/index.html') and page.count('/') == 1) %}
 {% set is_elections = page == 'elections.html' or (page.startswith('r/') and '/m/' not in page) %}
 {% set parts = page.split('/') %}
-{% set is_place = parts|length == 3 and parts[2] == 'index.html' and parts[1][:1] in '0123456789' and parts[1] != '' %}
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="{{ link('index.html') }}"><span class="brand-mark" aria-hidden="true"></span>{{ t('site_name') }}</a>
@@ -59,16 +58,18 @@
 {% block main %}{% endblock %}
 </main>
 <footer class="wrap foot">
+  <details class="foot-info"><summary>{{ t('jump_info') }}</summary>
   <p>{{ t('footer_data') }}{% if analytics %} {{ t('footer_visits') }}{% endif %}</p>
   <p><a href="{{ link('elections.html') }}">{{ t('nav_elections') }}</a> · <a href="{{ link('repeat.html') }}">{{ t('nav_repeat') }}</a> · <a href="{{ link('about.html') }}">{{ t('nav_about') }}</a> · <a href="{{ repo_url }}">{{ t('footer_code') }}</a> · <a href="{{ feed_href }}">{{ t('footer_feed') }}</a></p>
   {{ family_foot(loc, link('index.html'))|safe }}
+  </details>
   {{ family_theme(loc)|safe }}
 </footer>
 {# On a phone, four doors at the bottom, under the thumb (B3, 30 Nov 2026, the maintainer's pick of the phone analysis):
    each an icon with its word, the current one marked by weight and a bar as well as colour; above 600 px it is hidden
    and the header's tabs stay. #}
 <nav class="dno" aria-label="{{ t('nav_main') }}">
-  <a href="{{ link('index.html') }}#pretraga"{% if page == 'index.html' or is_place %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>{{ t('nav_mine') }}</a>
+  <a href="{{ link('index.html') }}"{% if page == 'index.html' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8M5 10v11h5v-7h4v7h5V10"/></svg>{{ t('nav_mine') }}</a>
   <a href="{{ link('elections.html') }}"{% if is_elections %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11h16v9H4zM8 11V4h8v7M10 7h4"/></svg>{{ t('nav_elections') }}</a>
   <a href="{{ link('repeat.html') }}"{% if page in ('repeat.html', 'repeat-1.html') %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2 21h20L12 3zM12 9v5m0 3v1"/></svg>{{ t('nav_repeat_short') }}</a>
   <a href="{{ link('guide.html') }}"{% if page == 'guide.html' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/></svg>{{ t('nav_guide_short') }}</a>

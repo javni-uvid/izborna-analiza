@@ -39,6 +39,7 @@
 {% elif m is defined %}{% set trail = trail + [(rshort, link(base + 'index.html')), (name(m.name), none)] %}
 {% else %}{% set trail = trail + [(rshort, link(base + 'index.html'))] %}{% endif %}
 {{ crumbs(trail) }}
+{% if current != 'index' %}<details class="jump"><summary>{{ t('jump_more') }}</summary>
 <nav class="round-nav" aria-label="{{ t('nav_round') }}">
   <a href="{{ link(base + 'index.html') }}"{% if current == 'index' %} aria-current="page"{% endif %}>{{ t('results_heading') }}</a>
   <a href="{{ link(base + 'check.html') }}"{% if current == 'check' %} aria-current="page"{% endif %}>{{ t('nav_check') }}</a>
@@ -46,7 +47,7 @@
   <a href="{{ link(base + 'commissions.html') }}"{% if current == 'commissions' %} aria-current="page"{% endif %}>{{ t('nav_commissions') }}</a>
   <a href="{{ link(base + 'settlements.html') }}"{% if current == 'settlements' %} aria-current="page"{% endif %}>{{ t('nav_settlements') }}</a>
   <a href="{{ link(base + 'changes.html') }}"{% if current == 'changes' %} aria-current="page"{% endif %}>{{ t('nav_changes') }}</a>
-</nav>
+</nav></details>{% endif %}
 {% endmacro %}
 
 {% macro chips(flags) %}

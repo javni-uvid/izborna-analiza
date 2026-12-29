@@ -813,3 +813,15 @@ quick reference and statutes within reach on a phone. The original section ancho
 JavaScript. Search uses the site's Serbian text normalization locally. Statutory citations link to
 article anchors in Paragraf's consolidated laws. Handover instruction citations open the RIK PDF.
 Official documents and the original legal review date remain in the sources section.
+
+## 2026-12-29 — Navigation by task and a dedicated analysis layout
+
+The maintainer chose the task-based home page with a separate analysis workspace. Keep search and recent
+places first, then direct links to results, warnings, municipalities and analysis. Use the destination names
+in both menus. The bottom home link opens the page, while the magnifier still goes to search.
+Replace scrolling local menus with native disclosures. A round has one menu with distinct destinations
+for the summary and full warning list. Station actions jump to evidence, with valid votes labelled alongside
+the bars. Keep election totals and their existing denominators unchanged. Group site information in the footer.
+The analysis URL remains the source of filter state. Show municipality beside election and link to the
+selected round's pages. Include municipalities with zero warnings in the filter to avoid showing national
+results for a municipality link. Clip projected map paths to the chart so zooming cannot obstruct controls.

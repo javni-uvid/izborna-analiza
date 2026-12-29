@@ -7,18 +7,21 @@
 <noscript><p class="callout">{{ t('ex_noscript') }}</p></noscript>
 
 <div class="ex" data-explore data-root="{{ root }}" data-site="{{ link('') }}" hidden>
+  <div class="ex-controls">
+  <details class="jump"><summary>{{ t('ex_questions') }}</summary>
   {# Start from a question: themes, and under the chosen one its questions, each a link to an analysis. #}
   <section class="ex-questions" aria-labelledby="ex-questions-h">
-    <h2 id="ex-questions-h" class="kicker">{{ t('ex_questions') }}</h2>
+    <h2 id="ex-questions-h" class="visually-hidden">{{ t('ex_questions') }}</h2>
     <div class="ex-themes" role="group" aria-labelledby="ex-questions-h" data-themes></div>
     <ul class="ex-qlist" data-questions></ul>
-  </section>
+  </section></details>
 
   {# Or build one: the election and the measure, then how to show it, then which stations. #}
   <form class="ex-form" data-form onsubmit="return false" aria-labelledby="ex-own-h">
     <h2 id="ex-own-h" class="kicker">{{ t('ex_own') }}</h2>
     <div class="ex-row">
       <label data-for="r">{{ t('ex_round') }}<select name="r"></select></label>
+      <label>{{ t('ex_mun') }}<select name="mun"></select></label>
       <label>{{ t('ex_x') }}<select name="x"></select></label>
       <label data-for="lx">{{ t('ex_list') }}<select name="lx"></select></label>
     </div>
@@ -35,7 +38,6 @@
       <summary>{{ t('ex_filters') }} <span class="ex-fcount" data-fcount></span></summary>
       <fieldset class="ex-row">
         <legend>{{ t('ex_f_place') }}</legend>
-        <label>{{ t('ex_mun') }}<select name="mun"></select></label>
         <label>{{ t('ex_kind') }}<select name="k"></select></label>
         <label>{{ t('ex_min') }}<input name="min" type="number" min="0" step="10" inputmode="numeric"></label>
       </fieldset>
@@ -66,9 +68,17 @@
       <ul class="ex-active-list" aria-label="{{ t('ex_active') }}" data-active-list></ul>
       <button type="button" class="link-button" data-reset>{{ t('ex_reset') }}</button>
     </div>
+    <button type="button" class="button ex-jump">{{ t('jump_view') }}</button>
   </form>
+  <nav class="ex-links" data-area hidden aria-label="{{ t('nav_round') }}">
+    <a data-results>{{ t('results_heading') }}</a>
+    <a data-alerts>{{ t('nav_check') }}</a>
+    <a data-documents>{{ t('nav_commissions') }}</a>
+  </nav>
+  </div>
+  <div id="analysis">
 
-  <h2 class="ex-title" data-title></h2>
+  <h2 class="ex-title" tabindex="-1" data-title></h2>
   <p class="ex-msg" data-msg aria-live="polite"></p>
   <div class="ex-bar">
     <p class="ex-sum" data-sum aria-live="polite"></p>
@@ -97,7 +107,8 @@
       <li>{{ t('ex_note_map') }}</li>
     </ul>
   </details>
+  </div>
 </div>
 <script type="application/json" id="ex-meta">{{ meta }}</script>
 {% endblock %}
-{% block scripts %}<script src="{{ root }}static/explore.js" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ root }}static/explore.js?v={{ css_version }}" defer></script>{% endblock %}

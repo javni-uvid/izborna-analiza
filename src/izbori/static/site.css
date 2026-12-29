@@ -1070,6 +1070,7 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
 .ex-list { margin: 8px 0 0; }
 .ex-table td a { font-weight: 600; display: inline-block; padding: 3px 0; }  /* 24 px apart (WCAG 2.5.8) */
 .ex-all { margin: 6px 0 0; }
+.ex-map-wrap .ex-chart { overflow: hidden; }
 .ex-map-wrap { display: grid; gap: 16px 28px; }
 .ex-off { margin: 8px 0 0; max-width: 600px; }
 .ex-side { max-height: 560px; overflow: auto; }
@@ -1238,3 +1239,53 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
 .pc a { display: inline-block; padding: 10px 0; min-width: 40px; }
 .pc .doc { margin: 0; white-space: normal; }
 .pc small { display: inline-block; color: var(--ink-2); }
+
+
+/* Common entry points and section lists. Keep long labels visible on narrow screens. */
+.home-tasks { width: 100%; max-width: 760px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+.home-tasks a, .station-actions a, .ex-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 12px; gap: 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); text-decoration: none; font-weight: 600; }
+.home-tasks a { min-height: 62px; }
+.home-tasks svg { width: 23px; height: 23px; flex: none; stroke: currentColor; stroke-width: 1.7; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.jump { margin: 10px 0; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.jump summary, .foot-info summary { cursor: pointer; min-height: 46px; padding: 11px 14px; font-weight: 600; color: var(--link); }
+.foot-info summary { padding-inline: 0; }
+.jump nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(216px, 100%), 1fr)); gap: 0 16px; white-space: normal; padding: 0 14px; margin: 0; position: static; background: transparent; border: 0; }
+.jump nav a, .jump .el-strip a[aria-current] { display: flex; align-items: center; flex-wrap: wrap; gap: 0 8px; padding: 8px 0; min-height: 46px; border: 0; border-top: 1px solid var(--border); white-space: normal; line-height: 1.4; background: transparent; margin: 0; }
+.station-actions, .ex-links { display: flex; gap: 8px; flex-wrap: wrap; font-size: var(--t-2); margin: 12px 0; }
+.station-actions:empty { display: none; }
+.station-actions .el-flags { color: var(--critical); }
+.vote-base { margin: 0 0 4px; }
+.el-latest .sec-head { margin-top: 18px; }
+.warn-box:target { outline: 2px solid var(--critical); outline-offset: 3px; }
+.ex-controls .jump { margin: 0 0 12px; }
+.ex-controls .ex-questions { padding: 4px 12px 14px; }
+.ex-controls .ex-form { margin: 0; }
+.ex-controls .ex-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.ex-controls .ex-row :is(label, select, input), .ex-controls fieldset { width: 100%; min-width: 0; }
+.ex-controls .ex-jump { width: 100%; display: flex; justify-content: center; margin-top: 12px; }
+.ex-controls .ex-links a { flex: 1; }
+@media (hover: hover) { :is(.home-tasks, .station-actions, .ex-links) a:hover, .jump summary:hover { text-decoration: underline; border-color: var(--link); } }
+@media (min-width: 900px) {
+  .ex:not([hidden]) { display: grid; grid-template-columns: 316px minmax(0, 1fr); align-items: start; gap: 28px; }
+  .ex-controls .ex-jump { display: none; }
+  #analysis .ex-title { margin-top: 0; }
+  .ex-controls .ex-qlist { display: block; }
+  #analysis .ex-map-wrap { grid-template-columns: minmax(0, 1fr); }
+  #analysis .ex-side { max-height: 420px; }
+  .el-body:has(> .el-grid) { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .el-body .el-grid { grid-template-columns: minmax(0, 1fr); }
+  .el-grid + .kv .doc { white-space: normal; }
+  .el-grid + .kv dt { font-weight: 600; }
+  .el-grid + .kv dd + dt { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 6px; }
+  .el-grid + .kv { margin: 0; grid-template-columns: minmax(0, 1fr); padding: 16px; border: 1px solid var(--border); border-radius: 10px; }
+}
+@media (max-width: 760px) {
+  .home-tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .home-tasks a { justify-content: flex-start; padding: 9px 12px; min-height: 54px; font-size: var(--t-3); }
+  .station-actions a { padding-inline: 9px; }
+}
+@media (max-width: 365px) {
+  .home-tasks a { padding-inline: 7px; font-size: var(--t-2); gap: 6px; }
+  .home-tasks svg { width: 19px; }
+}
+@media print { .home-tasks, .jump, .ex-jump, .ex-links { display: none; } }
