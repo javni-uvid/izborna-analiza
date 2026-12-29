@@ -825,3 +825,11 @@ the bars. Keep election totals and their existing denominators unchanged. Group 
 The analysis URL remains the source of filter state. Show municipality beside election and link to the
 selected round's pages. Include municipalities with zero warnings in the filter to avoid showing national
 results for a municipality link. Clip projected map paths to the chart so zooming cannot obstruct controls.
+
+## 2026-12-29 — Voluntary support
+
+The maintainer requested the donation flow used on Za ili Protiv. Reuse its public beneficiary,
+account, payment code, three preset amounts and portraits (zailiprotiv 531e8685). The purpose identifies
+Izborni podaci. Keep order fields identical in both scripts. The locally generated PNG shown is also
+the download, with all three codes visible without scripts. Payment confirmation stays in the banking app.
+The header icon moves into the menu on narrow phones. No donor list or new analytics events.

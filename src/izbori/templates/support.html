@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ t('support') }}{% endblock %}
+{% block main %}
+<article class="giving">
+  <div class="give-intro">
+    <div class="give-people">
+      <img src="{{ root }}static/marko.jpg" width="76" height="76" alt="Марко Поморишац">
+      <img src="{{ root }}static/caslav.jpg" width="76" height="76" alt="Мачак Часлав">
+    </div>
+    <h1>Подржи „Изборне податке“</h1>
+    <p>Уз твоју подршку чувамо изборне резултате и записнике и развијамо алате за њихово поређење. Бесплатно за све, без реклама.</p>
+  </div>
+  <div class="give-grid">
+    <div>
+      <section id="ips" class="give-card">
+        <h2>Изабери износ</h2>
+        <div class="give-options" hidden>
+          {% for amount in pay.AMOUNTS %}<button type="button" aria-controls="din-{{ amount }}" aria-pressed="false">{{ amount }} дин</button>{% endfor %}
+        </div>
+        <p>Прималац је <strong>{{ pay.NAME }}</strong> (лични рачун). Износ можеш да промениш у апликацији банке.</p>
+        {% for amount in pay.AMOUNTS %}
+        <figure id="din-{{ amount }}">
+          <img src="{{ root }}podrzi-{{ amount }}.png" width="260" height="260" alt="НБС ИПС QR код за {{ amount }} динара">
+          <figcaption><a href="{{ root }}podrzi-{{ amount }}.png" download>Сачувај QR код · {{ amount }} дин</a></figcaption>
+        </figure>
+        {% endfor %}
+        <p>У апликацији банке изабери <strong>IPS скенирај</strong>. Учитај слику из галерије или скенирај код са другог екрана.</p>
+        <p class="small muted">Код попуњава налог. Провери податке пре него што потврдиш уплату.</p>
+      </section>
+      <section class="give-card" id="nalog">
+        <h2>Подаци за уплату</h2>
+        <dl>
+          <dt>Прималац</dt><dd>{{ pay.NAME }}, {{ pay.PLACE }}</dd>
+          <dt>Рачун</dt><dd><strong class="acct">{{ pay.ACCOUNT[:3] }}-{{ pay.ACCOUNT[3:16] }}-{{ pay.ACCOUNT[16:] }}</strong>
+            <button class="link-button give-copy" type="button" hidden>Копирај рачун</button>
+            <span role="status" data-ok="Рачун је копиран." data-fail="Означи број рачуна и копирај га."></span>
+          </dd>
+          <dt>Шифра плаћања</dt><dd>{{ pay.CODE }}</dd>
+          <dt>Сврха уплате</dt><dd>{{ pay.PURPOSE }}</dd>
+        </dl>
+      </section>
+    </div>
+    <section class="give-about">
+      <h2>Шта подржаваш</h2>
+      <p>Сајт прави и одржава Марко Поморишац. Део сваке уплате иде и за храну за мачка Часлава.</p>
+      <ul>
+        <li><strong>Архиву избора</strong>Чување резултата, записника и измена које објављују изборне комисије.</li>
+        <li><strong>Анализе и упозорења</strong>Развој мапа, поређења и алата за уочавање могућих неправилности.</li>
+        <li><strong>Рад сајта</strong>Домен, одржавање и време за развој нових могућности.</li>
+      </ul>
+      <p class="muted">Иста правила важе за све листе и кандидате. Уплата не утиче на приказ података. Не објављујемо ко је уплатио.</p>
+    </section>
+  </div>
+</article>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}static/support.js" defer></script>{% endblock %}

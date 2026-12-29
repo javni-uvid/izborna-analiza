@@ -37,14 +37,16 @@
       <a href="{{ link('guide.html') }}" title="{{ t('nav_guide') }}"{% if page == 'guide.html' %} aria-current="page"{% endif %}>{{ t('nav_guide_short') }}</a>
     </nav>
     <div class="top-tools">
+      <a class="nav-support" href="{{ link('podrzi.html') }}" aria-label="{{ t('support') }}" title="{{ t('support') }}"><img src="{{ root }}static/caslav-srce.webp" width="36" height="33" alt=""><span>{{ t('support_short') }}</span></a>
       <a class="icon-btn" href="{{ link('index.html') }}#pretraga" aria-label="{{ t('search_label') }}" title="{{ t('search_label') }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
       <details class="menu">
         <summary><span class="visually-hidden menu-lang">{{ t('menu_label') }}: </span><span class="menu-lang">{{ {'lat': 'Lat', 'cyr': 'Ћир', 'en': 'EN'}[loc] }}</span><span class="menu-word"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>{{ t('menu_more') }}</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="menu-panel">
-          {# on a phone the header's tabs give way to the bar at the bottom, and these two come here (B3, 30 Nov 2026) #}
+          {# on a phone the header's tabs give way to the bar at the bottom, and additional links come here (B3, 30 Nov 2026) #}
           <nav class="menu-more" aria-label="{{ t('nav_main') }}">
             <a href="{{ link('municipalities.html') }}"{% if is_coord %} aria-current="page"{% endif %}>{{ t('nav_coord') }}</a>
             <a href="{{ link('explore.html') }}"{% if page == 'explore.html' %} aria-current="page"{% endif %}>{{ t('nav_analyses') }}</a>
+            <a href="{{ link('podrzi.html') }}">{{ t('support') }}</a>
           </nav>
           <nav class="langs" aria-label="Language">
             {% for l in langs %}<a href="{{ l.href }}" lang="{{ l.lang }}" hreflang="{{ l.lang }}"{% if l.current %} aria-current="page"{% endif %}>{{ l.label }}</a>{% endfor %}
@@ -58,6 +60,7 @@
 {% block main %}{% endblock %}
 </main>
 <footer class="wrap foot">
+  {% if page != 'podrzi.html' %}<a class="foot-support" href="{{ link('podrzi.html') }}">{{ t('support') }}</a>{% endif %}
   <details class="foot-info"><summary>{{ t('jump_info') }}</summary>
   <p>{{ t('footer_data') }}{% if analytics %} {{ t('footer_visits') }}{% endif %}</p>
   <p><a href="{{ link('elections.html') }}">{{ t('nav_elections') }}</a> · <a href="{{ link('repeat.html') }}">{{ t('nav_repeat') }}</a> · <a href="{{ link('about.html') }}">{{ t('nav_about') }}</a> · <a href="{{ repo_url }}">{{ t('footer_code') }}</a> · <a href="{{ feed_href }}">{{ t('footer_feed') }}</a></p>
