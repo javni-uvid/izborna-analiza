@@ -73,13 +73,22 @@
 
 {# "In short" at the top of the pages across elections (narrative.py): one labelled row per topic, the main fact
    first and the context below it. #}
-{% macro analysis(an) %}
+{% macro analysis(an, flagged) %}
 {% if an and an.rows %}
 <section class="analysis" aria-labelledby="analysis-heading">
   <h2 id="analysis-heading">{{ t('an_heading') }}</h2>
   <p class="an-context">{{ an.context }}</p>
   <dl class="an-rows">
-  {% for r in an.rows %}<div class="an-row"><dt>{{ r.label }}</dt><dd>{% for line in r.lines %}<span class="an-line">{{ line }}</span>{% endfor %}</dd></div>
+  {% for r in an.rows %}
+    {% set metric = r.label in [t('ar_turnout_label'), t('ar_leader_label')] %}
+    <div class="an-row{% if metric %} an-metric{% elif r.label == t('ar_flags_label') %} an-flags{% if flagged %} has-flags{% endif %}{% endif %}"><dt>{{ r.label }}</dt><dd>
+      {%- for line in r.lines %}<span class="an-line">
+        {%- if metric and loop.first %}
+          {%- set main, sep, rest = line.partition(' · ' if r.label == t('ar_turnout_label') else ' (') -%}
+          <strong>{{ main }}</strong>{{ (' (' if sep == ' (' else ' ' if sep else '') ~ rest }}
+        {%- else %}{{ line }}{% endif -%}
+      </span>{% endfor -%}
+    </dd></div>
   {% endfor %}</dl>
   <p class="an-note">{{ t('an_note') }}</p>
 </section>

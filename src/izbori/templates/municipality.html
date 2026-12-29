@@ -279,7 +279,7 @@
    trends against the country, one row per election, and its polling places, folded. #}
 <section class="across" id="kroz-izbore">
   <div class="sec-head"><h2>{{ t('mun_across_heading') }}</h2><span class="muted">{{ t('mun_across_note') }}</span></div>
-  {{ mx.analysis(history.analysis) }}
+  {{ mx.analysis(history.analysis, history.rows[0].m.flagged) }}
   {{ mx.trends(history.charts, t('trend_here_mun'), t('trend_ref_all')) }}
   <details class="el-fold hist-fold" open>
     <summary><span class="el-name">{{ t('mun_elections_fold') }}<small class="muted">{{ t('mun_across_lede') }}</small></span></summary>

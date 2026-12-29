@@ -844,3 +844,7 @@ size budget. The HTML retains results, original documents, municipal turnout, hi
 RIK minutes can reject framing. The viewer uses only a file selected locally, via a temporary object
 URL, with the browser's own PDF viewer or an image. Readers can save or share a locally drawn PNG.
 Daily support interactions use the three fixed event names in javni-uvid/zailiprotiv#490.
+
+## 2026-12-29 — Station actions and summary hierarchy
+
+Readers missed search, compare and share among the station links. Give these three actions gold buttons with icons and persistent labels, stacked inside each button on narrow screens. Keep the existing analysis order and show turnout and the leader as distinct metrics. Highlight warnings only for stations with a signal in their history or municipalities with flagged stations in the latest round shown in the summary.
