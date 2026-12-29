@@ -1,7 +1,35 @@
-{# The rows of a group of Places to watch (repeat.html, and the long group's own page, repeat-1.html). #}
-      {% for row in group %}{% set s = row.station %}
-        <tr data-k="{{ row.k }}" data-types="{{ row.types }}" data-same="{{ row.same_codes }}" data-mun="{{ s.municipality_code }}" data-text="{{ name(mname(s.municipality)) }} {{ s.number }} {{ name(s.name) }}">
-          <td><a href="{{ link(st_path(row.rid, row.key)) }}">{{ name(mname(s.municipality)) }} · {{ t('station_no') }} {{ s.number }}</a>{% if s.name %}<div class="small muted">{{ name(s.name) }}</div>{% endif %}{% if row.same %}<div class="small st-same"><strong>{{ t('repeat_same') }}:</strong> {% for code, m in row.same %}{{ check_name(code) }} ({{ t('repeat_times', n=m) }}){% if not loop.last %}, {% endif %}{% endfor %}</div>{% endif %}</td>
-          {% for r in rounds %}<td class="small">{% if r.id in row.flags %}{% for code in row.flags[r.id] %}<span class="sym-line cell-flag">{{ mx.sym(code, group_of[code]) }}{{ check_name(code) }}</span>{% endfor %}{% elif r.id in row.took %}<span class="muted">{{ t('repeat_no_flag_short') }}</span>{% else %}<span class="muted">{{ t('repeat_not_there_short') }}</span>{% endif %}{% if r.id in row.renamed %} <span class="renamed" title="{{ t('repeat_renamed') }}">≠</span>{% endif %}</td>{% endfor %}
-        </tr>
+{# Both the main page and the lazy one-election group use the same station links. #}
+{% for row in group %}
+{% set s = row.station %}
+{% set page_href = link(st_path(row.rid, row.key)) %}
+{% macro election(r) -%}
+<a href="{{ page_href }}#e-{{ r.id }}">{{ r.short }}{% if r.id in row.renamed %} <span title="{{ t('repeat_renamed') }}" aria-label="{{ t('repeat_renamed') }}">≠</span>{% endif %}</a>
+{%- endmacro %}
+<tr data-k="{{ row.k }}" data-types="{{ row.types }}" data-same="{{ row.same_codes }}" data-mun="{{ s.municipality_code }}" data-text="{{ name(mname(s.municipality)) }} {{ s.number }} {{ name(s.name) }}">
+  <td>
+    <a class="signal-station" href="{{ page_href }}">{{ name(mname(s.municipality)) }} · {{ t('station_no') }} {{ s.number }}</a>
+    {% if s.name %}<div class="muted">{{ name(s.name) }}</div>{% endif %}
+  </td>
+  <td>
+    <ul class="signal-list">
+    {% for code, count in row.signals %}
+      <li>
+        <div class="signal-name">{{ mx.sym(code, group_of[code]) }}<strong>{{ check_name(code) }}</strong>{% if count > 1 %}<span>{{ count }}×</span>{% endif %}</div>
+        <div class="signal-elections">
+          {% for r in rounds|reverse if code in row.flags.get(r.id, []) %}{{ election(r) }}{% endfor %}
+        </div>
+      </li>
+    {% endfor %}
+    </ul>
+    {% if row.k < rounds|length %}
+    <details class="other-rounds">
+      <summary>{{ t('repeat_other') }} ({{ rounds|length - row.k }})</summary>
+      {% for r in rounds|reverse if r.id not in row.flags %}
+      <div>{% if r.id in row.took %}{{ election(r) }} <span>{{ t('repeat_pending' if r.id in row.pending else 'repeat_no_flag_short') }}</span>
+        {% else %}{{ r.short }} <span>{{ t('repeat_not_there_short') }}</span>{% endif %}</div>
       {% endfor %}
+    </details>
+    {% endif %}
+  </td>
+</tr>
+{% endfor %}

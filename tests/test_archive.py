@@ -104,6 +104,17 @@ def test_turnout_apart_from_the_settlement(tmp_path):
     assert neighbour_flags(rnd, None) == []
 
 
+def test_register_growth_excludes_exact_redrawn_boundary(tmp_path):
+    archive = new_archive(tmp_path)
+    archive.save_meta("2", archive.meta("1") | {"title": "Later"})
+    for rid, counts in (("1", [185] * 3), ("2", [258, 259, 260])):
+        rows = [station(str(i), registered=n, voted=100, l1=60, l2=35)
+                for i, n in enumerate(counts + [185] * 8, 1)]
+        archive.add_snapshot(rid, make_csv(rows))
+    flags = station_flags(archive.load("2"), previous=[archive.load("1")])
+    assert [f.station for f in flags if f.code == "registered_jump"] == ["70000/1"]
+
+
 def test_repeats_across_elections(tmp_path):
     from izbori import repeat
     from izbori.report import analyze
@@ -118,6 +129,7 @@ def test_repeats_across_elections(tmp_path):
     assert [r["key"] for r in rows] == ["70000/11"] and once == 0
     assert rows[0]["k"] == 2 and rows[0]["n"] == 2 and ("ballot_mismatch", 2) in rows[0]["same"]
     assert repeat.same_counts(rows)[0][1] == 1
+    assert dict(rows[0]["signals"]) == {"ballot_mismatch": 2, "invalid_spike": 2}
 
 
 def test_election_date_ignores_a_stray_early_upload():

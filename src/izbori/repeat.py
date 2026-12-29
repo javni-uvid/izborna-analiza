@@ -29,10 +29,12 @@ def stations(analyses: list, places=None) -> tuple[list[dict], int]:
             row = rows.get(p.id)
             if row is None:
                 row = rows[p.id] = {"key": p.newest.key, "id": p.id, "station": p.newest, "rid": p.rounds[0],
-                                    "took": set(), "flags": {}, "score": 0.0, "renamed": set()}
+                                    "took": set(), "pending": set(), "flags": {}, "score": 0.0, "renamed": set()}
             if s.number != p.newest.number:
                 row["renamed"].add(rid)
             row["took"].add(rid)
+            if not s.counted:
+                row["pending"].add(rid)
         for key, flags in a.by_station.items():
             p = places.of(rid, key)
             row = rows.get(p.id) if p else None
@@ -48,7 +50,10 @@ def stations(analyses: list, places=None) -> tuple[list[dict], int]:
             continue
         once += k == 1
         seen = Counter(c for codes in row["flags"].values() for c in codes)
-        same = sorted(((c, m) for c, m in seen.items() if m >= 2), key=lambda x: (-x[1], -BY_CODE[x[0]].weight, x[0]))
+        # One heading per signal, recurring ones first. Keep the original election counts and ranking.
+        signals = sorted(seen.items(), key=lambda x: (-x[1], -BY_CODE[x[0]].weight, x[0]))
+        row["signals"] = signals
+        same = [(c, m) for c, m in signals if m >= 2]
         row.update({"k": k, "n": len(row["took"]), "types": " ".join(sorted(seen)), "same": same,
                     "same_codes": " ".join(c for c, _ in same)})
         out.append(row)
