@@ -805,3 +805,11 @@ independent of the number of signals. The main table and the lazy group share th
 The labels describe deviations from a trend. A relative increase can occur during an absolute decline.
 The invalid-ballot comparison uses normalized station names, including empty names. An address cannot
 be inferred from a matching name.
+
+## 2026-12-29 — Polling station guide
+
+The Serbian guide puts time-sensitive questions and the checklist first. A sticky row keeps the index,
+quick reference and statutes within reach on a phone. The original section anchors still work without
+JavaScript. Search uses the site's Serbian text normalization locally. Statutory citations link to
+article anchors in Paragraf's consolidated laws. Handover instruction citations open the RIK PDF.
+Official documents and the original legal review date remain in the sources section.
