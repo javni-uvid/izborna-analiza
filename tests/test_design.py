@@ -227,7 +227,7 @@ def test_a_wide_table_is_a_block_per_row_on_a_phone():
     assert "table.blocks tbody tr[hidden] { display: none; }" in CSS  # "show more" and the filters still hide rows
 
 
-USES = {"pretraga", "pretraga-prazno", "pretraga-klik", "filter", "sortiranje", "vise", "moja-lista", "vrata-opstina",
+USES = {"podrzi-otvori", "podrzi-kopiraj", "podrzi-slika", "pretraga", "pretraga-prazno", "pretraga-klik", "filter", "sortiranje", "vise", "moja-lista", "vrata-opstina",
         "mapa", "slika", "dokument", "stampa", "csv", "meni-pocetna", "meni-izbori", "meni-koordinatori", "meni-pracenje",
         "meni-analize", "meni-vodic", "traka", "sadrzaj", "mrvice", "tema", "pismo", "istrazi-pitanje", "zaboravi"}
 
@@ -244,6 +244,7 @@ def test_only_the_uses_leave_the_page():
     calls = [(n, m) for n, t in js.items() for m in re.findall(r"fetch\(([^,)]+)", t)]
     assert sorted(calls) == sorted([("explore.js", "`${ROOT}api/r/${encodeURIComponent(rid"),  # .../stations.json
                                     ("explore.js", "`${ROOT}api/geo/municipalities.json`"),
+                                    ("station.js", "`${root}api/r/${rid}/stations.json`"),
                                     ("site.js", "search.dataset.index"), ("site.js", "counter + '/e'"),
                                     ("site.js", "g.dataset.src")]), calls  # a long group's own page (relPath)
     assert not any(re.search(r"sendBeacon|XMLHttpRequest|WebSocket|https?://", t.replace("http://www.w3.org/2000/svg", ""))

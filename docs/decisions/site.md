@@ -833,3 +833,14 @@ account, payment code, three preset amounts and portraits (zailiprotiv 531e8685)
 Izborni podaci. Keep order fields identical in both scripts. The locally generated PNG shown is also
 the download, with all three codes visible without scripts. Payment confirmation stays in the banking app.
 The header icon moves into the menu on narrow phones. No donor list or new analytics events.
+
+## 2026-12-29 — Tools for direct arrivals on station pages
+
+Following the traffic review, expose search, comparison and sharing on the station itself. The default
+comparison uses adjacent numbers in the latest election shown, with the same municipality and round
+fixed. The station data file loads on demand. Both scripts share the search implementation with home.
+A separate generated toolbar per script and smaller repeated result rows keep the archive within its
+size budget. The HTML retains results, original documents, municipal turnout, history and support links.
+RIK minutes can reject framing. The viewer uses only a file selected locally, via a temporary object
+URL, with the browser's own PDF viewer or an image. Readers can save or share a locally drawn PNG.
+Daily support interactions use the three fixed event names in javni-uvid/zailiprotiv#490.
