@@ -68,6 +68,11 @@ def test_site(site, archive):
     assert 'id="brojanje"' in guide and "Više listića nego potpisa" in guide and "čl. 116" in guide
     # local elections: the differences, with the higher court for appeals and four copies of the minutes for lists
     assert 'id="lokalni"' in guide and "višem sudu" in guide and "<strong>četiri</strong>" in guide
+    assert guide.index('id="brzo"') < guide.index('id="sadrzaj"') < guide.index('id="praksa"')
+    assert guide.index('id="brojanje"') < guide.index('id="rokovi"')
+    for statute, article in (("zakon_o_izboru_narodnih_poslanika", 96), ("zakon_o_lokalnim_izborima", 46),
+                             ("krivicni_zakonik", 155), ("zakon_o_izboru_predsednika_republike", 8)):
+        assert f'https://www.paragraf.rs/propisi/{statute}.html#clan_{article}"' in guide
 
     # The calendar controls the countdown before the first results arrive.
     from izbori import schedule

@@ -164,7 +164,40 @@ button.more[hidden] { display: none; }  /* a short list's, or while a filter is 
 .prose li { margin: 4px 0; }
 .guide-toc ol { columns: 2; column-gap: 32px; margin: 8px 0 0; padding-left: 1.4em; }
 .guide-toc li { break-inside: avoid; margin: 2px 0; }
-.guide h2[id] { scroll-margin-top: 12px; }
+/* The handbook stays navigable even when scripts are unavailable. */
+.guide-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; background: var(--page); border-bottom: 1px solid var(--border); }
+.guide-bar a, .guide-index a, .guide-quick a, #pogoci a { display: flex; align-items: center; min-height: 46px; padding: 6px 0; line-height: 1.35; }
+.guide-bar a { font-size: var(--t-2); font-weight: 600; }
+.guide [id] { scroll-margin-top: 60px; }
+.guide-find { padding-top: 14px; }
+.guide-find input { width: 100%; border-radius: 8px; min-height: 50px; }
+#pogoci a { flex-direction: column; align-items: start; justify-content: center; padding-block: 10px; }
+#pogoci span { color: var(--ink-2); font-size: var(--t-2); }
+.guide-times, .guide-quick, .guide-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.guide-times { margin: 16px 0 6px; grid-template-columns: repeat(3, 1fr); gap: 1px; border-radius: 10px; overflow: hidden; background: var(--brand-2); }
+.guide-times a { background: var(--brand); color: var(--on-brand); padding: 14px 10px; font-size: var(--t-2); line-height: 1.35; text-decoration: none; }
+.guide-times strong { display: block; margin-bottom: 5px; font-size: var(--t-5); white-space: nowrap; }
+.guide-index a, .guide-quick a, #pogoci a { border-bottom: 1px solid var(--grid); text-decoration: none; }
+.guide-quick a { font-weight: 600; justify-content: space-between; }
+.guide-quick a::after { content: "›"; font-size: var(--t-5); margin-left: 6px; }
+.guide-index h3 { margin: 24px 0 4px; }
+.guide h2 { padding-top: 18px; border-top: 2px solid var(--border); }
+.guide ul, .guide ol { padding-left: 1.4em; }
+.guide li { margin: 10px 0; }
+.guide a[href*="#clan_"] { white-space: nowrap; }
+.guide :is(li, tr, p):target { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (hover: hover) { .guide :is(.guide-times, .guide-index, .guide-quick, #pogoci) a:hover { text-decoration: underline; } }
+@media (max-width: 600px) {
+  .guide-index, .guide-quick { grid-template-columns: 1fr; }
+  .guide-times { grid-template-columns: 1fr; }
+  .guide-times a { display: grid; grid-template-columns: 6.6rem 1fr; align-items: center; min-height: 46px; padding: 8px 12px; }
+  .guide-times strong { margin: 0; font-size: var(--t-3); }
+  .guide h2 { margin-top: 26px; }
+}
+@media print {
+  .guide-bar, .guide-find, .guide-quick { display: none; }
+  .guide-times a { background: white; color: black; }
+}
 .guide th { white-space: normal; }
 .guide .deadlines td:first-child { min-width: 8.5rem; }
 .guide .deadlines td:last-child { white-space: nowrap; }
@@ -723,15 +756,7 @@ table.villages td b { font-weight: 600; }
   .toc::-webkit-scrollbar { display: none; }
   .toc a { display: inline-block; padding: 10px 0; }
   :root:has(.toc) { scroll-padding-top: 4rem; }  /* a heading jumped to is not under the row (WCAG 2.4.11) */
-  /* the guide's contents the same way (30 Nov 2026, the phone analysis: 29 screens, read on election day with one
-     thumb, and its 16 links were only at the top) */
-  .guide-toc { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--border); margin: 12px 0 4px; }
-  .guide-toc ol { display: flex; gap: 0 18px; columns: auto; list-style: none; margin: 0; padding: 0; white-space: nowrap; overflow-x: auto; scrollbar-width: none; line-height: 1.5; }
-  .guide-toc ol::-webkit-scrollbar { display: none; }
-  .guide-toc li { margin: 0; }
-  .guide-toc a { display: inline-block; padding: 10px 0; }
-  :root:has(.guide-toc) { scroll-padding-top: 4rem; }
-  .guide h2[id] { scroll-margin-top: 4rem; }
+
 }
 @media print {
   header.top, .filters, .round-nav, .foot, .crumbs, .tools, button.more { display: none; }

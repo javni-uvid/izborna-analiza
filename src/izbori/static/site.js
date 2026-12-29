@@ -10,6 +10,55 @@
     for (const ch of String(s).toLowerCase()) out += CYR[ch] ?? ch;
     return out.replace(/đ/g, 'dj').normalize('NFD').replace(/[̀-ͯ]/g, '');
   };
+  // Search the rendered guide in either script. Leave the full text and its anchors in place.
+  const finder = document.querySelector('.guide-find');
+  if (finder) {
+    const input = finder.querySelector('input');
+    const hits = finder.querySelector('#pogoci');
+    const entries = [];
+    let heading;
+    document.querySelectorAll('.guide > h2, .guide > h3, .guide > p, .guide li, .guide tbody tr').forEach((el, i) => {
+      if (el.matches('h2, h3')) heading = el;
+      if (!heading || el.querySelector('ul, ol')) return;
+      const label = el.cells ? Array.from(el.cells, c => c.textContent).join(' · ') : el.textContent.trim();
+      el.id ||= 'vodic-' + i;
+      entries.push({el, heading, label, text: fold(label)});
+    });
+    function searchGuide() {
+      const value = fold(input.value.trim());
+      const article = value.match(/^cl(?:an)?\.?\s*(\d+)$/);
+      const query = article ? article[1] : value;
+      hits.replaceChildren();
+      if (!query) return;
+      const seen = new Set();
+      for (const {el, heading, label, text} of entries) {
+        if (article && !el.querySelector(`a[href$="#clan_${query}"]`)) continue;
+        const at = text.indexOf(query);
+        if (at < 0 || seen.has(heading)) continue;
+        seen.add(heading);
+        const a = document.createElement('a');
+        a.href = '#' + el.id;
+        a.textContent = heading.textContent;
+        if (el !== heading) {
+          const snippet = document.createElement('span');
+          const start = Math.max(0, at - 34);
+          snippet.textContent = (start ? '…' : '') + label.slice(start, start + 96) + (label.length > start + 96 ? '…' : '');
+          a.append(snippet);
+        }
+        hits.append(a);
+      }
+      if (!hits.childElementCount) hits.textContent = hits.dataset.empty;
+    }
+    input.addEventListener('input', searchGuide);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        input.blur();
+        hits.querySelector('a')?.click();
+      }
+    });
+    finder.hidden = false;
+    searchGuide();
+  }
   const lang = document.documentElement.lang || 'en';
   // An address built from the page's own values is used only when it is a plain relative path (osnova:
   // security.md, addresses only from values checked here): no scheme, no other host.
