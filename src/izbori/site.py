@@ -1564,7 +1564,7 @@ class Site:
             })
         items.sort(key=lambda x: (x["rank"], latin(x["s"].municipality) if x["s"] else "", int(x["s"].number)
                                   if x["s"] and x["s"].number.isdigit() else 0))
-        mun_options = sorted({(m["code"], m["name"]) for m in municipalities if m["flagged"]},
+        mun_options = sorted({(m["code"], m["name"]) for m in municipalities},
                              key=lambda m: latin(m[1]))
         self.write(loc, base + "check.html", "check.html", items=items, mun_options=mun_options, checks=CHECKS,
                    groups=GROUPS, counts=counts, group_counts=group_counts, **common)

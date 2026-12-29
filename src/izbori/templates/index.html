@@ -28,6 +28,15 @@
     <div class="search-out" data-search-results data-error="{{ t('search_failed') }}" data-none="{{ t('search_none') }}" aria-live="polite"></div>
   </form>
   <ul class="door-recent" data-recent="places" data-heading="{{ t('door1_recent') }}" hidden></ul>
+  <nav class="home-tasks" aria-label="{{ t('doors_label') }}">
+    {% for url, label, icon in [
+      ('elections.html', 'results_heading', 'M4 10h16v11H4zM8 10V3h8v7M10 6h4M8 14h8'),
+      ('repeat.html', 'nav_repeat', 'M12 3 2 21h20L12 3zM12 9v5m0 3v1'),
+      ('municipalities.html', 'nav_municipalities', 'M2 9l10-6 10 6H2zM5 12v6m7-6v6m7-6v6M2 21h20'),
+      ('explore.html', 'nav_explore', 'M3 3v18h18M8 16v-4m5 4V6m5 10V9')] %}
+    <a href="{{ link(url) }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icon }}"/></svg>{{ t(label) }}</a>
+    {% endfor %}
+  </nav>
   {% if pres and home.tally %}
   {% include "_tally.html" %}
   {% include "_pres_facts.html" %}

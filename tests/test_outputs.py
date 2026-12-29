@@ -102,7 +102,7 @@ def test_site(site, archive):
             assert ('../' if prefix else '') + rel in elections
     assert home.index('id="pretraga"') < home.index('<details class="fold">')
     assert 'data-search-results data-error="' in home
-    assert home.count('<article class="door') == 3 and "Za kontrolore i koordinatore" in home
+    assert home.count('<article class="door') == 3 and "Pregled opštine" in home
     assert 'Probajte: <a href="novi-sad/"' in home and re.search(r'href="[a-z0-9-]+/\d+/"', home)  # by name: a municipality, a place
     assert '<select id="opstina" name="m" data-base="">' in home and 'value="bujanovac/"' in home
     assert home.count('class="so-card') == 4
@@ -120,14 +120,19 @@ def test_site(site, archive):
     # the guide's link reads its whole name; phones show the short one from the attribute, not a second text
     assert '<a href="guide.html" title="Vodič za kontrolore i posmatrače">Vodič</a>' in home
     nav = re.search(r'<nav class="main-nav".*?</nav>', home, re.S).group(0)
-    assert [a for a in re.findall(r">([^<]+)</a>", nav)] == ["Početna", "Izbori", "Za kontrolore i koordinatore", "Upozorenja",
-                                                               "Analize i podaci", "Vodič"]
-    # on a phone, four doors at the bottom; Coordinators and Analyses in the header's menu (B3, 30 Nov 2026)
+    assert [a for a in re.findall(r">([^<]+)</a>", nav)] == ["Početna", "Izbori", "Opštine", "Upozorenja",
+                                                               "Analize", "Vodič"]
+    tasks = re.search(r'<nav class="home-tasks".*?</nav>', home, re.S).group(0)
+    assert re.findall(r'href="([^"]+)"', tasks) == ["elections.html", "repeat.html", "municipalities.html", "explore.html"]
+    election = (out / "r/680072/index.html").read_text(encoding="utf-8")
+    assert 'class="round-nav"' not in election and 'href="#check">Sažetak upozorenja' in election
+    assert 'href="../../r/680072/check.html">Sva upozorenja za ove izbore' in election
+    # on a phone, four doors at the bottom; Municipalities and Analyses in the header's menu (B3, 30 Nov 2026)
     bar = re.search(r'<nav class="dno".*?</nav>', home, re.S).group(0)
-    assert re.findall(r"</svg>([^<]+)</a>", bar) == ["Moje mesto", "Izbori", "Upozorenja", "Vodič"]
-    assert bar.count('aria-current="page"') == 1 and 'href="index.html#pretraga" aria-current="page"' in bar
+    assert re.findall(r"</svg>([^<]+)</a>", bar) == ["Početna", "Izbori", "Upozorenja", "Vodič"]
+    assert bar.count('aria-current="page"') == 1 and 'href="index.html" aria-current="page"' in bar
     more = re.search(r'<nav class="menu-more".*?</nav>', home, re.S).group(0)
-    assert re.findall(r">([^<]+)</a>", more) == ["Za kontrolore i koordinatore", "Analize i podaci"]
+    assert re.findall(r">([^<]+)</a>", more) == ["Opštine", "Analize"]
     label = "Nađi svoje biračko mesto" if "824732" in archive.round_ids() else "Pretražite rezultate ranijih izbora"
     assert f'<label for="pretraga" class="search-label">{label}</label>' in home
     for target in ('href="municipalities.html"', 'href="about.html#podaci"', 'href="elections.html"',
@@ -204,6 +209,8 @@ def test_explore(site, archive):
     for prefix in ("", "cyr/"):
         page = (out / prefix / "explore.html").read_text(encoding="utf-8")
         assert re.search(r'<a href="[^"]*explore\.html"[^>]* aria-current="page">', page)
+        assert page.index('name="mun"') < page.index('data-filters')
+        assert 'data-area' in page and 'data-alerts' in page
         assert "static/explore.js" in page and "<noscript>" in page
         meta = json.loads(re.search(r'<script type="application/json" id="ex-meta">(.*?)</script>', page, re.S).group(1))
         assert meta["loc"] == {"": "lat", "cyr/": "cyr"}[prefix]

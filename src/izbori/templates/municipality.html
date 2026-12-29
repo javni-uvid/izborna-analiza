@@ -18,13 +18,15 @@
 {% endif %}
 <h1>{{ name(m.name) }}</h1>
 <p class="mun-line">{{ t('mun_stations', n=i(m.stations)) if m.counted == m.stations else t('mun_stations_counted', n=i(m.stations), counted=i(m.counted)) }} · {{ t('registered') }}: {{ i(m.registered) }}{% if history %} · {{ t('mun_in_elections', n=i(history.n)) if history.n > 1 else t('mun_in_one_election') }} · <a href="{{ root }}feed/{{ m.code }}.{{ 'en' if loc == 'en' else 'sr' }}.xml" type="application/atom+xml">{{ t('mun_feed_short') }}</a> · <a href="{{ root }}api/m/{{ m.code }}.json" type="application/json">{{ t('json_link') }}</a>{% elif part %} · <a href="{{ mun_href(m.code) }}">{{ name(part_info.whole) }}</a>{% else %} · <a href="{{ mun_href(m.code) }}">{{ t('mun_across_link') }}</a>{% endif %}{% if city %} · <a href="{{ city_href(city.slug) }}">{{ t('mun_city_own' if city.own else 'mun_city_link', city=name(city.name), n=i(city.n)) }}</a>{% endif %}</p>
+<details class="jump"><summary>{{ t('jump_mun') }}</summary>
 <nav class="toc" aria-label="{{ t('on_this_page') }}">
-  <a href="#result">{{ t('mun_result_heading') }}</a> · <a href="#compare">{{ t('co_compare_heading') }}</a>{% if weak %} · <a href="#weak">{{ t('co_weak_heading') }}</a>{% endif %}{% if devs %} · <a href="#my-list-chart">{{ t('co_dev_heading') }}</a>{% endif %}{% if villages|length > 1 %} · <a href="#naselja">{{ t('vi_heading' ~ q) }}</a>{% endif %} · <a href="#stations">{{ t('stations_heading') }}</a>{% if history %} · <a href="#kroz-izbore">{{ t('mun_across_heading') }}</a>{% endif %}
-</nav>
+  <a href="#result">{{ t('mun_result_heading') }}</a> <a href="#compare">{{ t('co_compare_heading') }}</a>{% if weak %} <a href="#weak">{{ t('co_weak_heading') }}</a>{% endif %}{% if devs %} <a href="#my-list-chart">{{ t('co_dev_heading') }}</a>{% endif %}{% if villages|length > 1 %} <a href="#naselja">{{ t('vi_heading' ~ q) }}</a>{% endif %} <a href="#stations">{{ t('stations_heading') }}</a>{% if history %} <a href="#kroz-izbore">{{ t('mun_across_heading') }}</a>{% endif %}
+</nav></details>
 {% if strip|length > 1 %}
+<details class="jump"><summary>{{ (strip|selectattr('current')|first).short }} · {{ t('jump_round') }}</summary>
 <nav class="el-strip" aria-label="{{ t('mun_strip_label') }}">
   {% for e in strip %}<a href="{{ link(e.href) }}"{% if e.current %} aria-current="page"{% endif %}>{{ e.short }}{% if e.current %}<small>{{ e.date }}{% if loop.first %} · {{ t('mun_strip_latest') }}{% endif %}</small>{% endif %}</a>{% endfor %}
-</nav>
+</nav></details>
 {% endif %}
 {{ mx.data_note() }}
 
