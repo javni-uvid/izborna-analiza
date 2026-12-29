@@ -4,33 +4,65 @@
 {% block main %}
 {{ mx.crumbs([(t('crumbs_home'), link('index.html')), (t('nav_elections'), none)]) }}
 <h1 class="page-title">{{ t('rounds_heading') }}</h1>
-{% if home.presidential %}
-<details class="fold">
-  <summary>{{ t('pres_files') }}</summary>
-  <p class="next-date">{{ t('pres_date') }}</p>
-  {% include "_presidential.html" %}
-</details>
-{% endif %}
-{% if not rounds %}<p>{{ t('no_rounds') }}</p>{% else %}
-<div class="table-wrap">
-<table class="ledger blocks" id="archive">
-  <thead><tr><th>{{ t('home_col_election') }}</th><th>{{ t('home_col_date') }}</th><th class="num">{{ t('stations') }}</th><th class="num">{{ t('flagged') }}</th><th>{{ t('home_col_share') }}</th></tr></thead>
-  <tbody>
-  {% for r in rounds %}
-    <tr>
-      <td><a href="{{ link('r/' ~ r.id ~ '/index.html') }}"><strong>{{ r.title_display }}</strong></a>{% if r.counting %}<div class="small muted">{{ t('counted_of', counted=i(r.counted), total=i(r.total)) }}</div>{% endif %}</td>
-      <td class="nowrap muted">{{ r.date }}</td>
-      <td class="num">{{ i(r.total) }}</td>
-      <td class="num"><a href="{{ link('r/' ~ r.id ~ '/check.html') }}"><strong>{{ i(r.flagged) }}</strong></a></td>
-      <td><span class="share"><span class="track" aria-hidden="true"><span style="width: {{ '%.1f'|format(r.bar) }}%"></span></span><span class="val">{{ pct(r.share, 1) }}</span></span></td>
-    </tr>
+{% set kinds = [('presidential', 'predsednicki'), ('parliamentary', 'parlamentarni'), ('local', 'lokalni')] %}
+<div class="election-picker">
+  <nav class="election-cards" aria-label="{{ t('rounds_heading') }}">
+    {% for kind, slug in kinds %}
+    {% set group = rounds|selectattr('kind', 'equalto', kind)|list %}
+    <a class="election-card" href="#{{ slug }}">
+      <svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        {% if kind == 'presidential' %}
+        <circle cx="16" cy="9" r="5"/><path d="M6 27v-2a10 9 0 0 1 20 0v2zM12 17l4 5 4-5"/>
+        {% elif kind == 'parliamentary' %}
+        <path d="M3 12 16 4l13 8H3zm3 13h20M3 28h26M7 15v7m6-7v7m6-7v7m6-7v7"/>
+        {% else %}
+        <path d="M26 13c0 7-10 16-10 16S6 20 6 13a10 10 0 1 1 20 0z"/><circle cx="16" cy="13" r="3.5"/>
+        {% endif %}
+      </svg>
+      <span>{{ kind_name(kind) }}</span>
+      <span class="election-count">{{ i(group|length) }}</span>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+    </a>
+    {% endfor %}
+  </nav>
+  {% for kind, slug in kinds %}
+  {% set group = rounds|selectattr('kind', 'equalto', kind)|list %}
+  <section class="election-group" id="{{ slug }}" tabindex="-1" aria-labelledby="{{ slug }}-title">
+    <h2 id="{{ slug }}-title">{{ kind_name(kind) }}</h2>
+    {% if group %}
+      <div class="table-wrap">
+      <table class="ledger blocks" aria-labelledby="{{ slug }}-title">
+        <thead><tr><th>{{ t('home_col_election') }}</th><th>{{ t('home_col_date') }}</th><th class="num">{{ t('stations') }}</th><th class="num">{{ t('flagged') }}</th><th>{{ t('home_col_share') }}</th></tr></thead>
+        <tbody>
+        {% for r in group %}
+          <tr>
+            <td><a href="{{ link('r/' ~ r.id ~ '/index.html') }}"><strong>{{ r.title_display }}</strong></a>{% if r.counting %}<div class="small muted">{{ t('counted_of', counted=i(r.counted), total=i(r.total)) }}</div>{% endif %}</td>
+            <td class="nowrap muted">{{ r.date }}</td>
+            <td class="num">{{ i(r.total) }}</td>
+            <td class="num"><a href="{{ link('r/' ~ r.id ~ '/check.html') }}"><strong>{{ i(r.flagged) }}</strong></a></td>
+            <td><span class="share"><span class="track" aria-hidden="true"><span style="width: {{ '%.1f'|format(r.bar) }}%"></span></span><span class="val">{{ pct(r.share, 1) }}</span></span></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    {% else %}<p>{{ t('no_group_rounds') }}</p>{% endif %}
+    {% if kind == 'presidential' and home.presidential %}
+      <details class="fold">
+        <summary>{{ t('pres_files') }}</summary>
+        <p class="next-date">{{ t('pres_date') }}</p>
+        {% include "_presidential.html" %}
+      </details>
+    {% endif %}
+  </section>
   {% endfor %}
-  </tbody>
-</table>
 </div>
-{{ mx.blocks_style('#archive', [(':first-child', none, 'name'), (':nth-child(2)', t('home_col_date'), 'pair'),
+{% for r in rounds if r.kind not in kinds|map(attribute=0)|list %}
+<a class="other-election" href="{{ link('r/' ~ r.id ~ '/index.html') }}">{{ r.title_display }} <span aria-hidden="true">→</span></a>
+{% endfor %}
+{{ mx.blocks_style('table.ledger', [(':first-child', none, 'name'), (':nth-child(2)', t('home_col_date'), 'pair'),
     (':nth-child(3)', t('stations'), 'pair'), (':nth-child(4)', t('flagged'), 'pair'),
     (':nth-child(5)', t('flagged_share'), 'pair')]) }}
-<p class="small muted">{{ t('last_change') }}: {{ time(rounds[0].fetched) }}</p>
+{% if rounds %}<p class="small muted">{{ t('last_change') }}: {{ time(rounds[0].fetched) }}</p>
 {% endif %}
 {% endblock %}

@@ -174,6 +174,7 @@ S: dict[str, tuple[str, str]] = {
     "kind_unknown": ("Избори", "Election"),
     # overview
     "rounds_heading": ("Избори у архиви", "Elections in the archive"),
+    "no_group_rounds": ("У овој групи још нема избора.", "No elections in this group yet."),
     "no_rounds": ("Архива је још празна.", "The archive is empty so far."),
     "counting": ("Бројање у току", "Counting in progress"),
     "complete": ("Сва бирачка места обрађена", "All polling stations counted"),
