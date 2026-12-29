@@ -2,5 +2,84 @@
  "final_pending": [],
  "final_sent": [],
  "last_sent": null,
- "pending": []
+ "pending": [
+  {
+   "counted": 8237,
+   "flags": [
+    {
+     "code": "voting_annulled",
+     "data": {
+      "first": "2026-12-29T10:28",
+      "forms": [
+       "RG-9"
+      ],
+      "n": 1,
+      "repeat": false
+     },
+     "id": "70084/19:voting_annulled",
+     "m": "Бела Паланка",
+     "mc": "70084",
+     "name": "ОСНОВНА ШКОЛА",
+     "no": "19",
+     "station": "70084/19"
+    },
+    {
+     "code": "voting_annulled",
+     "data": {
+      "first": "2026-12-28T16:08",
+      "forms": [
+       "RG-9"
+      ],
+      "n": 1,
+      "repeat": false
+     },
+     "id": "70734/51:voting_annulled",
+     "m": "Град Лозница",
+     "mc": "70734",
+     "name": "ГРАДСКА УПРАВА - ШАЛТЕР САЛА",
+     "no": "51",
+     "station": "70734/51"
+    },
+    {
+     "code": "results_undetermined",
+     "data": {
+      "first": "2026-12-28T15:28",
+      "forms": [
+       "RG-8"
+      ],
+      "n": 1,
+      "repeat": false
+     },
+     "id": "70874/10:results_undetermined",
+     "m": "Град Нови Пазар",
+     "mc": "70874",
+     "name": "ОСНОВНА ШКОЛА",
+     "no": "10",
+     "station": "70874/10"
+    },
+    {
+     "code": "voting_annulled",
+     "data": {
+      "first": "2026-12-29T12:02",
+      "forms": [
+       "RG-9"
+      ],
+      "n": 1,
+      "repeat": false
+     },
+     "id": "70939/73:voting_annulled",
+     "m": "Град Пирот",
+     "mc": "70939",
+     "name": "ЗЗ \"РАГОДЕШ\"",
+     "no": "73",
+     "station": "70939/73"
+    }
+   ],
+   "kind": "presidential",
+   "round": "824732",
+   "t": "2026-12-29T12:54:26+00:00",
+   "title": "Председнички 2026",
+   "total": 8307
+  }
+ ]
 }
