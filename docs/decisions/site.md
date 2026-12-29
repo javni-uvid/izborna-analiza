@@ -783,3 +783,9 @@ filter. A failed search index can be retried and has its own message. Clearing a
 Use labeled blocks for the elections archive on phones and fold the candidate PDF and CSVs together.
 Put results before checks on the election page and before the historical comparison at a polling station.
 Keep the minutes shortcut by the latest result.
+
+## 29 December 2026 · Election archive cards
+
+Show three large links on Elections. Use the archived kind for membership and the existing newest-first
+order for each list. Keep provincial elections separately reachable. The fragment selects the list in CSS,
+so links are shareable and Back restores the group without scripts. Print all groups.
