@@ -8,6 +8,7 @@ This shows who was appointed before election day, not who turned up; attendance 
 
 from __future__ import annotations
 
+import csv
 import json
 import os
 import re
@@ -80,6 +81,34 @@ def link_path(url: str) -> str:
 DOC_KINDS = {"standing": "board_standing", "standing_change": "board_standing_change", "extended": "board_extended",
              "extended_change": "board_extended_change", "extended_end": "board_extended_change",
              "extended_rejected": "board_refused", "other": "board_other"}
+
+
+STANDING_ROLES = ("chair", "vice", "member1", "deputy1", "member2", "deputy2")
+STANDING_GROUPS = ("students", "pobedjuje", "administration")
+
+
+def reviewed_standing(directory: Path, store: dict) -> dict:
+    """Original appointments reviewed by document ID. A parliamentary group is not a ballot number."""
+    path = directory / "standing.csv"
+    out = {}
+    if not path.exists():
+        return out
+    docs = store.get("docs", {})
+    changed = {d.get("s") for d in docs.values() if d.get("k") == "standing_change"}
+    with path.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            key = row["station"]
+            doc = docs.get(row["document"], {})
+            if doc.get("s") != key or doc.get("k") != "standing" or doc.get("r") or not doc.get("u"):
+                continue
+            groups = {}
+            for role in STANDING_ROLES:
+                group = row[role]
+                if group not in STANDING_GROUPS or key in out:
+                    raise ValueError(f"Invalid standing review for {key}")
+                groups.setdefault(group, []).append(role)
+            out[key] = {"groups": groups, "changed": key in changed}
+    return out
 
 
 def station_docs(store: dict) -> dict:

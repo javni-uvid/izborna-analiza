@@ -94,3 +94,9 @@ Version 5 requires a unique full name in either case for this ballot, independen
 Read the originals again since archived slots omit names. Choose the repeat vote before checking readability.
 Treat incomplete appointment sets as unknown throughout the site and exports so a missing match cannot
 become evidence of absence. Distinguish appointed members and deputies from attendance in the minutes.
+
+### 2026-12-29 — Standing and extended polling boards
+
+Station and municipality pages distinguish initial standing appointments by proposer from extended appointments by ballot number. The latter remain the basis of coverage statistics. A parliamentary group's proposal cannot be assigned to a presidential candidate by number. An appointment alone does not establish attendance.
+
+The 23 initial RIK decisions for Mali Iđoš in presidential round 824732 were checked by role using masked scans. The reviewed standing.csv records the source document ID, station key and six proposer codes in printed role order. The codes denote the student parliamentary group, the group abbreviated to Srbija pobeđuje, and the municipal administration head. No personal names are kept. A changed document key, kind, missing link or repeat cannot supply this review. Later changes are linked and marked separately. For unreviewed places consult the original standing decision.

@@ -165,6 +165,7 @@ class Site:
                     c["address"] = ""
             self.ctrl_cache[rid] = cov
             self.board_docs_cache[rid] = boards.station_docs(store)
+            self.standing[rid] = boards.reviewed_standing(self.archive.dir(rid), store)
         return self.ctrl_cache[rid]
 
     def commission_of(self, rid: str) -> dict:
@@ -392,7 +393,7 @@ class Site:
                              "notes": a.notes.get(s.key, []), "ctrl": ctrl.get(s.key), "ctrl_known": bool(ctrl),
                              "no_ctrl": missing_controllers(ctrl.get(s.key), len(a.round.contestants)),
                              "docs": a.documents.get(s.key, []), "review": a.reviews.get(s.key),
-                             "board_docs": self.board_docs_of(rid).get(s.key, []),
+                             "board_docs": self.board_docs_of(rid).get(s.key, []), "standing": self.standing[rid].get(s.key),
                              "n_lists": len(a.round.contestants), "kind": a.round.kind,
                              "top": self.top_three(rid, s.votes) if s.counted else [],
                              "results": self.place_results(rid, s) if s.counted else ([], 0, 0),
@@ -479,7 +480,7 @@ class Site:
                           self.mun_votes[rid][s.municipality_code],
                           self.peers[rid]["st"].get(s.municipality_code, {}).get("digest"),
                           self.analyses[rid].documents.get(s.key), self.analyses[rid].reviews.get(s.key),
-                          self.board_docs_of(rid).get(s.key)))
+                          self.board_docs_of(rid).get(s.key), self.standing[rid].get(s.key)))
         return repr(parts)
 
     def round_key(self, rid: str) -> str:
@@ -490,7 +491,7 @@ class Site:
             for r in self.rids[: self.rids.index(rid) + 1]:
                 d = self.archive.dir(r)
                 files += [d / n for n in ("results.csv", "meta.json", "changes.jsonl", "snapshots.jsonl", "state.json",
-                                          "flags_seen.json", "first_seen.json", "boards.json", "documents.json",
+                                          "flags_seen.json", "first_seen.json", "boards.json", "standing.csv", "documents.json",
                                           "observer_reviews.csv", "commission.json")]
                 if self.notes_dir:
                     files.append(Path(self.notes_dir) / f"{r}.csv")
@@ -1103,6 +1104,7 @@ class Site:
         self.cache: dict = {}
         self.ctrl_cache: dict = {}
         self.board_docs_cache: dict = {}
+        self.standing: dict = {}
         self.commission_cache: dict = {}
         self.publishing_cache: dict = {}
         self.city_cache: dict = {}
@@ -1370,7 +1372,7 @@ class Site:
                   "ctrl_readable": ctrl_readable, "a": a, "rnd": a.round, "totals": a.totals, "base": base,
                   "view": self.round_view(a), "snapshots": a.snapshots, "label": label,
                   "rtitle": self.round_title(a.round, loc), "rshort": self.short_title(a.round, loc),
-                  "st_path": self.st_path, "ctrl": ctrl, "ctrl_known": bool(ctrl), "ctrl_table": ctrl_table}
+                  "st_path": self.st_path, "ctrl": ctrl, "ctrl_known": bool(ctrl), "ctrl_table": ctrl_table, "standing": self.standing[rid]}
         by_code: dict[str, list] = defaultdict(list)
         for s in a.round.stations:
             by_code[s.municipality_code].append(s)

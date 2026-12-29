@@ -529,3 +529,26 @@ def test_incomplete_appointments_cannot_establish_absence():
         assert controller_of(c, 1) is None
     repeated = coverage({"docs": {"a": dict(first, slots=[]), "b": dict(first, r=True)}})["1/1"]
     assert controller_of(repeated, 2) == "member"
+
+
+def test_reviewed_standing_is_bound_to_source_and_separate_from_ballot_numbers(tmp_path):
+    from izbori.boards import coverage, reviewed_standing
+
+    store = {"docs": {
+        "101": {"k": "standing", "s": "80241/1", "u": "/original.pdf"},
+        "102": {"k": "standing_change", "s": "80241/1"},
+        "103": {"k": "extended", "s": "80241/1", "slots": [[2, True, False]]},
+    }}
+    (tmp_path / "standing.csv").write_text(
+        "document,station,chair,vice,member1,deputy1,member2,deputy2\n"
+        "101,80241/1,students,administration,pobedjuje,students,administration,students\n",
+        encoding="utf-8")
+    reviewed = reviewed_standing(tmp_path, store)["80241/1"]
+    assert reviewed["groups"]["students"] == ["chair", "deputy1", "deputy2"]
+    assert reviewed["changed"]
+    assert set(coverage(store)["80241/1"]["lists"]) == {"2"}
+    for change in ({"s": "80241/2"}, {"k": "extended"}, {"r": True}, {"u": ""}):
+        old = store["docs"]["101"]
+        store["docs"]["101"] = {**old, **change}
+        assert not reviewed_standing(tmp_path, store)
+        store["docs"]["101"] = old
