@@ -4,17 +4,16 @@
 {% block main %}
 {{ mx.crumbs([(t('crumbs_home'), link('index.html')), (t('nav_elections'), none)]) }}
 <h1 class="page-title">{{ t('rounds_heading') }}</h1>
-<p class="lede">{{ t('elections_lede') }}</p>
 {% if home.presidential %}
-<section class="next next-strip">
-  <h2>{{ t('pres_title') }}</h2>
+<details class="fold">
+  <summary>{{ t('pres_files') }}</summary>
   <p class="next-date">{{ t('pres_date') }}</p>
   {% include "_presidential.html" %}
-</section>
+</details>
 {% endif %}
 {% if not rounds %}<p>{{ t('no_rounds') }}</p>{% else %}
-<div class="table-scroll">
-<table class="ledger">
+<div class="table-wrap">
+<table class="ledger blocks" id="archive">
   <thead><tr><th>{{ t('home_col_election') }}</th><th>{{ t('home_col_date') }}</th><th class="num">{{ t('stations') }}</th><th class="num">{{ t('flagged') }}</th><th>{{ t('home_col_share') }}</th></tr></thead>
   <tbody>
   {% for r in rounds %}
@@ -29,6 +28,9 @@
   </tbody>
 </table>
 </div>
+{{ mx.blocks_style('#archive', [(':first-child', none, 'name'), (':nth-child(2)', t('home_col_date'), 'pair'),
+    (':nth-child(3)', t('stations'), 'pair'), (':nth-child(4)', t('flagged'), 'pair'),
+    (':nth-child(5)', t('flagged_share'), 'pair')]) }}
 <p class="small muted">{{ t('last_change') }}: {{ time(rounds[0].fetched) }}</p>
 {% endif %}
 {% endblock %}

@@ -75,14 +75,19 @@
             });
             items = cities.concat(parts, mun, st);
           })
-          .catch(() => { items = []; });
+          .catch(() => { loading = null; });
       }
       return loading;
     };
     const render = () => {
       out.textContent = '';
       const q = fold(input.value.trim());
-      if (!q || !items) return;
+      hits = [];
+      if (!q) return;
+      if (!items) {
+        out.textContent = out.dataset.error;
+        return;
+      }
       const words = q.split(/\s+/);
       const numbers = words.filter((w) => /^\d+$/.test(w));
       hits = items.filter(([, f]) => words.every((w) => f.includes(w)));

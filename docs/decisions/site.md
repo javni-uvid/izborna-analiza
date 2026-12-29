@@ -772,3 +772,14 @@ number-only match. Missing matches, pending counts and missing document links ar
 The visits report groups paths before applying the publication threshold so that rarely opened stations
 count towards their category. Keep the top pages list separate. Use half-open UTC intervals to split capped
 queries without double counting, and warn when the grouped sum differs from the host sum or a cap remains.
+
+## 29 December 2026 · Shorter pages on phones
+
+Keep the polling station search above the tally so it is reachable without scrolling past every candidate.
+Show the reporting status, time, denominator and every candidate together. Native disclosures hold extra
+figures, examples, the municipality picker, analyses and source notes. The tally links to the municipality
+filter. A failed search index can be retried and has its own message. Clearing a query clears the previous hit.
+
+Use labeled blocks for the elections archive on phones and fold the candidate PDF and CSVs together.
+Put results before checks on the election page and before the historical comparison at a polling station.
+Keep the minutes shortcut by the latest result.

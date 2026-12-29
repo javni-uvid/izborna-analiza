@@ -62,7 +62,6 @@
 
 {% block main %}
 {% set po = part_of(s.key) %}{{ mx.crumbs([(t('crumbs_home'), link('index.html')), (name(mname(s.municipality)), mun_href(s.municipality_code))] + ([(name(po[0]), link(po[1]))] if po else []) + [(t('station_no') ~ ' ' ~ s.number, none)]) }}
-<p class="kicker">{{ name(mname(s.municipality)) }} · {{ t('st_kicker') }} · {{ t('station_history') }}</p>
 <h1 class="station-title">{{ t('station_no') }} {{ s.number }}{% if s.name %} · {{ name(s.name) }}{% endif %}</h1>
 {# One line under the title, then the result (D3, 30 Nov 2026, the maintainer's pick of the phone analysis): where the
    place is, how many elections the archive has here, and that its address and documents are below, in the newest
@@ -76,7 +75,6 @@
 </nav>
 {% endif %}
 
-{% if compare_pres %}{% include "_pres_compare.html" %}{% endif %}
 {% set latest = rows[0] %}
 <section class="el el-latest" id="e-{{ latest.rid }}">
   <div class="sec-head"><h2><a href="{{ link('r/' ~ latest.rid ~ '/m/' ~ latest.s.municipality_code ~ '.html') }}#bm-{{ latest.s.number }}">{{ latest.short }}</a></h2><span class="muted">{{ latest.date }} · {{ t('st_latest_note') }}</span>{% if latest.flags %}<span class="el-flags">{% if latest.flags|length == 1 %}{{ t('st_flags_one') }}{% else %}{{ t('st_flags_n', n=latest.flags|length) }}{% endif %}</span>{% endif %}</div>
@@ -86,6 +84,7 @@
   <p class="tools small"><a href="{{ link('r/' ~ rows[0].rid ~ '/m/' ~ s.municipality_code ~ '.html') }}">{{ t('st_mun_link', mun=name(mname(s.municipality))) }}</a> · <button type="button" class="link-button" data-print hidden>{{ t('print') }}</button></p>
 </section>
 
+{% if compare_pres %}{% include "_pres_compare.html" %}{% endif %}
 <section class="across" id="kroz-izbore">
   {{ mx.analysis(analysis) }}
   {{ mx.trends(charts, t('trend_here_place'), t('trend_ref_mun')) }}

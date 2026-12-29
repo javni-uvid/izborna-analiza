@@ -81,10 +81,14 @@ def test_site(site, archive):
         assert "Predsednički izbori 2026" in home and "27. decembar" in home
     for prefix in ("", "cyr/"):
         elections = (out / prefix / "elections.html").read_text(encoding="utf-8")
+        assert 'class="ledger blocks" id="archive"' in elections
+        assert '<details class="fold">' in elections
         for file in ("mesta.csv", "poredjenje.csv"):
             rel = "predsednicki-2026-12-21/" + file
             assert (out / rel).read_bytes() == (archive.root / rel).read_bytes()
             assert ('../' if prefix else '') + rel in elections
+    assert home.index('id="pretraga"') < home.index('<details class="fold">')
+    assert 'data-search-results data-error="' in home
     assert home.count('<article class="door') == 3 and "Za kontrolore i koordinatore" in home
     assert 'Probajte: <a href="novi-sad/"' in home and re.search(r'href="[a-z0-9-]+/\d+/"', home)  # by name: a municipality, a place
     assert '<select id="opstina" name="m" data-base="">' in home and 'value="bujanovac/"' in home
@@ -441,7 +445,7 @@ def test_site_shows_controllers(tmp_path, archive):
     kinds = [d["kind"] for e in api["elections"] if e["round"] == "680072" for d in e["documents"]]
     assert kinds == ["minutes", "observers", "remark", "board_standing", "board_extended"]
     assert "Zapisano na biračkom mestu" in (out / "about.html").read_text(encoding="utf-8")
-    order = [round_page.index(f'id="{x}"') for x in ("check", "results", "controllers", "municipalities", "stats")]
+    order = [round_page.index(f'id="{x}"') for x in ("results", "check", "controllers", "municipalities", "stats")]
     assert order == sorted(order)
     # the Explore page's data: lists 1 and 3 appointed a member or deputy (bits 0 and 2), and an observers' record
     cols = json.loads((out / "api/r/680072/stations.json").read_text(encoding="utf-8"))["stations"]
@@ -455,7 +459,8 @@ def test_site_station_pages_and_breadcrumbs(site):
     pages = sorted(out.glob("*/[0-9]*/index.html"))
     assert pages, "a page for every polling place, at /<municipality>/<number>/"
     text = pages[0].read_text(encoding="utf-8")
-    assert 'class="crumbs"' in text and "Kroz sve izbore" in text
+    assert 'class="crumbs"' in text and 'class="station-title"' in text
+    assert text.index('class="el el-latest"') < text.index('id="kroz-izbore"')
     assert 'class="crumbs"' in (out / "r/680072/check.html").read_text(encoding="utf-8")
     assert (out / "elections.html").exists() and (out / "search.json").exists()
 
