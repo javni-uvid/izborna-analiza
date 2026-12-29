@@ -109,6 +109,8 @@ def test_site(site, archive):
     flags = (out / "repeat.html").read_text(encoding="utf-8")
     assert '<h1 class="page-title">Upozorenja</h1>' in flags
     assert flags.index('data-f="q"') < flags.index('id="rep-groups"') < flags.index('id="rep-mun"')
+    assert 'class="signal-list"' in flags and 'class="other-rounds"' in flags
+    assert re.search(r'href="[^"]+/#e-\d+"', flags)
     assert 'data-extra-filters' in flags and '<details class="kgroup" data-group open' not in flags
     # the guide's link reads its whole name; phones show the short one from the attribute, not a second text
     assert '<a href="guide.html" title="Vodič za kontrolore i posmatrače">Vodič</a>' in home
@@ -583,7 +585,7 @@ def test_municipality_page_for_coordinators(site, archive):
     assert '<table class="villages blocks" id="village-list" data-first="12"' in page
     cards = re.findall(r'<div class="wk[^"]*">\s*<h3>([^<]+)</h3>', page)
     assert cards == ["Upozorenja na više izbora", "Jednoglasnost uz visoku izlaznost", "Bez kontrolora moje liste",
-                     "Nagli rast upisanih", "Izlaznost daleko od okoline", "Nema primedbi, a brojke odskaču"]
+                     "Promena broja upisanih iznad trenda", "Izlaznost daleko od okoline", "Nema primedbi, a brojke odskaču"]
     assert 'class="wk-rule"' in page and "Isto mesto sa bar jednim upozorenjem" in page
 
     rnd = archive.load("680072")

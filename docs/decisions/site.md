@@ -796,3 +796,12 @@ Use the maintainer’s label in both navigation bars and on the page. Lead with 
 groups by election count so a reader can see how many places each contains before opening long tables.
 Keep the distinction between a flag and proof visible. Put filters, recurring checks, methodology and
 municipal comparisons in disclosures. A municipality link opens the filters to show the selected place.
+
+## 29 December 2026 · Signals at each station
+
+List each signal once, recurring signals first, with direct links to that station’s elections. Retain the
+number-change marker, distinguish pending results from missing coverage, and keep the election count
+independent of the number of signals. The main table and the lazy group share this layout.
+The labels describe deviations from a trend. A relative increase can occur during an absolute decline.
+The invalid-ballot comparison uses normalized station names, including empty names. An address cannot
+be inferred from a matching name.

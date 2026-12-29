@@ -108,7 +108,7 @@
     {% endif %}
 
     {% set items = [] %}{% for s in weak.register[:5] %}{% set f = flag_text[s.key]['registered_jump'] %}{% set _ = items.append(('<a href="' ~ link(st_path(rnd.id, s.key)) ~ '"><b>' ~ t('station_no') ~ ' ' ~ s.number ~ '</b> ' ~ name(s.name) ~ '</a> · ' ~ f)|safe) %}{% endfor %}
-    {{ card(t('co_w4_title'), t('co_w4_rule', jump=pct(rules.registered_jump, 0), redrawn=pct(rules.registered_redrawn, 0)), weak.register|length, t('co_stations_word'), items, link(base + 'check.html') ~ '#m-' ~ m.code, t('co_check_more'), check=t('hint_registered_jump')) }}
+    {{ card(t('co_w4_title'), t('co_w4_rule', jump=num(100 * rules.registered_jump, 0), redrawn=pct(rules.registered_redrawn, 0)), weak.register|length, t('co_stations_word'), items, link(base + 'check.html') ~ '#m-' ~ m.code, t('co_check_more'), check=t('hint_registered_jump')) }}
 
     {% set items = [] %}{% for s in weak.apart[:5] %}{% set f = flag_text[s.key]['turnout_apart'] %}{% set _ = items.append(('<a href="' ~ link(st_path(rnd.id, s.key)) ~ '"><b>' ~ t('station_no') ~ ' ' ~ s.number ~ '</b> ' ~ name(s.name) ~ '</a> · ' ~ f)|safe) %}{% endfor %}
     {{ card(t('co_w5_title'), t('co_w5_rule', pts=num(100 * rules.turnout_apart, 0)), weak.apart|length, t('co_stations_word'), items, link(base + 'check.html') ~ '#m-' ~ m.code, t('co_check_more'), check=t('hint_turnout_apart')) }}

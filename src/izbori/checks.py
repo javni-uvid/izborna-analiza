@@ -212,9 +212,9 @@ GENERIC = {"OSNOVNA", "SKOLA", "DOM", "KULTURE", "MESNA", "ZAJEDNICA", "SALA", "
 def history_flags(rnd: Round, previous: list[Round], links=None) -> list[Flag]:
     """Turnout at a station compared with the same place in the last earlier round that has it (same kind of
     election first). The place is followed by address, name and number (places.py), so a renumbered station is
-    still compared with itself and a new station on an old number is not. The baseline is the median change at the
-    municipality's other stations, so regional swings and a different kind of election don't count. The register
-    is compared the same way (registered_jump), with a ceiling: a rise past `registered_redrawn` is most likely a
+    still compared with itself and a new station on an old number is not. The median includes the station itself.
+    With fewer than five comparable stations, use the median for the pair of elections across municipalities.
+    The register is compared the same way (registered_jump), with a ceiling: a rise at or above `registered_redrawn` is most likely a
     redrawn station area, which moves voters around and says nothing, so it is not compared. The municipality's
     own register change is in stats.register_changes.
 
@@ -242,8 +242,10 @@ def history_flags(rnd: Round, previous: list[Round], links=None) -> list[Flag]:
     for s, p, prev in pairs:
         by_mun[(prev.id, s.municipality_code)].append(s.turnout - p.turnout)
         by_round[prev.id].append(s.turnout - p.turnout)
-        reg_mun[(prev.id, s.municipality_code)].append(s.registered / p.registered - 1)
-        reg_round[prev.id].append(s.registered / p.registered - 1)
+        # Subtract counts before division so 259 vs 185 lands exactly on the 40% cutoff.
+        growth = (s.registered - p.registered) / p.registered
+        reg_mun[(prev.id, s.municipality_code)].append(growth)
+        reg_round[prev.id].append(growth)
     out = []
     for s, p, prev in pairs:
         local = by_mun[(prev.id, s.municipality_code)]
@@ -254,7 +256,7 @@ def history_flags(rnd: Round, previous: list[Round], links=None) -> list[Flag]:
             out.append(Flag(s.key, code, {"before": p.turnout, "now": s.turnout, "base": base, "round": prev.id}))
         # the register: a sudden rise at one station, beyond the municipality's drift, is a known sign of voters
         # registered where they don't live; a rise past "redrawn" is most likely a new boundary and says nothing
-        growth = s.registered / p.registered - 1
+        growth = (s.registered - p.registered) / p.registered
         local = reg_mun[(prev.id, s.municipality_code)]
         reg_base = median(local) if len(local) >= 5 else median(reg_round[prev.id])
         if growth - reg_base >= RULES["registered_jump"] and growth < RULES["registered_redrawn"]:

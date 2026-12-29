@@ -80,3 +80,9 @@ nothing was rewritten to meet them at once.
   1.9 GB at its peak), most of it Jinja rendering the places', the rounds' and the municipalities' pages, with the
   two scripts built one after another (no `fork` on Windows); the module builds the whole archive once, the 2026
   round again and two small rounds twelve times. Making the build faster on Windows is open.
+
+## 29 December 2026 · Register change at the boundary
+
+Subtract the integer registration counts before dividing by the original count. The previous quotient
+minus one rounded 185 to 259 below the exclusive 40% ceiling. Exercise all three adjacent counts in
+the history tests. This preserves the existing rule and weights.
