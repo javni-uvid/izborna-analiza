@@ -848,3 +848,9 @@ Daily support interactions use the three fixed event names in javni-uvid/zailipr
 ## 2026-12-29 — Station actions and summary hierarchy
 
 Readers missed search, compare and share among the station links. Give these three actions gold buttons with icons and persistent labels, stacked inside each button on narrow screens. Keep the existing analysis order and show turnout and the leader as distinct metrics. Highlight warnings only for stations with a signal in their history or municipalities with flagged stations in the latest round shown in the summary.
+
+## 2026-12-29 — Compare stations across elections
+
+Use the archive's linked stations, including older numbers, and the selected round's counted municipal results. Prefer the same census settlement, falling back to other stations in the municipality. Number order breaks ties without claiming geographic proximity. Keep the reference percentages in the page so history works without downloading every round. Fold secondary history and methods below the key figures.
+
+Reuse the browser's three recent places in station search with a clear action. The daily counter receives only fixed names for station search, comparison and share panel opens, each at most once per page load. It does not establish a completed share.

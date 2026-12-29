@@ -227,7 +227,7 @@ def test_a_wide_table_is_a_block_per_row_on_a_phone():
     assert "table.blocks tbody tr[hidden] { display: none; }" in CSS  # "show more" and the filters still hide rows
 
 
-USES = {"podrzi-otvori", "podrzi-kopiraj", "podrzi-slika", "pretraga", "pretraga-prazno", "pretraga-klik", "filter", "sortiranje", "vise", "moja-lista", "vrata-opstina",
+USES = {"bm-pretrazi", "bm-uporedi", "bm-podeli", "podrzi-otvori", "podrzi-kopiraj", "podrzi-slika", "pretraga", "pretraga-prazno", "pretraga-klik", "filter", "sortiranje", "vise", "moja-lista", "vrata-opstina",
         "mapa", "slika", "dokument", "stampa", "csv", "meni-pocetna", "meni-izbori", "meni-koordinatori", "meni-pracenje",
         "meni-analize", "meni-vodic", "traka", "sadrzaj", "mrvice", "tema", "pismo", "istrazi-pitanje", "zaboravi"}
 

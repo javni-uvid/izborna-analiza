@@ -82,8 +82,11 @@
 </nav></details>
 {% endif %}
 
+{% macro round_values(r) -%}
+data-values="{{ r.s.municipality_code }}|{{ r.s.number }}|{{ pct(r.s.turnout, 1) }}|{{ pct(r.e.ref_turnout, 1) }}|{{ pct(r.s.invalid_share, 1) }}|{{ pct(r.e.ref_invalid, 1) }}"
+{%- endmacro %}
 {% set latest = rows[0] %}
-<section class="el el-latest" id="e-{{ latest.rid }}">
+<section class="el el-latest" id="e-{{ latest.rid }}" {{ round_values(latest) }}>
   <div class="sec-head"><h2><a href="{{ link('r/' ~ latest.rid ~ '/m/' ~ latest.s.municipality_code ~ '.html') }}#bm-{{ latest.s.number }}">{{ latest.short }}</a></h2><span class="muted">{{ latest.date }} · {{ t('st_latest_note') }}</span></div>
   {% set minutes = latest.docs|selectattr('kind', 'equalto', 'minutes')|list %}
   <div class="station-actions">
@@ -110,7 +113,7 @@
 <section class="earlier" id="raniji-izbori">
   <div class="sec-head"><h2>{{ t('st_earlier_heading') }}</h2><span class="muted">{{ t('st_earlier_note') }}</span></div>
   {% for e in rows[1:] %}
-  <details class="el el-fold" id="e-{{ e.rid }}">
+  <details class="el el-fold" id="e-{{ e.rid }}" {{ round_values(e) }}>
     <summary>
       <span class="el-name"><a href="{{ link('r/' ~ e.rid ~ '/m/' ~ e.s.municipality_code ~ '.html') }}#bm-{{ e.s.number }}">{{ e.short }}</a><small class="muted">{{ e.date }}</small></span>
       <span class="el-sum muted">{{ election_summary(e) }}</span>

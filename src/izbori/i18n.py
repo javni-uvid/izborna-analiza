@@ -830,6 +830,7 @@ S: dict[str, tuple[str, str]] = {
     "trend_label": ("Графикони кроз изборе", "Charts across elections"),
     # the analysis at the top of the pages across elections (narrative.py)
     "an_heading": ("Укратко", "In short"),
+    "an_more": ("Додатни подаци и методологија", "More data and methodology"),
     "an_note": ("Састављено из РИК-ових бројева, по истим правилима за свако место и сваког учесника. Место по реду рачуна се од највећег.", "Written from RIK's numbers, by the same rules for every place and every contestant. Ranks count from the highest."),
     "ar_context_mun": ("Најновији избори: {short} · поређење са општином", "Latest election: {short} · compared with the municipality"),
     "ar_context_all": ("Најновији избори: {short} · поређење са целим изборима", "Latest election: {short} · compared with the whole election"),

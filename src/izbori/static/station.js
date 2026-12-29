@@ -1,7 +1,6 @@
 // Station tools use the same election data as Analize. Load it only on demand.
 (() => {
   const tools = document.getElementById('bm-tools');
-  const {round: rid, mun, no} = tools.dataset;
   const compare = document.getElementById('bm-compare');
   const {root, bm} = compare.dataset;
   const title = document.querySelector('.el-latest h2').textContent.trim();
@@ -17,25 +16,67 @@
     return !v ? c : c === c.toLowerCase() ? v : v[0].toUpperCase() + v.slice(1);
   });
 
+  // The archive already joins renumbered stations. Use the actual key in each round.
+  const rounds = [...document.querySelectorAll('.el[data-values]')].map(el => {
+    const [mun, no, turnout, ref, invalid, refInvalid] = el.dataset.values.split('|');
+    return {rid: el.id.slice(2), mun, no, turnout, ref, invalid, refInvalid,
+      name: el.querySelector('h2 a, .el-name a').textContent.trim()};
+  });
+  const picker = compare.querySelector('.bm-round select');
+  const history = compare.querySelector('.bm-history');
+  rounds.forEach((r, index) => {
+    picker.add(new Option(r.name + ' · ' + bm + ' ' + r.no, index));
+    const row = history.querySelector('tbody').insertRow();
+    const head = document.createElement('th');
+    head.scope = 'row';
+    head.textContent = r.name + ' · ' + bm + ' ' + r.no;
+    row.append(head);
+    for (const [value, reference] of [[r.turnout,r.ref], [r.invalid,r.refInvalid]]) {
+      const cell = row.insertCell();
+      cell.textContent = value;
+      const sub = document.createElement('small');
+      sub.textContent = reference;
+      cell.append(sub);
+    }
+  });
+  history.hidden = picker.parentElement.hidden = rounds.length < 2;
+  picker.onchange = loadComparison;
   let election;
   async function loadComparison() {
     const status = compare.querySelector('[role=status]');
-    if (election) return;
-    if (!/^[A-Za-z0-9_-]+$/.test(rid)) return;
+    const {rid, mun, no} = rounds[picker.selectedIndex];
+    if (election === rid || !/^[A-Za-z0-9_-]+$/.test(rid)) return;
+    election = rid;
+    const table = compare.querySelector('.bm-scroll table');
+    const caption = compare.querySelector('[data-caption]');
+    const picks = [...compare.querySelectorAll('.bm-pick select')];
+    const controls = [table, compare.querySelector('.bm-pick'), compare.querySelector('[data-note]'), compare.querySelector('nav')];
+    controls.forEach(el => el.hidden = true);
+    caption.textContent = '';
+    status.textContent = status.dataset.loading;
     try {
-      election = fetch(`${root}api/r/${rid}/stations.json`).then(r => r.json());
-      const data = await election;
+      const data = await fetch(`${root}api/r/${rid}/stations.json`).then(r => r.json());
+      if (election !== rid) return;
       const s = data.stations;
       const indexes = s.mc.map((_, i) => i).filter(i => s.mc[i] === mun)
         .sort((a,b) => String(s.no[a]).localeCompare(String(s.no[b]), 'sr', {numeric: true}));
       const at = indexes.findIndex(i => s.no[i] === no);
       if (at < 0) throw Error();
-      compare.querySelector('[data-caption]').textContent = local(data.municipalities[mun]) + ' · ' + title;
-      if (indexes.length === 1) { status.textContent = compare.dataset.none; return; }
       const current = indexes[at];
       const others = indexes.filter(i => i !== current);
-      const picks = [...compare.querySelectorAll('select')];
-      const table = compare.querySelector('table');
+      const same = i => s.set[current] != null && s.set[i] === s.set[current];
+      const nearby = others.filter(same);
+      const settlement = i => data.settlements[s.set[i]]?.[0];
+      const name = local(data.municipalities[mun]);
+      caption.textContent = nearby.length ? local('Предлог из истог насеља') + ' · ' + local(settlement(current))
+        : others.length ? local('Предлог из исте општине') + ' · ' + name : compare.dataset.none;
+      const counted = indexes.filter(i => s.voted[i] != null && s.reg[i] != null);
+      const sum = column => counted.reduce((n,i) => n + (column[i] || 0), 0);
+      const votes = data.votes.map(sum);
+      const totalVotes = votes.reduce((a,b) => a+b, 0);
+      const municipal = [counted.length ? fmt(sum(s.reg)) : '—', counted.length ? fmt(sum(s.voted)) : '—',
+        pct(sum(s.voted), sum(s.reg)), pct(sum(s.invalid), sum(s.box)), '—', ...votes.map(v => pct(v,totalVotes))];
+      while (table.tBodies[0].rows.length > 5) table.tBodies[0].deleteRow(-1);
       const fields = [...table.tBodies[0].rows];
       data.contestants.forEach((c, j) => {
         const tr = table.tBodies[0].insertRow();
@@ -46,13 +87,21 @@
         fields.push(tr);
       });
       const draw = () => {
-        const active = [current, ...picks.filter(p => p.value).map(p => Number(p.value))];
+        const active = [current, null, ...picks.filter(p => p.value).map(p => Number(p.value))];
         for (const p of picks) for (const o of p.options) {
           o.disabled = !!o.value && picks.some(other => other !== p && other.value === o.value);
         }
         table.querySelectorAll('td,th[data-no]').forEach(el => el.remove());
         for (const i of active) {
           const th = document.createElement('th');
+          if (i == null) {
+            th.dataset.no = '';
+            th.scope = 'col';
+            th.textContent = local('Општина');
+            table.tHead.rows[0].append(th);
+            fields.forEach((tr,j) => { tr.insertCell().textContent = municipal[j]; });
+            continue;
+          }
           th.dataset.no = s.no[i];
           th.scope = 'col';
           th.textContent = bm + ' ' + s.no[i];
@@ -65,14 +114,22 @@
           fields.forEach((tr, j) => { tr.insertCell().textContent = cells[j]; });
         }
       };
-      const nearest = [indexes[at-1], indexes[at+1], ...others].filter(i => i != null);
-      const defaults = [...new Set(nearest)];
+      // Prefer the same settlement. A nearby number alone says nothing about distance.
+      const candidates = nearby.length ? nearby : others;
+      const distance = new Map(indexes.map((i,j) => [i, Math.abs(j-at)]));
+      const defaults = [...candidates].sort((a,b) => distance.get(a) - distance.get(b));
       picks.forEach((p,j) => {
-        if (j) p.add(new Option('—', ''));
-        for (const i of others) p.add(new Option(bm + ' ' + s.no[i] + ' · ' + local(s.name[i] || ''), i));
-        p.value = String(defaults[j] ?? '');
-        p.onchange = draw;
-        if (others.length < 2 && j) p.parentElement.hidden = true;
+        p.replaceChildren(new Option('—', ''));
+        for (const i of [...nearby, ...others.filter(i => !same(i))]) {
+          const parts = [bm + ' ' + s.no[i], settlement(i), s.name[i]].filter(Boolean);
+          p.add(new Option(local(parts.join(' · ')), i));
+        }
+        p.value = j && window.innerWidth < 380 ? '' : String(defaults[j] ?? '');
+        p.onchange = () => {
+          caption.textContent = name;
+          draw();
+        };
+        p.parentElement.hidden = others.length <= j;
       });
       draw();
       for (const a of compare.querySelectorAll('[data-analysis]')) {
@@ -83,8 +140,10 @@
         a.parentElement.hidden = false;
       }
       status.textContent = '';
-      table.hidden = compare.querySelector('.bm-pick').hidden = compare.querySelector('[data-note]').hidden = false;
+      controls.forEach(el => el.hidden = false);
+      compare.querySelector('.bm-pick').hidden = !others.length;
     } catch {
+      if (election !== rid) return;
       election = null;
       status.textContent = compare.dataset.error;
     }
