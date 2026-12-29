@@ -94,7 +94,19 @@ def reviewed_standing(directory: Path, store: dict) -> dict:
     if not path.exists():
         return out
     docs = store.get("docs", {})
-    changed = {d.get("s") for d in docs.values() if d.get("k") == "standing_change"}
+    changes = {}
+    for did, d in docs.items():
+        if d.get("k") == "standing_change":
+            changes.setdefault(d.get("s"), set()).add(did)
+    verified = {}
+    amendments = directory / "standing_changes.csv"
+    if amendments.exists():
+        with amendments.open(encoding="utf-8", newline="") as f:
+            for update in csv.DictReader(f):
+                key, did = update["station"], update["document"]
+                doc = docs.get(did, {})
+                if did in changes.get(key, ()) and doc.get("u") and not doc.get("r"):
+                    verified.setdefault(key, {}).setdefault(did, []).append((update["role"], update["proposer"]))
     with path.open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             key = row["station"]
@@ -107,8 +119,32 @@ def reviewed_standing(directory: Path, store: dict) -> dict:
                 if group not in STANDING_GROUPS or key in out:
                     raise ValueError(f"Invalid standing review for {key}")
                 groups.setdefault(group, []).append(role)
-            out[key] = {"groups": groups, "changed": key in changed}
+            # Confirm an unchanged distribution only when every amendment agrees, including multi-role ones.
+            checked = verified.get(key, {})
+            same = (changes.get(key, set()) == set(checked) and
+                    all(role in groups.get(group, []) for pairs in checked.values() for role, group in pairs))
+            out[key] = {"groups": groups, "changed": len(changes.get(key, ())), "confirmed": same}
     return out
+
+
+def standing_summary(stations, reviews):
+    """Count confirmed appointments, distinguishing station coverage from the number of roles."""
+    rows = {}
+    read = changes = changed = 0
+    for station in stations:
+        review = reviews.get(station.key)
+        if not review or not review["confirmed"]:
+            continue
+        read += 1
+        changes += review["changed"]
+        changed += bool(review["changed"])
+        for group, roles in review["groups"].items():
+            row = rows.setdefault(group, dict(group=group, places=0, total=0, chair=0, vice=0, member=0, deputy=0))
+            row["places"] += 1
+            row["total"] += len(roles)
+            for role in roles:
+                row[role.rstrip("12")] += 1
+    return {"rows": sorted(rows.values(), key=lambda r: -r["total"]), "read": read, "changes": changes, "changed": changed}
 
 
 def station_docs(store: dict) -> dict:

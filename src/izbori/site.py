@@ -491,7 +491,7 @@ class Site:
             for r in self.rids[: self.rids.index(rid) + 1]:
                 d = self.archive.dir(r)
                 files += [d / n for n in ("results.csv", "meta.json", "changes.jsonl", "snapshots.jsonl", "state.json",
-                                          "flags_seen.json", "first_seen.json", "boards.json", "standing.csv", "documents.json",
+                                          "flags_seen.json", "first_seen.json", "boards.json", "standing.csv", "standing_changes.csv", "documents.json",
                                           "observer_reviews.csv", "commission.json")]
                 if self.notes_dir:
                     files.append(Path(self.notes_dir) / f"{r}.csv")
@@ -1502,6 +1502,7 @@ class Site:
         if village_map and m["turnout"] is not None and country["turnout"] is not None:
             village_facts.append(tt("vi_fact_mun" + ("_q" if part else ""), t=fmt_pct(m["turnout"], loc, 1), c=fmt_pct(country["turnout"], loc, 1)))
         return dict(m=m, rows=rows, mvotes=votes,
+                   mstanding=boards.standing_summary(sts, self.standing[rid]),
                    mctrl=mctrl, mreadable=mreadable, mres=mres, mtop=top, mby=by_st, weak=weak, devs=devs,
                    index=index, number=number, compare=compare, mun_data=data.replace("<", "\\u003c"),
                    ctrl_of=coordinator.controller_of, rules=RULES, flag_text=flag_text, labels=self.labels[rid],

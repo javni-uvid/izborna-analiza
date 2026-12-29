@@ -196,6 +196,7 @@
 {% endif %}
 
 <h2 id="stations">{{ t('stations_heading') }}</h2>
+{% if mstanding.read %}<p><a href="#controllers">{{ t('ctrl_heading') }} · {{ t('board_base') }}</a></p>{% endif %}
 <p class="mun-line">{{ t('mun_stations', n=i(m.stations)) if m.counted == m.stations else t('mun_stations_counted', n=i(m.stations), counted=i(m.counted)) }}{% if m.flagged %} · <a href="{{ link(base + 'check.html') }}#m-{{ m.code }}">{{ t('mun_flagged', n=i(m.flagged)) }}</a>{% endif %}{% if index is not none %} · <span class="small muted">{{ t('co_table_note') }}</span>{% endif %}</p>
 <div class="table-wrap">
 <table class="stations blocks" id="station-list" data-first="10" data-more="{{ t('stations_more', n=i(rows|length)) }}" data-less="{{ t('stations_less') }}">
@@ -253,9 +254,10 @@
   <p class="tools"><button type="button" class="link-button" data-table-csv="#all-votes-table" data-names="#station-list" data-file="{{ rnd.id }}-{{ m.code }}.csv" data-station="{{ t('station') }}" hidden>{{ t('all_votes_csv') }}</button></p>
 </details>
 
-{% if ctrl_known and mreadable %}
-<h2>{{ t('ctrl_heading') }}</h2>
-{{ mx.ctrl_summary(mctrl, mreadable, m.stations) }}
+{% if mstanding.read or (ctrl_known and mreadable) %}
+<h2 id="controllers">{{ t('ctrl_heading') }}</h2>
+{% if mstanding.read %}{{ mx.board_summary(mstanding, m.stations) }}{% endif %}
+{% if ctrl_known %}<h3>{{ t('board_extra') }}</h3>{{ mx.ctrl_summary(mctrl, mreadable, m.stations) }}{% endif %}
 {% endif %}
 
 {% macro doc_groups(groups) %}<ul class="commission">

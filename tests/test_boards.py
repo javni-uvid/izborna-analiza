@@ -552,3 +552,32 @@ def test_reviewed_standing_is_bound_to_source_and_separate_from_ballot_numbers(t
         store["docs"]["101"] = {**old, **change}
         assert not reviewed_standing(tmp_path, store)
         store["docs"]["101"] = old
+
+
+def test_standing_amendments_require_complete_review_and_never_add_roles(tmp_path):
+    from types import SimpleNamespace
+
+    from izbori.boards import reviewed_standing, standing_summary
+
+    station = SimpleNamespace(key="80241/4")
+    docs = {"1": {"s": station.key, "k": "standing", "u": "/a"},
+            "2": {"s": station.key, "k": "standing_change", "u": "/b"}}
+    (tmp_path / "standing.csv").write_text(
+        "document,station,chair,vice,member1,deputy1,member2,deputy2\n"
+        "1,80241/4,pobedjuje,students,administration,students,students,pobedjuje\n", encoding="utf8")
+    changes = tmp_path / "standing_changes.csv"
+    changes.write_text("document,station,role,proposer\n2,80241/4,deputy1,students\n"
+                       "2,80241/4,member2,students\n", encoding="utf8")
+
+    def summary():
+        return standing_summary([station], reviewed_standing(tmp_path, {"docs": docs}))
+
+    result = summary()
+    assert result["read"] == result["changed"] == result["changes"] == 1
+    assert sum(row["total"] for row in result["rows"]) == 6
+    assert result["rows"][0]["group"] == "students" and result["rows"][0]["total"] == 3
+    docs["3"] = {"s": station.key, "k": "standing_change", "u": "/c"}
+    assert not summary()["rows"]
+    docs.pop("3")
+    changes.write_text("document,station,role,proposer\n2,80241/4,chair,students\n", encoding="utf8")
+    assert not summary()["rows"]

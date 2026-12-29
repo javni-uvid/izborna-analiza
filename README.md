@@ -559,3 +559,7 @@ MIT
 Station and municipality pages distinguish initial standing appointments by proposer from extended appointments by ballot number. The latter remain the basis of coverage statistics. A parliamentary group's proposal cannot be assigned to a presidential candidate by number. An appointment alone does not establish attendance.
 
 The 23 initial RIK decisions for Mali Iđoš in presidential round 824732 were checked by role using masked scans. The reviewed standing.csv records the source document ID, station key and six proposer codes in printed role order. The codes denote the student parliamentary group, the group abbreviated to Srbija pobeđuje, and the municipal administration head. No personal names are kept. A changed document key, kind, missing link or repeat cannot supply this review. Later changes are linked and marked separately. For unreviewed places consult the original standing decision.
+
+### 2026-12-29 — Reviewed standing board amendments
+
+The Mali Iđoš municipal summary for presidential round 824732 counts the six roles per reviewed station once. The 11 reviewed amendments on eight stations cover 12 replacements, all with unchanged proposers. The file standing_changes.csv records amendment ID, station, role and proposer code. An additional unreviewed amendment or conflicting proposer excludes that station from the standing total while the original decision remains visible. Extended board totals retain their existing scope. Where a proposal could not be matched, the station page now explains the gap explicitly.
