@@ -20,7 +20,7 @@ from xml.sax.saxutils import escape as xml_escape
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
-from izbori import boards, config, family, feed, maps, quarters, repeat, stats, svg
+from izbori import boards, config, family, feed, maps, quarters, repeat, stats, support, svg
 from izbori.checks import BY_CODE, CHECKS, GROUPS, RULES
 from izbori.config import REPO_URL, RIK_PUBLIC, SITE_URL
 from izbori.contests import Presidential, Proportional, contest_rules
@@ -1098,6 +1098,7 @@ class Site:
         self.produced.update(f.relative_to(self.out).as_posix() for f in (self.out / "static").rglob("*")
                              if f.is_file() and (HERE / f.relative_to(self.out)).exists())
         self.put("static/labels.css", cell_labels())
+        self.produced.update(support.pictures(self.out))
         self.put(".nojekyll", "")
         self.cache: dict = {}
         self.ctrl_cache: dict = {}
@@ -1240,6 +1241,7 @@ class Site:
             self.write(loc, "elections.html", "elections.html", rounds=summaries, home=home)
             self.write_search(loc)
             self.city_pages(loc)
+            self.write(loc, "podrzi.html", "support.html", pay=support)
             self.write(loc, "guide.html", f"guide.{'en' if loc == 'en' else 'sr'}.html",
                        latest=summaries[0] if summaries else None)
             self.write(loc, "about.html", "about.html", checks=CHECKS, groups=GROUPS)

@@ -132,7 +132,7 @@ def test_site(site, archive):
     assert re.findall(r"</svg>([^<]+)</a>", bar) == ["Početna", "Izbori", "Upozorenja", "Vodič"]
     assert bar.count('aria-current="page"') == 1 and 'href="index.html" aria-current="page"' in bar
     more = re.search(r'<nav class="menu-more".*?</nav>', home, re.S).group(0)
-    assert re.findall(r">([^<]+)</a>", more) == ["Opštine", "Analize"]
+    assert re.findall(r">([^<]+)</a>", more) == ["Opštine", "Analize", "Podrži sajt"]
     label = "Nađi svoje biračko mesto" if "824732" in archive.round_ids() else "Pretražite rezultate ranijih izbora"
     assert f'<label for="pretraga" class="search-label">{label}</label>' in home
     for target in ('href="municipalities.html"', 'href="about.html#podaci"', 'href="elections.html"',
