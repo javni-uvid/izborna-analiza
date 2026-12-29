@@ -802,21 +802,28 @@ table.villages td b { font-weight: 600; }
 
 
 /* the sentences at the top of the pages across elections */
-.analysis { max-width: 74ch; margin: 16px 0 20px; padding: 4px 0 4px 16px; border-left: 3px solid var(--accent); }
-.analysis h2 { font-family: var(--sans); font-size: var(--t-1); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); margin: 0 0 2px; }
-.analysis .an-context { margin: 0 0 12px; font-size: var(--t-2); color: var(--ink-2); }
-/* one row per topic: the label on the left, the main fact and its context on the right */
-.an-rows { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 20px; margin: 0 0 12px; }
-.an-row { display: contents; }
-.an-rows dt { font-weight: 600; font-size: var(--t-3); line-height: 1.5; }
-.an-rows dd { margin: 0; }
-.an-line { display: block; line-height: 1.5; }
-.an-line + .an-line { color: var(--ink-2); font-size: var(--t-2); }
+.analysis { max-width: 760px; margin: 24px 0 20px; }
+.analysis h2 { margin: 0 0 4px; font-size: var(--t-6); }
+.analysis .an-context { margin: 0 0 14px; font-size: var(--t-2); color: var(--ink-2); }
+.an-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; }
+.an-row { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 10px; overflow-wrap: anywhere; }
+.an-row dt { font-size: var(--t-2); font-weight: 700; margin-bottom: 3px; }
+.an-row dd { margin: 0; }
+.an-line { display: block; line-height: 1.45; }
+.an-line + .an-line { margin-top: 5px; color: var(--ink-2); font-size: var(--t-2); }
+.an-flags { border: 0; border-left: 4px solid var(--accent); padding: 10px 14px; }
+.an-flags.has-flags { border-color: var(--critical); background: var(--warn-track); }
+.an-flags.has-flags dt { color: var(--critical); }
+.an-metric { background: var(--surface); padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; }
+.an-metric:has(+ .an-metric), .an-metric + .an-metric { grid-column: auto; }
+.an-metric { border-top: 4px solid var(--accent); }
+.an-metric + .an-metric { border-top-color: var(--gold); }
+.an-metric dt { color: var(--ink-2); }
+.an-metric dd { font-size: var(--t-2); }
+.an-metric strong { display: block; font-size: var(--t-6); line-height: 1.22; color: var(--link); margin-bottom: 5px; }
 .analysis .an-note { font-size: var(--t-1); color: var(--ink-2); margin: 0; }
 @media (max-width: 600px) {
-  .an-rows { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .an-rows dt { margin-top: 10px; font-size: var(--t-1); text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2); }
-  .an-row:first-child dt { margin-top: 0; }
+  .an-rows { grid-template-columns: minmax(0, 1fr); gap: 9px; }
 }
 
 /* turnout and invalid ballots across elections: this place in the accent colour, the area compared with dashed */
@@ -1345,7 +1352,13 @@ table.votes th:first-child, table.votes td:first-child { position: sticky; left:
 #bm-tools { margin-top: 14px; }
 .bm-buttons, .bm-next:not([hidden]) { display: flex; gap: 6px; flex-wrap: wrap; }
 .bm-buttons :is(button, a):not([hidden]), .bm-next a { flex: 1 1 auto; min-height: 46px; padding: 8px; display: inline-flex; justify-content: center; align-items: center; text-align: center; font: inherit; font-weight: 600; font-size: var(--t-2); color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; text-decoration: none; cursor: pointer; }
-.bm-buttons button[aria-expanded=true]:not([hidden]) { background: var(--brand); color: var(--on-brand); box-shadow: inset 0 -3px var(--gold); }
+#bm-tools > .bm-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#bm-tools > .bm-buttons button { background: #ffcf57; color: #102541; border-color: #d9a32b; font-size: var(--t-3); font-weight: 700; gap: 8px; min-height: 54px; padding: 10px 2px; }
+#bm-tools > .bm-buttons svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#bm-tools > .bm-buttons button[aria-expanded=true] { background: var(--brand); color: var(--on-brand); box-shadow: inset 0 -3px var(--gold); }
+@media (max-width: 600px) {
+  #bm-tools > .bm-buttons button { flex-direction: column; gap: 4px; }
+}
 .bm-next { margin: 20px 0; }
 .bm-panel, .bm-reader[open] { border: 1px solid var(--border); padding: 14px; margin: 10px 0; border-radius: 10px; }
 .bm-panel h2 { margin: 0; font-size: var(--t-5); }

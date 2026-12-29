@@ -526,6 +526,7 @@ def test_search_leads_to_pages_across_elections(site):
     assert 'href="../../podrzi.html">♥' in begec and 'href="../../explore.html#v=table' in begec
     for script in ("lat", "cyr"):
         toolbar = (site / f"static/tools-{script}.js").read_text(encoding="utf-8")
+        assert toolbar.count("<svg aria-hidden=") == 3
         assert "data-search" in toolbar and "bm-compare" in toolbar and "bm-reader" in toolbar
     assert begec.index('class="st-line"') < begec.index('class="res-row"') < begec.index('id="mesto"')
     assert re.search(r'id="mesto">\s*<dt>[^<]+</dt><dd>[^<]*<span class="muted">Adresa: [^<]*BEGEČ', begec)
@@ -656,7 +657,7 @@ def test_place_across_elections(site):
     analysis = re.search(r'<section class="analysis".*?</section>', page, re.S).group(0)
     assert "Najnoviji izbori: Parlamentarni 2026 · poređenje sa opštinom" in analysis
     order = [analysis.index(x) for x in ("<dt>Upozorenja</dt>", "Bez upozorenja ni na jednim od 5 izbora", "Nevažeći ",
-                                         "<dt>Izlaznost</dt>", "70,4% · ", "Studentska lista 71,8%",
+                                         "<dt>Izlaznost</dt>", "<strong>70,4%</strong>", "<strong>Studentska lista 71,8%</strong>",
                                          "Ranije BM 10 (Parlamentarni 2023, Predsednički 2022)")]
     assert order == sorted(order)
     assert "Pokrajinski 2023" not in analysis  # not held in Belgrade, so not a gap in this station's history

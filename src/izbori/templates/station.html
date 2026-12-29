@@ -102,7 +102,7 @@
 </div>
 {% if compare_pres %}{% include "_pres_compare.html" %}{% endif %}
 <section class="across" id="kroz-izbore">
-  {{ mx.analysis(analysis) }}
+  {{ mx.analysis(analysis, rows|selectattr('flags')|list) }}
   {{ mx.trends(charts, t('trend_here_place'), t('trend_ref_mun')) }}
 </section>
 
