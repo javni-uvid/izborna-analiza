@@ -1,4 +1,4 @@
-{"complete": false, "indexed": 22397, "docs": {
+{"complete": false, "indexed": 22399, "docs": {
 "854012": {"k": "standing", "r": false, "s": "71226/1", "t": "1797339832", "u": "/extfile/sr/files/additionalDocuments/854/012/1 - Брод - 2026 - СТАЛНИ.pdf"},
 "854015": {"k": "standing", "r": false, "s": "71226/2", "t": "1797339849", "u": "/extfile/sr/files/additionalDocuments/854/015/2 - Горње Гаре - 2026 - СТ.pdf"},
 "854018": {"k": "standing", "r": false, "s": "71226/3", "t": "1797339862", "u": "/extfile/sr/files/additionalDocuments/854/018/3 - Градска - 2026 - СТ.pdf"},
@@ -22394,5 +22394,7 @@
 "926219": {"k": "standing", "r": false, "s": "71242/5", "t": "1798387603", "u": "/extfile/sr/files/additionalDocuments/926/219/БМ 5.pdf"},
 "926222": {"k": "standing_change", "r": false, "s": "71242/56", "t": "1798387697", "u": "/extfile/sr/files/additionalDocuments/926/222/БМ 56.pdf"},
 "926225": {"k": "standing_change", "r": false, "s": "71242/58", "t": "1798387977", "u": "/extfile/sr/files/additionalDocuments/926/225/Решење о испрвци БМ 58.pdf"},
-"926249": {"k": "standing_change", "r": false, "s": "71200/10", "t": "1798391788", "u": "/extfile/sr/files/additionalDocuments/926/249/Решење о исправци Решења бр. 005432019 2026 од 23.12.2026..pdf"}
+"926249": {"k": "standing_change", "r": false, "s": "71200/10", "t": "1798391788", "u": "/extfile/sr/files/additionalDocuments/926/249/Решење о исправци Решења бр. 005432019 2026 од 23.12.2026..pdf"},
+"926549": {"k": "standing_change", "r": false, "s": "80195/16", "t": "1798613221", "u": "/extfile/sr/files/additionalDocuments/926/549/izm_stalni_16.pdf"},
+"926552": {"k": "standing_change", "r": false, "s": "80195/17", "t": "1798613251", "u": "/extfile/sr/files/additionalDocuments/926/552/izm_stalni_17.pdf"}
 }}
